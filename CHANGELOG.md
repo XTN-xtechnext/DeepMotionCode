@@ -1,152 +1,158 @@
 # Changelog
 
-## 2.0.18 â€” Single-Scroll Live Chat, Unified Write Diffs, Smart Auto-Naming & Studio Polish
+## 2.0.19 — Sticky Chat & Thought Scroll Fixes, Timer Freeze on Stop & Mid-Turn Self-Healing
+
+- **Sticky Prompt Seal & Chat Auto-Scroll Stability.** Removed the `12px` top-gap bleed above pinned user bubbles in `.chat-body` across Dark and Light themes (`Chat.tsx`, `20-apple-polish.css`), preserved `.ag-steps-card` placement without mid-turn jumps during intermediate AI commentary (`partitionLiveStreamSteps`), and prevented collapsing live `Thought` rows from falsely detaching `.chat-body` bottom auto-scroll.
+- **Scrollable Completed Thought Box & Live Auto-Scroll Tracking.** Restored a clean bounded scrollable container on expanded completed and live `Thought` / `Context` blocks (`overscroll-behavior: auto`, zero scroll traps), added `ResizeObserver` + upward-wheel/scrollbar intent detection so live streaming thoughts scroll smoothly until the user scrolls up, and preserved live `startedAt` timing across wrapper updates.
+- **Stopped Timer Freeze & Stale Running-Step Self-Healing.** Gated `ToolEventRow` and `CompactRow` interval timers strictly on `live === true` so stopped or historical chats never loop elapsed clocks (`182m 45s`), added immediate `freezeLiveSteps` on `stopChat`, implemented frontend/backend stale-message sanitization (`sanitizeCompletedMessage`, `sanitizeStaleMessages`, `finalizeOpenSteps` + `injectMessage`), isolated trailing replies (`trailingReplyContent`), and reinforced Step 0 `update_steps` triggering for multi-step builds.
+
+## 2.0.18 — Single-Scroll Live Chat, Unified Write Diffs, Smart Auto-Naming & Studio Polish
 
 - **Single-Scroll Live Chat & Non-Cramped Thought/Tool Panels.** Removed the nested live event scrollbox so `.chat-body` owns one unified smooth scroll with curved top and bottom fades, kept the live `Steps` card in normal document flow with only the slim 1-line focus bar sticky while running, added immediate upward-wheel and row-expand auto-scroll yield (`0px` yank-back), removed cramped `128px`/`240px` height clamps and wheel traps on expanded Thoughts and tool outputs, and fixed live shimmer visibility across all `Thought` and running tool rows.
 - **`Write` Tool File Diffs, Language Badges & Instant `Building` Sync.** Fixed oversized JSON argument truncation and added streaming partial-field extraction so file creation transitions cleanly from `Writing` to `Created <filename>` with file-type badges, `+N -M` line pills, and pre-write snapshot unified diffs (`WriteBody`), plus instant `Building` status badges and real-time Left Panel project syncing.
 - **Smart Semantic Auto-Naming, Portaled Overlays, Changes Card & Continuation Steps.** Upgraded `auto-title` to extract clean topic titles instead of raw opening script lines, portaled `Modal` and `UndoConfirmDialog` to `document.body` so image viewers and diffs layer cleanly above timeline and sticky controls, refined `ChangesCard` styling across Dark and Light themes, and strengthened continuation context hints so `"continue"` turns emit structured `update_steps` progress reliably.
 
-## 2.0.17 â€” Official SDK Question & Permission Docks, Background Task Fixes & Neutral UI Polish
+## 2.0.17 — Official SDK Question & Permission Docks, Background Task Fixes & Neutral UI Polish
 
-- **Official SDK `AskUserQuestion` Dock & In-Chat Question Card.** Added a docked question prompt above the chat composer (`InteractivePromptDock`) supporting single- and multi-select options, multi-question pagination (`â† 1/N â†’`), 1-line collapse toggle, inline `Other (write your answer)`, `Skip`, `Continue`/`Submit`, and keyboard navigation, paired with an always-visible in-chat `N questions` summary card (`ToolEventRow`).
+- **Official SDK `AskUserQuestion` Dock & In-Chat Question Card.** Added a docked question prompt above the chat composer (`InteractivePromptDock`) supporting single- and multi-select options, multi-question pagination (`← 1/N →`), 1-line collapse toggle, inline `Other (write your answer)`, `Skip`, `Continue`/`Submit`, and keyboard navigation, paired with an always-visible in-chat `N questions` summary card (`ToolEventRow`).
 - **Official SDK Scoped Permission Dock & Minimal Inline Rejections.** Upgraded `canUseTool` (`describePermissionPrompt` / `buildScopedPermissions` / `resolvePermission`) to issue official SDK `PermissionUpdate` rules (`session` conversation scope and `localSettings` project scope), rendered inside a clean docked approval prompt with syntax-highlighted command/path preview, 4 numbered choices, custom denial instructions, and minimal inline `Rejected <target>` rows in chat.
-- **Permission Mode Isolation, DeepSeek Endpoint Normalization & Background Task Drawer Fixes.** Isolated Agent SDK sessions from global CLI `~/.claude/settings.json` overrides via `settingSources: ['project', 'local']` plus `ensureUserSkillsPluginBridge()` so `Ask when needed`, `Accept edits`, and `Never ask` enforce reliably, normalized DeepSeek root/`/v1` URLs to `/anthropic` in `provider-proxy.mjs`, fixed `.bg-tasks-drawer` flex alignment clipping and false `"Paused Â· waiting for your approval"` status during background tasks, added `.vid-title` ellipsis truncation matching scenes, and unified loading/hint colors to neutral `var(--muted)` across Customize, Chat History, Library, and Scheduler dialogs.
+- **Permission Mode Isolation, DeepSeek Endpoint Normalization & Background Task Drawer Fixes.** Isolated Agent SDK sessions from global CLI `~/.claude/settings.json` overrides via `settingSources: ['project', 'local']` plus `ensureUserSkillsPluginBridge()` so `Ask when needed`, `Accept edits`, and `Never ask` enforce reliably, normalized DeepSeek root/`/v1` URLs to `/anthropic` in `provider-proxy.mjs`, fixed `.bg-tasks-drawer` flex alignment clipping and false `"Paused · waiting for your approval"` status during background tasks, added `.vid-title` ellipsis truncation matching scenes, and unified loading/hint colors to neutral `var(--muted)` across Customize, Chat History, Library, and Scheduler dialogs.
 
-## 2.0.16 â€” Custom Light/Dark Windows Installer, Redesigned What's New Modal, Multi-Stack HTML/CSS/JS Engine & Synced Runtimes
+## 2.0.16 — Custom Light/Dark Windows Installer, Redesigned What's New Modal, Multi-Stack HTML/CSS/JS Engine & Synced Runtimes
 
 - **Custom Light & Dark Windows Installer & Uninstaller.** Replaced the legacy NSIS wizard with a native WPF custom installer featuring automatic Windows Light/Dark detection plus a live theme switcher, smooth animated progress, wrapped typography with zero clipping, crisp alpha-rounded squircle branding with zero white outlines, silent `/S` / `/D=` support, automatic cleanup of legacy installer entries, and safe preservation of API keys, skills, and video projects.
-- **Redesigned What's New Modal & Specific Footer Update Indicator.** Updated the footer update pill to display `Update available Â· ...` naming the specific app version or skills ready to update, and redesigned **What's New** to showcase the latest version with categorized icon cards while keeping all older releases collapsed by default inside a `Previous versions` accordion.
+- **Redesigned What's New Modal & Specific Footer Update Indicator.** Updated the footer update pill to display `Update available · ...` naming the specific app version or skills ready to update, and redesigned **What's New** to showcase the latest version with categorized icon cards while keeping all older releases collapsed by default inside a `Previous versions` accordion.
 - **Multi-Stack HTML/CSS/JS Video Engine (Zero Hardcoded Lock-In).** Removed framework lock-in across prompts, skills, and validator rules (`shared/spec.mjs`, `server/web-render.mjs`): scenes now execute pure HTML/CSS/Vanilla JS, CSS keyframes/WAAPI, SVG animations, GSAP timelines, Canvas 2D particles, Three.js WebGL, React, or any loaded skill stack seamlessly inside one deterministic frame-clock renderer (`__seek` / `__dmcSeek` / `dmc:seek`).
 - **All Dependencies, Runtime Bundles & Built-In Skills Updated.** Upgraded Electron (`45.6.2`), Vite (`8.4.2`), Motion (`15.0.2`), `@anthropic-ai/sdk` (`1.18.0`), Lucide (`1.89.0`), Shiki (`4.6.1`), `gl-transitions` (`3.7.0`), Fontsource typography (`5.3.1`), `tar` (`8.1.5`), and `@ash_j1997/ffmpeg-mcp-server` (`0.7.3`) alongside `@anthropic-ai/claude-agent-sdk` (`0.3.337`), rebuilt offline vendor bundles, and synced all bundled `anthropics/skills` packages.
 - **Codebase Naming Alignment.** Renamed legacy modules, tests, stylesheets, and built-in channel director skill to DeepMotionCode names (`server/routes/youtube.mjs`, `server/youtube-tools.mjs`, `server/test/youtube-routes.test.mjs`, `src/styles/19-light-studio.css`, `skills/dmc-channel-director`) and retired old duplicate skill copies cleanly on startup.
 
-## 2.0.15 â€” GitHub Releases In-App App Updater, Global & Per-Route Rate Limiting & Bundled Runtime Alignment
+## 2.0.15 — GitHub Releases In-App App Updater, Global & Per-Route Rate Limiting & Bundled Runtime Alignment
 
-- **In-App GitHub Releases Updater (`XTN-xtechnext/DeepMotionCode`).** Added `server/app-update.mjs` and `/api/setup/app/update*` endpoints + UI controls in the Footer Updates popover and `Settings â†’ Setup`. Checks GitHub Releases for new desktop versions, enforces trusted GitHub download hosts, verifies SHA-256 checksums from `SHA256SUMS.txt` / `release.json`, supports live pause/resume/cancel streaming downloads, and launches the verified Windows installer cleanly.
+- **In-App GitHub Releases Updater (`XTN-xtechnext/DeepMotionCode`).** Added `server/app-update.mjs` and `/api/setup/app/update*` endpoints + UI controls in the Footer Updates popover and `Settings → Setup`. Checks GitHub Releases for new desktop versions, enforces trusted GitHub download hosts, verifies SHA-256 checksums from `SHA256SUMS.txt` / `release.json`, supports live pause/resume/cancel streaming downloads, and launches the verified Windows installer cleanly.
 - **Bundled Agent SDK & Separate GitHub Skills Model.** Removed standalone in-app Claude Agent SDK downloading so the bundled SDK and runtimes always ship tested and aligned inside each DeepMotionCode release, while keeping third-party GitHub skills independently updatable in Customize and the Footer popover.
 - **Global & Per-Route Rate Limiting + `uiMutationGuard` Defense-in-Depth.** Upgraded `server/ratelimit.mjs` with caller-role-isolated buckets (`app` vs `external`) and route skip filters; wired a global `/api` limiter (`600/min`) alongside dedicated limiters for chat (`30/min` turns, `60/min` actions), exports/renders (`20/min`), automation (`60/min`), setup/update/install jobs (`25/min`), ReelVane (`30/min`), and connection tests (`30/min`), and tightened mutating UI endpoints in `system.mjs` to `uiMutationGuard`.
 
-## 2.0.14 â€” Closed-Source Hardening, Sealed ASAR + Electron Fuses, Security Audit & Skills/SDK Update Fixes
+## 2.0.14 — Closed-Source Hardening, Sealed ASAR + Electron Fuses, Security Audit & Skills/SDK Update Fixes
 
 - **Closed-Source Packaging, ASAR + Electron Fuses & Oxc Minification.** Converted first-party licensing (`LICENSE`, `package.json`, `packages/dmc-engine`, `packages/dmc-claude-plugin`) to proprietary `UNLICENSED`, enabled sealed `app.asar` with selective `asarUnpack` binaries/scripts/CLI, enabled `@electron/fuses` (`enableEmbeddedAsarIntegrityValidation`, `onlyLoadAppFromAsar`, `enableCookieEncryption`, `enableNodeOptionsEnvironmentVariable: false`, `enableNodeCliInspectArguments: false`, `grantFileProtocolExtraPrivileges: false`), added `scripts/after-pack.mjs` to minify & mangle first-party `.mjs`/`.js` modules with Oxc and refresh Windows `ELECTRONASAR` integrity PE resources, locked `--dev` / DevTools out of packaged `.exe` builds, and bridged `dmc-engine` CLI transparently into `app.asar`.
 - **Full Security Remediation (Server, Desktop, Agent & Headless CLI).** Required `x-dmc-token` across non-browser `GET /api/*` requests while blocking cross-site `Sec-Fetch-Site`, closed IPv6-mapped/NAT64/6to4/compatible IPv4 SSRF bypasses in `url-safety.mjs`, stripped `PEXELS_API_KEY` / `YOUTUBE_*` / `EXT_*` / `DMC_KEYCHAIN*` secrets from `childEnv`, added strict base64 validation before DPAPI PowerShell execution, expanded `PreToolUse` read/search isolation to `Read|Grep|Glob` against `APP_HOME` vaults and disabled skills, added sandbox CSP + `nosniff` on asset/library file routes, enforced cryptographic single-use `state` nonces on YouTube OAuth callbacks, hardened zip extraction & setup command filtering & numeric backup sorting, and enforced `assertExternalEnabled()` + file-path confinement in headless `dmc-engine` CLI.
 - **Skills Loading, Claude SDK Updates & Codebase Cleanup.** Deduplicated GitHub tree checks with folder-tree & CRLF-normalized blob SHA matching so bundled playbooks avoid API rate limits and false-positive updates, kept broken managed SDK recovery automatic (`brokenManagedDirs` + native binary version lockstep + multi-token SRI parsing + registry tarball host validation), fixed Whisper model retry IDs and footer update priority, prevented duplicate Vite `public/` copying in `public/vendor/`, and removed unused `DeepDiveButton.tsx` and stale artifacts.
 
-## 2.0.13 â€” Antigravity/ChatGPT Chat Tables & Rich Markdown, Timeline Zoom Stability & Studio Polish
+## 2.0.13 — Antigravity/ChatGPT Chat Tables & Rich Markdown, Timeline Zoom Stability & Studio Polish
 
 - **Rich Chat Markdown & Antigravity/Claude/ChatGPT Tables.** Upgraded `markdown.ts`, `MarkdownHtml.tsx`, and chat styles with editorial tables (`Table` card with `Copy` action, horizontal-only row dividers, column alignments, escaped `|` & inline-code pipe handling), H1-H6 heading hierarchy, `---` dividers, GitHub/Antigravity callouts (`[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`), nested lists and task checklists (`- [x]` / `- [ ]`), strikethrough/highlight/math formatting, and lightweight syntax highlighting inside collapsible code blocks.
 - **Timeline Stability, CapCut Polish & Manual Edit Redesign.** Fixed timeline zoom height creeping upward when dragging the zoom slider, upgraded playhead smoothness and sticky ruler/track stacking, added pro `StudioSlider` track controls (`Scene`, `Audio`, `Video` tabs with track `M`/`S` & mix presets), and added loading + equalizer wave playback states on voice preview buttons.
 - **Light Theme Contrast & Effort Slider Upgrades.** Refined Light theme token contrast across timeline waveforms, chat code/table cards, and footer indicators, and upgraded Effort / Deep Dive picker with discrete snap dragging and progressive intensity colors.
 
-## 2.0.12 â€” Root-Cause API Key Persistence Fix, Hardened OS Keychain & DPAPI Upgrade Vault
+## 2.0.12 — Root-Cause API Key Persistence Fix, Hardened OS Keychain & DPAPI Upgrade Vault
 
-- **Fixed Sibling API Key Wiping in Packaged Desktop App.** In `server/secrets.mjs`, packaged Electron mode previously returned `{}` from `readSecrets()` because `.env` is intentionally removed under `DMC_KEYCHAIN=1`, causing `setSecret()` to broadcast empty values for every other key (`DEEPSEEK_API_KEY`, `ELEVENLABS_API_KEY`, `PIXABAY_API_KEY`, `CUSTOM_API_KEY`, etc.) whenever any single key was saved â€” silently deleting sibling keys from `keys.enc` and `keys.dpapi` until the next restart or reinstall. The server now mirrors Electron's keychain-loaded keys via `DMC_KEYCHAIN_NAMES` and sends targeted single-key (`set-secret`) or batch (`set-secrets`) patches without ever clearing untouched keys.
-- **Hardened Electron Keychain & Windows DPAPI Vault Across Upgrades & Reinstalls.** `electron/main.mjs` now maintains an authoritative in-memory `keychainState`, backs up `keys.dpapi` to `keys.dpapi.bak`, protects healthy `keys.enc.bak` from being overwritten by unreadable blobs, coalesces DPAPI writes with generation ordering + synchronous quit flush (`waitForDpapiFlush` / `flushDpapiVaultSync`), and automatically reconciles `keys.enc` and `keys.dpapi` across upgrades, reinstalls, Portable â†” Installed switches, and standalone server runs.
+- **Fixed Sibling API Key Wiping in Packaged Desktop App.** In `server/secrets.mjs`, packaged Electron mode previously returned `{}` from `readSecrets()` because `.env` is intentionally removed under `DMC_KEYCHAIN=1`, causing `setSecret()` to broadcast empty values for every other key (`DEEPSEEK_API_KEY`, `ELEVENLABS_API_KEY`, `PIXABAY_API_KEY`, `CUSTOM_API_KEY`, etc.) whenever any single key was saved — silently deleting sibling keys from `keys.enc` and `keys.dpapi` until the next restart or reinstall. The server now mirrors Electron's keychain-loaded keys via `DMC_KEYCHAIN_NAMES` and sends targeted single-key (`set-secret`) or batch (`set-secrets`) patches without ever clearing untouched keys.
+- **Hardened Electron Keychain & Windows DPAPI Vault Across Upgrades & Reinstalls.** `electron/main.mjs` now maintains an authoritative in-memory `keychainState`, backs up `keys.dpapi` to `keys.dpapi.bak`, protects healthy `keys.enc.bak` from being overwritten by unreadable blobs, coalesces DPAPI writes with generation ordering + synchronous quit flush (`waitForDpapiFlush` / `flushDpapiVaultSync`), and automatically reconciles `keys.enc` and `keys.dpapi` across upgrades, reinstalls, Portable ↔ Installed switches, and standalone server runs.
 - **Fixed SettingsDialog ElevenLabs Re-Save Loop & Key Hint Consistency.** Fixed missing `setElevenKey('')` clearing after save in `SettingsDialog.tsx`, guarded post-save input clears against concurrent typing, relaxed API key autosave debounce to 850ms, removed duplicate key saves during `Test connection`, fixed External Agent Studio saving typed own keys on Done, and standardized `publicSettings()` masked hints and key sources across all providers.
 
-## 2.0.11 â€” Preview-Only Fast Workflow, Single-Scene Re-Renders, Auto Skill Discovery & Analyzing Line Ranges
+## 2.0.11 — Preview-Only Fast Workflow, Single-Scene Re-Renders, Auto Skill Discovery & Analyzing Line Ranges
 
 - **Preview-Only Agent Workflow & Parallel Single-Scene Previews.** Removed automatic film export from the in-app agent so the agent renders only previews and the user triggers final exports (standard or Enhanced Master) from DMC's Export button. Upgraded preview rendering to run uncached scenes in parallel, stream-copy assemble the seamless timeline preview (`latest.json`) automatically in under a second even after a single-scene fix, and upgraded `review_video` to inspect rendered previews directly (including fast single-scene `scene_id` review) without needing an export.
 - **Fast Audio-First Production Order & Style-Neutral System Prompts.** Reordered system instructions so the agent loads matching creative skills first, locks voiceover/audio timing before authoring visuals (eliminating late-voiceover full re-renders), re-renders only edited `scene_id` scenes on fixes or user revisions, and stripped hardcoded aesthetic defaults from system prompts so design direction comes purely from the user's brief, creativity, or loaded skills.
 - **Automatic Creative Skill Discovery & Antigravity `Analyzing` / `Analyzed` Line Ranges (`#L1-160`).** Injected an explicit index of ready creative/design skills into every turn and opened read-only access to installed skill folders. Renamed all file/skill/page reading events to **Analyzing** / **Analyzed** with a custom `analyze` icon, added exact `#L1-160` line-range telemetry for scenes, code files, and skills (`skill-name/SKILL.md#L1-N`), fixed missing `Read` preview details, and kept skill analysis events visible outside collapsed tool groups.
 
-## 2.0.10 â€” SDK & Skills Auto-Update Reliability, Permissions, Usage Analytics & Logs Polish
+## 2.0.10 — SDK & Skills Auto-Update Reliability, Permissions, Usage Analytics & Logs Polish
 
 - **Reliable Engine & Skills Auto-Updates.** Fixed version comparison so the bundled engine is preferred on equal versions, deduplicated concurrent update jobs, added weighted download/install progress with Windows file-lock recovery, added a **Reset to bundled** recovery action in Setup, and wired footer update popovers with inline **Retry** / **Dismiss**, completion toasts, and immediate auto-update triggers when toggled in Settings.
 - **Permissions, Workspace Access & Read-Only Guard.** Exposed clear mode descriptions in the footer Permissions and Workspace access menus, added a `Read only` indicator in the chat header when workspace writes are restricted, and ensured pending permission requests cancel cleanly when a run is stopped.
 - **Usage Analytics, Token Pricing & System Logs.** Preserved exact model IDs in Usage & Analytics with a **By model** breakdown, **Copy summary**, and **Reset** controls, fixed per-video time analysis attribution, expanded secret redaction in System Logs, and added live stream dedupe, Pause/Resume, Refresh, `.log` download, and automatic client crash reporting.
 
-## 2.0.9 â€” Antigravity Message Queue, Smooth Mid-Work Switching & Persistent Files Changed Cards
+## 2.0.9 — Antigravity Message Queue, Smooth Mid-Work Switching & Persistent Files Changed Cards
 
 - **Antigravity-Style Queued Messages Above Composer.** Typing and sending while the agent is actively working now docks follow-up prompts into a sleek **Queued** tray directly above the composer (`QueuedMessages`), complete with inline **Edit**, **Remove**, and immediate **Send** actions plus a queue button beside Stop.
-- **Smooth Queue Auto-Drain & Mid-Turn Switch Without Losing Progress.** Queued messages dispatch automatically when the current run finishes normally; clicking **Send** on any queued card gracefully interrupts the active run (`next_message`), saves all steps and changes from the paused turn cleanly (`Paused Â· moved to your next message`), and starts the next request seamlessly without busy-state collisions.
+- **Smooth Queue Auto-Drain & Mid-Turn Switch Without Losing Progress.** Queued messages dispatch automatically when the current run finishes normally; clicking **Send** on any queued card gracefully interrupts the active run (`next_message`), saves all steps and changes from the paused turn cleanly (`Paused · moved to your next message`), and starts the next request seamlessly without busy-state collisions.
 - **Reliable Per-Turn Files Changed Cards (Including Stop & Interrupt).** Every assistant turn now keeps its own `Files Changed` card visible in history even after user stops, interrupts for a queued message, or follow-up sends, and `agent-sdk` now tracks all non-scene files touched via `Write`/`Edit`/`NotebookEdit` alongside scene diffs across normal completion, user abort, and error paths.
 
-## 2.0.8 â€” Live Context Window Ring, Seamless Auto-Compaction & Long-Run Turn Recovery
+## 2.0.8 — Live Context Window Ring, Seamless Auto-Compaction & Long-Run Turn Recovery
 
 - **Antigravity Context Window Ring & Popover.** Added a live circular progress ring directly beside the composer Send/Stop button (`ContextWindowControl`) showing exact context fill percentage, token counts (`X of Y tokens`), a segmented breakdown bar for **Instructions and tools**, **Conversation**, and **Free** tokens, the auto-compact threshold, and a manual **Compact now** action across both Dark and Light themes.
-- **Seamless Mid-Turn Auto-Compaction & Live Timeline Event.** When context approaches capacity during a turn, compaction runs inline without halting execution â€” rendering a shimmering `Compacting contextâ€¦` event with live ticking seconds, transitioning cleanly to compact before/after token totals once finished, and updating the live context ring immediately.
+- **Seamless Mid-Turn Auto-Compaction & Live Timeline Event.** When context approaches capacity during a turn, compaction runs inline without halting execution — rendering a shimmering `Compacting context…` event with live ticking seconds, transitioning cleanly to compact before/after token totals once finished, and updating the live context ring immediately.
 - **Turn-Limit & Context-Overflow Recovery (`001` Long-Run Fix).** Fixed SDK error result unwrapping so `max_turns` and `context_overflow` errors never collapse into generic `"Something went wrong on the local server"` failures, raised per-turn step limits for multi-scene builds, and added seamless automatic continuation / compact-and-resume recovery when long sessions hit turn or context limits.
 
-## 2.0.7 â€” Antigravity Chat Events, File Attachments, Chips, Unified Dropdowns & Studio Polish
+## 2.0.7 — Antigravity Chat Events, File Attachments, Chips, Unified Dropdowns & Studio Polish
 
 - **Unified Antigravity Dropdowns & Clean Context Menus.** Standardized every portal menu, `Select` popover, theme preset list, `@` / `/` command palette, and footer popover on the solid frosted `var(--raised)` surface with neutral monochrome hover/active states, `Video actions` / `Scene actions` section headers, and viewport-aware portal sizing.
-- **Antigravity / Claude.ai Tool Events, Failed Rows & Diff Colors.** Replaced yellow tool-failure banners and yellow deletion counters with crisp soft-red (`--danger`) icons, subtle `Failed` badges, red `-N` / deleted diff lines across tool rows, inline diffs, Changes cards, and Review modals, upgraded vector icons & baseline text alignment, and redesigned turn error cards and response footers (`Worked for â€¦`, token usage, timestamp, and Copy).
+- **Antigravity / Claude.ai Tool Events, Failed Rows & Diff Colors.** Replaced yellow tool-failure banners and yellow deletion counters with crisp soft-red (`--danger`) icons, subtle `Failed` badges, red `-N` / deleted diff lines across tool rows, inline diffs, Changes cards, and Review modals, upgraded vector icons & baseline text alignment, and redesigned turn error cards and response footers (`Worked for …`, token usage, timestamp, and Copy).
 - **Rich File Attachments, Slash/Mention Chips & Floating Scroll Arrow.** Added support for document/text/PDF/spreadsheet uploads (`PDF`, `DOCX`, `XLSX`, `PPTX`, `TXT`, `MD`, `CSV`, `JSON`) alongside media with Antigravity-style attachment cards in both the composer and pinned/user bubbles, clean monochrome `/` skill & `@` scene/file chips, a centered circular arrow-only scroll-to-latest button, and removed the redundant `Close history` X button.
 - **Settings & Customize Fixes + Left Panel Font Calibration.** Removed `All collapsed` from `Conversation steps` (keeping `Default` and `Verbose` matching Antigravity/Claude Code), fixed Customize sidebar tab label vertical centering, improved `AI Provider` `Default` badge contrast, and calibrated Left Panel Video & Scene typography across `12px`, `14px`, and `16px` display scales.
 
-## 2.0.6 â€” Chat Error & Retry Recovery, Duplicate MCP Guard & Session Self-Healing
+## 2.0.6 — Chat Error & Retry Recovery, Duplicate MCP Guard & Session Self-Healing
 
 - **Fixed `present_artifact` Duplicate MCP Registration Crash.** Prevented `dmcServer()` in `server/agent-sdk.mjs` from registering `present_artifact` twice (from both `TOOL_DEFS` and custom SDK tool definitions), eliminating the `"Something went wrong on the local server"` startup error on every chat turn.
 - **Smart Retry, Persistent Dismiss & Next-Message Recovery.** Retrying a failed prompt that made zero progress (`Retry`) now resends the original prompt with its attachments and replaces any empty error placeholder instead of sending `"Continue from where the run stopped"` or creating duplicate user bubbles; `Dismiss` persists across reloads (`POST /api/projects/:id/chats/:chatId/dismiss-error`); sending a follow-up message cleanly retires prior error cards to a muted `moved on` state and feeds prior tool/error context without duplicating the current prompt.
 - **SDK Result Error Mapping & Stale Session Self-Healing.** Mapped `SDKResultError` (`errors[]`, `error_max_turns`, `api_error_status`) to actionable messages (`Open Settings` / `Retry` / `Dismiss`), automatically cleared corrupted/stale `sdkSessionId` values on startup failure, and added mtime cache invalidation in `server/secrets.mjs` and `server/settings.mjs` so key/settings updates propagate across processes.
 
-## 2.0.5 â€” Video Smoothness Engine, Enhanced Master Export, Claude SDK Fixes & Antigravity Chat Events
+## 2.0.5 — Video Smoothness Engine, Enhanced Master Export, Claude SDK Fixes & Antigravity Chat Events
 
 - **Video Smoothness Engine & Anti-Pixelation Fixes.** Removed `unsharp` ringing over JPEG captures, disabled DirectWrite pixel-snapping hinting and ClearType RGB fringes in Chromium (`--font-render-hinting=none`, `--disable-lcd-text`, dynamic `--force-device-scale-factor`), added sub-pixel text/SVG antialiasing in `finishDoc()`, and enabled `imageSmoothingQuality = 'high'` across the Canvas 2D and fast-headless renderers.
-- **Optional Enhanced Master Export (`2Ã— SSAA`).** Added an optional **Enhanced Master** toggle in `ExportDialog`, `export_film` (`enhanced: true`), and `dmc-engine` (`--enhanced`) that renders at 2Ã— supersampled backing pixels (`1.5Ã—` above 1080p) with lossless PNG frames, Lanczos downscaling, dark-glass debanding, and CRF 13 high-profile encoding.
+- **Optional Enhanced Master Export (`2× SSAA`).** Added an optional **Enhanced Master** toggle in `ExportDialog`, `export_film` (`enhanced: true`), and `dmc-engine` (`--enhanced`) that renders at 2× supersampled backing pixels (`1.5×` above 1080p) with lossless PNG frames, Lanczos downscaling, dark-glass debanding, and CRF 13 high-profile encoding.
 - **Apple / Antigravity Smoothness Craft in System Prompts & Skills.** Updated in-app system instructions and `dmc-scene-engine` / `dmc-external-agent` guides with mandatory GPU transform curves, concentric hairline rings, crisp SVG/HiDPI canvas buffers, and anti-banding rules while keeping design aesthetic/style 100% flexible.
 - **Claude Agent SDK, MCP Bridge & Provider Proxy Upgrades.** Combined tool + turn abort signals so *Stop* interrupts active renders immediately, throttled huge `tool_input` JSON deltas, persisted real thought durations and `finalizeOpenSteps` cleanup across normal/abort/error paths, added per-turn MCP server lookup caching, enabled clean upstream HTTP cancellation on client disconnect, and fixed custom OpenAI token usage + effort mapping.
 - **Antigravity / Claude.ai Chat Events Overhaul.** Redesigned collapsed and expanded tool rows, thought blocks, context indicators, and multi-tool groups (`Used N tools`) with smooth `AnimatePresence` accordions, rotating chevrons, unified diffs, clean inline copy/open actions, structured MCP cards/lists without raw JSON walls or useless `Arguments` buttons, and full Dark/Light theme parity.
 
-## 2.0.4 â€” Antigravity UI Precision, Timeline Render Bar & Compact-Screen Layout
+## 2.0.4 — Antigravity UI Precision, Timeline Render Bar & Compact-Screen Layout
 
-- **Timeline Render & Spec Controls + Streamlined TopBar.** Moved `Re-render`, active render `Stop`, and the `1080Ã—1920 Â· 30fps` spec pill next to the Timeline zoom toolbar, removed the redundant `File` / `Edit` / `View` dropdown group from TopBar, and redesigned the Aspect Ratio switcher pill and menu into sleek frosted monochrome chrome.
-- **Full-Screen Small LCD Responsiveness (`1024pxâ€“1366px`).** Added container-aware and viewport-clamped workspace columns so the right Assistant / Manual Edit panel never clips off compact displays while keeping preview transport and timeline controls usable.
+- **Timeline Render & Spec Controls + Streamlined TopBar.** Moved `Re-render`, active render `Stop`, and the `1080×1920 · 30fps` spec pill next to the Timeline zoom toolbar, removed the redundant `File` / `Edit` / `View` dropdown group from TopBar, and redesigned the Aspect Ratio switcher pill and menu into sleek frosted monochrome chrome.
+- **Full-Screen Small LCD Responsiveness (`1024px–1366px`).** Added container-aware and viewport-clamped workspace columns so the right Assistant / Manual Edit panel never clips off compact displays while keeping preview transport and timeline controls usable.
 - **Antigravity Frosted Dropdowns, Hover Scrollbars & Chat Polish.** Unified `.menu` and footer popovers (`Workspace access`, `Permissions`, `Updates`) to neutral frosted glass without blue hover artifacts, converted all app scrollbars (Timeline, Left Panel, Diffs, Chat History, Inspector) to sleek hover-only monochrome bars, fixed `ChatHistory` double-card borders, and added inline `Deep dive` text while removing its hover tooltip.
 - **Manual Edit Inspector, Diff Review & Landing Refinements.** Fixed `Inspector` section collapse/expand geometry and neutral badge chrome, unlocked full unclipped horizontal + vertical scrolling inside the `Review changes` modal diff view, fixed `Loop on` hover state inversion, refined `Icons.tsx` chrome glyphs and Left Panel video metadata chips, and polished Landing Page toggles, Bento cards, and Standalone labels.
 
-## 2.0.3 â€” Contrast, Typography, Seasonal Touches, Apple Redesign & External Agent Studio
+## 2.0.3 — Contrast, Typography, Seasonal Touches, Apple Redesign & External Agent Studio
 
-- **Dedicated External Agent Studio (`TopBar` â†’ `External Agent`) & Footer `Logs`.** Moved External Agent configuration out of `Settings` into its own Apple frosted header dialog (`Overview`, `Setup`, `Engine`, `Permissions`, `Voice & SFX`, `Search & Media`, `API Keys`, `Limits`), moved `Logs` into a compact footer bar chip, and separated external-agent configuration completely from the app's own Settings with one-time upgrade seeding.
+- **Dedicated External Agent Studio (`TopBar` → `External Agent`) & Footer `Logs`.** Moved External Agent configuration out of `Settings` into its own Apple frosted header dialog (`Overview`, `Setup`, `Engine`, `Permissions`, `Voice & SFX`, `Search & Media`, `API Keys`, `Limits`), moved `Logs` into a compact footer bar chip, and separated external-agent configuration completely from the app's own Settings with one-time upgrade seeding.
 - **Per-Key Isolation (`Shared / Own / Off`) & Strict Settings/Auth Lockdown.** Added independent key mode selection (`Shared` app key, dedicated `Own` `EXT_*` OS keychain/vault key with zero fallback, or `Off`) without ever displaying secret characters, locked `/api/session` strictly to browser/Electron origins, enforced scoped 0600 `agent-token` authentication (`DMC_CALLER=external`, `403 external_settings_locked`), added ownership & rate-limit quotas (`1h` renders / `24h` voice chars), and logged blocked attempts live in the UI.
 - **Clean External Prompt & `dmc-external-agent` Skill (`audience: external`).** Replaced the long setup prompt with a concise, leak-free prompt pointing to `dmc-external-agent` while isolating external-only CLI guide skills from the in-app Claude SDK, and upgraded `dmc-engine` CLI (`2.0.3`) with `whoami`, read-only `settings`, `explain`, runtime port discovery, and unified exit codes `0..5`.
-- **Appearance Contrast, Typography & Seasonal Touches (`Settings â†’ Appearance`).** Added `Contrast` (`Default` / `Strong` sharpening borders, hairlines, and panels in Dark & Light modes), `Font` (`System UI`, `Inter`, `Sans`), `Font size` (`12px`, `14px`, `16px`), and `Seasonal touches` (`Small holiday details through Jan 1`) with subtle seasonal studio accents.
+- **Appearance Contrast, Typography & Seasonal Touches (`Settings → Appearance`).** Added `Contrast` (`Default` / `Strong` sharpening borders, hairlines, and panels in Dark & Light modes), `Font` (`System UI`, `Inter`, `Sans`), `Font size` (`12px`, `14px`, `16px`), and `Seasonal touches` (`Small holiday details through Jan 1`) with subtle seasonal studio accents.
 - **Global Icon Overhaul & Unified Status Pills.** Replaced legacy perforated film-strip and plain rectangle icons with modern Apple SF-style play frames, open-book icons, snowflake, and fit-width controls; unified `Set`, `this machine`, and `Ready` status pills; centered media attachment and chip close buttons; upgraded Landing active model pill, Left Panel `+` add buttons, canvas spec footer, and working Timeline `Fit to width` toggle.
 - **Chat UX, Deep Dive, Sticky Prompts & External Agent Cards.** Introduced an icon-only spring-animated Deep dive toggle with instant floating Apple tooltip, circular Send and animated Stop buttons, frosted glass Sticky pinned prompts without terminal chevrons, smooth pointer hover in Chat history, refined playbook skill chips, and a sleek `Managed in Antigravity` card with one-click copy confirmation.
-- **Apple Redesign of System, Analytics & Customize.** Redesigned `Settings â†’ System` with grouped macOS-style inset lists and folder icon tiles, locked Analytics header dimensions across project/overview switches with segmented scope controls and tabular KPI cards, added a crisp full-height vertical sidebar divider in `Customize`, and refreshed `Skills`, `Plugins`, `MCPs`, `Rules`, `Tools`, and `Voices` across Dark & Light themes.
+- **Apple Redesign of System, Analytics & Customize.** Redesigned `Settings → System` with grouped macOS-style inset lists and folder icon tiles, locked Analytics header dimensions across project/overview switches with segmented scope controls and tabular KPI cards, added a crisp full-height vertical sidebar divider in `Customize`, and refreshed `Skills`, `Plugins`, `MCPs`, `Rules`, `Tools`, and `Voices` across Dark & Light themes.
 
-## 2.0.2 â€” Theme Engine Parity, Apple Studio Polish, Split Footer Controls & Flexible Skill Uploads
+## 2.0.2 — Theme Engine Parity, Apple Studio Polish, Split Footer Controls & Flexible Skill Uploads
 
 - **Complete Theme Engine & Contrast Parity.** Replaced all remaining non-semantic teal/green chrome and hardcoded blue accents across layout, stage, chat, history drawer, voices, logs, timeline, and settings with dynamic theme variables (`--accent`, `--accent-soft`, `--accent-line`, `--accent-fg`), fixed muted disabled CTA buttons, and removed all double focus outlines globally.
 - **Timeline Playhead, Editor Tabs & Left Panel Upgrade.** Raised the timeline playhead cleanly above the `0s 2s 4s` ruler (`z-index`), vertically centered the Editor `Preview` tab strip, upgraded core icons (`film`, `file`, `folder`, `library`, `save`, `trash`), added `...` portal action menus on Video and Scene rows (removing inline Duplicate clutter), compacted the Left Panel search input, fixed scene count pill spacing, and normalized mixed scene badges to `Hybrid`.
 - **Chat Composer, Clean Attachment Cards & Sticky Media Bubbles.** Removed the composer `>` chevron, redesigned the `+` upload button and rounded media attachment cards (hiding internal `assets/` paths), fixed `UserBubble` and pinned sticky prompts to show attached files cleanly without auto-generated path boilerplate, and split the footer Permissions and Workspace access popovers into two dedicated controls with per-mode icons.
-- **Settings, Customize, Library Return Flow & Smart Landing Defaults.** Simplified Settings sidebar tabs to clean single-row items with a full-height vertical divider, removed sidebar summary footers and masked API key characters across all providers, redesigned the DeepSeek and ElevenLabs API key sections in Apple frosted card style, aligned the `2 available` refresh button and Landing Page composer pills (`High` effort, `Hybrid` engine, `Auto` aspect ratio), and wired `Settings â†’ Library` so closing Library returns directly to Settings.
+- **Settings, Customize, Library Return Flow & Smart Landing Defaults.** Simplified Settings sidebar tabs to clean single-row items with a full-height vertical divider, removed sidebar summary footers and masked API key characters across all providers, redesigned the DeepSeek and ElevenLabs API key sections in Apple frosted card style, aligned the `2 available` refresh button and Landing Page composer pills (`High` effort, `Hybrid` engine, `Auto` aspect ratio), and wired `Settings → Library` so closing Library returns directly to Settings.
 - **Flexible Skill & Plugin Package Uploads.** Removed custom video-only / app-only upload blocks and relaxed strict `SKILL.md` filename rules so general Claude Code skills and plugins install cleanly while keeping path-traversal and size safeguards.
 
-## 2.0.1 â€” Appearance Studio, Theme Presets, Custom Colors & Settings Redesign
+## 2.0.1 — Appearance Studio, Theme Presets, Custom Colors & Settings Redesign
 
-- **Appearance Theme Studio & Presets (`Settings â†’ Appearance`).** Added System/Light/Dark mode switching plus 10 curated dark presets (`Default Dark` `#101010`/`#FFFFFF`/`#FFC799`, `Legacy Dark`, `Catppuccin`, `Dracula`, `Everforest`, `Gruvbox Material`, `Nord`, `One Dark Pro`, `Tokyo Night`, `Solarized Dark`) and paired light presets, alongside live custom hex pickers for `Background`, `Foreground`, and `Accent` with automatic surface/contrast derivation.
-- **Conversation Steps Detail (`Default` / `Verbose`).** Added `Settings â†’ Appearance â†’ Chat â†’ Conversation steps` to toggle compact vs auto-expanded tool call diffs, outputs, and thinking rows.
+- **Appearance Theme Studio & Presets (`Settings → Appearance`).** Added System/Light/Dark mode switching plus 10 curated dark presets (`Default Dark` `#101010`/`#FFFFFF`/`#FFC799`, `Legacy Dark`, `Catppuccin`, `Dracula`, `Everforest`, `Gruvbox Material`, `Nord`, `One Dark Pro`, `Tokyo Night`, `Solarized Dark`) and paired light presets, alongside live custom hex pickers for `Background`, `Foreground`, and `Accent` with automatic surface/contrast derivation.
+- **Conversation Steps Detail (`Default` / `Verbose`).** Added `Settings → Appearance → Chat → Conversation steps` to toggle compact vs auto-expanded tool call diffs, outputs, and thinking rows.
 - **Settings Apple HIG Redesign & Dedicated Scheduled Tab.** Standardized fixed-height sidebar tabs (`Model`, `Appearance`, `Engines`, `Voice & SFX`, `Web search`, `Stock`, `Scheduled`, `Agents`, `System`, `Library`), fixed all button/dropdown text truncation in `Model`, split `Scheduled` video/script defaults into its own tab, and upgraded `Engines`, `Voice & SFX`, `Web search`, and `Stock` cards with Apple-style selectable cards and toggle switches.
 - **Apple Studio Landing Page & Full Prompt Composer.** Transformed the opening screen into an Apple-style Studio Landing Page with capability Bento cards, 3-step workflow strip, full studio prompt composer (auto-growing textarea with Model, Effort, Deep dive, Engine, and Aspect controls), redesigned frosted pill controls, circular Apple Close buttons across all modals/tabs, and global text-truncation guardrails.
 - **Official Anthropic Skills & One-Click Chat Skill Artifacts.** Bundled Anthropic's `skill-creator`, `frontend-design`, `canvas-design`, `algorithmic-art`, `theme-factory`, and `web-artifacts-builder`, added `present_artifact` inline cards with one-click ready Skill install in chat, and upgraded Customize skill uploads for `.zip`/`.skill` archives, drag-and-drop folders, and inline `SKILL.md` authoring.
 
-## 2.0.0 â€” Hybrid Programmatic Engine, Apple-inspired UI, DPAPI Key Vault & Live Updater
+## 2.0.0 — Hybrid Programmatic Engine, Apple-inspired UI, DPAPI Key Vault & Live Updater
 
-- **Hybrid (`auto`) Programmatic Video Generation.** Combines React 19, HTML/CSS, and HTML5 `<canvas>` across scenes or inside a single scene, selected by default for every new video (`1080Ã—1920`, `30 fps`), with matching scene-engine badges in the left panel.
+- **Hybrid (`auto`) Programmatic Video Generation.** Combines React 19, HTML/CSS, and HTML5 `<canvas>` across scenes or inside a single scene, selected by default for every new video (`1080×1920`, `30 fps`), with matching scene-engine badges in the left panel.
 - **Professional Royal Navy Themes & Apple-like Fluid UI.** Dual Dark and Light themes upgraded with translucent frosted surfaces, crisp hairline borders, subtle concentric radii, smooth spring transitions, and compact Timeline lanes for animations, transitions, overlays, and FX.
 - **Persistent Windows DPAPI Key Vault & Safe Upgrades.** API keys (`DEEPSEEK_API_KEY`, `CUSTOM_API_KEY`, ElevenLabs, Pixabay, Pexels, YouTube, and MCP secrets) seal into both `keys.enc` and `~/.deepmotioncode/keys.dpapi` (`CurrentUser` Windows DPAPI) shared seamlessly between Electron builds and the local server, backed up with `.bak` recovery and `deleteAppDataOnUninstall: false`.
 - **Incremental GitHub Skill Updates & Official Versions.** Compares local Git blob SHAs against upstream GitHub trees to download only modified or added files (reusing unchanged local files instantly), displays official skill versions and incoming version diffs, decouples updates cleanly from skill setup, and supports Pause / Resume / Cancel and auto-updates.
 - **Selective Scene Re-Render & Core SDK/Runtime Upgrades.** Upgraded `@anthropic-ai/claude-agent-sdk@0.3.335`, Electron `45.6.0`, folded core guides with Time Budget into system instructions, symlink-safe project write guards, single-scene preview re-rendering, and live Footer Left update status + Footer Right Release History.
 
-## 1.6.15 â€” universal external-agent automation, Fast headless export, and full engine tool bridge
+## 1.6.15 — universal external-agent automation, Fast headless export, and full engine tool bridge
 
-- **One universal prompt, zero per-agent setup clutter.** **Settings â†’ Automation**
+- **One universal prompt, zero per-agent setup clutter.** **Settings → Automation**
   replaces manual enable toggles, per-agent buttons, and skill-installer forms
   with a single copyable prompt pointing any AI agent to `packages/dmc-engine/cli.mjs`,
-  `packages/dmc-engine/SKILL.md`, and DMCâ€™s built-in `skills/` guides.
+  `packages/dmc-engine/SKILL.md`, and DMC’s built-in `skills/` guides.
 - **Automatic external-agent detection & live Open links.** `server/agent-detect.mjs`
   identifies calling agents automatically (Antigravity, Claude Code, Hermes,
   Cursor, Codex, Windsurf, Cline, Roo Code, OpenCode, Aider, Gemini CLI, Copilot)
-  and **Settings â†’ Automation** shows detected agents and external-agent videos
+  and **Settings → Automation** shows detected agents and external-agent videos
   with one-click **Open** actions. External-agent ownership (`shared/automation.mjs`)
   renders dynamically in the chat pane, right tab, and `409 external_agent` guard.
 - **Built-in system skills updated for both lanes.** `dmc-system-guide`,
   `dmc-scene-engine`, and `dmc-voice-and-audio` now document external-agent CLI
-  usage alongside DMCâ€™s in-app tools so external agents read the exact same guides.
+  usage alongside DMC’s in-app tools so external agents read the exact same guides.
 - **Fast canvas headless render & export.** `fast-headless/` builds into
-  `public/fast-headless/` and drives DMCâ€™s own Canvas 2D renderer inside headless
+  `public/fast-headless/` and drives DMC’s own Canvas 2D renderer inside headless
   Edge/Chrome via `scripts/browser-render.mjs`, with `mixSoundtrack` +
   `muxSoundtrack` audio delivery in `dmc-engine export`. `doctor` now reports
   both `cinematic: true` and `fast: true`.
@@ -162,31 +168,31 @@
 - **Clean `--json` CLI stdout.** `packages/dmc-engine/cli.mjs` sets `DMC_QUIET=1`
   when `--json` is passed so server info logs never corrupt JSON output.
 
-## 1.6.14 â€” headless voice, music and effects use the appâ€™s engines
+## 1.6.14 — headless voice, music and effects use the app’s engines
 
 - **The engine can speak and sound.** The automation route and CLI now expose
   `voice` and `sound`, plus `import-audio`, `sounds list/move/remove`, and the
   scene/video/canvas/brief operations an external agent needs. Voice and SFX are
-  generated by DMCâ€™s existing modules, so the engine, voice, SFX choice and API
+  generated by DMC’s existing modules, so the engine, voice, SFX choice and API
   keys are the ones configured in DMC Settings.
 - **One timeline placement path.** `server/audio-placement.mjs` is shared by the
   DMC tool and the headless route: frame snapping, voice collision handling and
   effect gain defaults are identical.
 - **Voice words are returned** with the asset, so an external agent can sync
   picture to the real timing instead of estimating.
-- **No clone.** DMCâ€™s built-in agent skills stay in DMC; the installed Hermes
+- **No clone.** DMC’s built-in agent skills stay in DMC; the installed Hermes
   skill only carries engine commands and the schema pointer.
 - **Verified:** 428 server tests, 40 Vitest tests, real local voice and SFX
   requests through the automation route, and a real CLI voice request.
 
-## 1.6.13 â€” headless engine access for Hermes
+## 1.6.13 — headless engine access for Hermes
 
 - **One engine, an external agent.** `packages/dmc-engine` is a headless client of
   the installed app: it loads DMC's own project store, scene schema, browser
   renderer and film export, so a project it creates is the same project the
   desktop app opens. It does not import the Claude Agent SDK or copy DMC's agent
   skills.
-- **Settings â†’ Automation.** Enable the local handshake, see the engine CLI path,
+- **Settings → Automation.** Enable the local handshake, see the engine CLI path,
   install a thin Hermes skill, and disable it again. The skill contains engine
   commands and the schema pointer only; DMC's built-in skills stay in DMC.
 - **Hermes-owned films have no DMC chat.** A project marked `agent: hermes` shows
@@ -203,7 +209,7 @@
   2-second engine render and a film export; the app shows the Hermes chat state
   and the engine-created scene in a real browser.
 
-## 1.6.12 â€” previews are read, not rebuilt automatically
+## 1.6.12 — previews are read, not rebuilt automatically
 
 - **No automatic preview re-render.** The preview pane no longer starts an
   encoder when a project opens, a scene changes, the resolution changes or the
@@ -224,7 +230,7 @@
 - **Version:** 1.6.12. Server tests 426, Vitest 40, `tsc` and production build
   clean.
 
-## 1.6.11 â€” accurate review stamps, one film timeline, delivery loudness
+## 1.6.11 — accurate review stamps, one film timeline, delivery loudness
 
 - **The contact sheet no longer lies about its frames.** A time-based `fps`
   sampler rounded non-integer intervals onto a later source frame: a 1.333 s
@@ -232,34 +238,34 @@
   the first frame at/after each interval, so a tile and its printed time are at
   most one source frame apart (verified against coloured one-second bars).
 - **Engine overlays stay out of the timeline.** `data-start="0"` was treated as
-  â€œmissingâ€, which moved a full-length captions overlay to 51.68 s; importing it
+  “missing”, which moved a full-length captions overlay to 51.68 s; importing it
   made a 51.68 s film a 103.36 s timeline and kept a stray descriptor segment.
   Import keeps explicit zeros, drops a segment that overlaps the picture
   sequence (preferring the shorter scene at the same start), drops segments
   starting at/after the MP4 end, and clamps an overrun. `sync_render_scenes`
   re-probes the MP4 before applying an old descriptor and removes the scene that
   descriptor no longer maps; verified on the real 10-segment HyperFrames project
-  â†’ 9 scenes, 51.7 s, descriptor 9.
-- **Delivery loudness is automatic.** The mixer measured âˆ’22 LUFS on a balanced
+  → 9 scenes, 51.7 s, descriptor 9.
+- **Delivery loudness is automatic.** The mixer measured −22 LUFS on a balanced
   voice/effect mix. `mixSoundtrack` now applies one static gain from the measured
-  EBU R128 integrated loudness to âˆ’14 LUFS with a âˆ’1.5 dBTP limiter when needed.
+  EBU R128 integrated loudness to −14 LUFS with a −1.5 dBTP limiter when needed.
   Relative levels and dynamics are preserved; no manual `loudnorm` pass or
   preview overwrite.
 - **Cloud sound lengths are honest.** A missing duration is reported as the 1.0 s
-  default instead of passing silently. A bed longer than the providerâ€™s 30 s cap
+  default instead of passing silently. A bed longer than the provider’s 30 s cap
   is generated once with looping and extended locally to the requested length,
   instead of requiring a second bed and a hard butt-join. A local recipe now also
-  honours the toolâ€™s top-level `duration`.
+  honours the tool’s top-level `duration`.
 - **Version:** 1.6.11. Server tests 426, Vitest 37, `tsc` and production build
   clean.
 
-## 1.6.10 â€” export, sound and narration work on a real reel
+## 1.6.10 — export, sound and narration work on a real reel
 
 - **`export_film` no longer fails before rendering.** The timeout was built from
-  a float scene duration (`41.6 Ã— 30 000 = 1 248 000.0000000002`), and
+  a float scene duration (`41.6 × 30 000 = 1 248 000.0000000002`), and
   `AbortSignal.timeout` rejects a fractional delay, so every real export returned
   a generic 500 in about 90 ms. The budget is now integral and bounded; the same
-  41.6 s, 17-scene project exports to 1080Ã—1920/30 fps in one pass.
+  41.6 s, 17-scene project exports to 1080×1920/30 fps in one pass.
 - **Sound generation works without Python.** `scripts/audio_gen.py` is now
   included in the installer, and the JS fallback has its missing `wavBuffer`, so
   a recipe renders a valid 44.1 kHz WAV on a clean install instead of throwing
@@ -270,7 +276,7 @@
   line with Devanagari/Urdu text switches to a voice that speaks that script
   rather than letting an English voice skip every non-Latin word. WAV duration is
   read from the actual `fmt`/`data` chunks (ffmpeg writes a LIST chunk first), so
-  a 24 kHz take is no longer reported ~1.84Ã— short.
+  a 24 kHz take is no longer reported ~1.84× short.
 - **Invisible entrances are caught.** A scene write is refused when a `motion`
   element starts at `opacity: 0` and its static `animate` object never sets
   opacity, the exact pattern that made several scenes look empty; `check_project`
@@ -283,16 +289,16 @@
 - **Version:** 1.6.10. Server tests 420, Vitest 37, `tsc` and production build
   clean.
 
-## 1.6.9 â€” reel timing is native, sound is designed, skills are guides
+## 1.6.9 — reel timing is native, sound is designed, skills are guides
 
 - **Voice-led timing is a real tool.** `analyze_audio` measures any project or
   DMC Data audio/video file with ffprobe + ffmpeg `silencedetect`: duration,
   silence spans, speech windows, and optional scene segments built on the real
   pauses (`noise`, `min_silence`, `count`). It resolves `voiceover/take.mp3`,
   project assets and absolute paths inside those roots. The system prompt now
-  applies the reel workflow globally: voiceover first, cuts on speech, 1080Ã—1920
-  / 30 fps / H.264 / yuv420p / AAC, 220/340 px safe zones, 3â€“4 lines, preview
-  frames, and the ffmpeg 9 rule (`-vsync` removed â€” use `-fps_mode passthrough`
+  applies the reel workflow globally: voiceover first, cuts on speech, 1080×1920
+  / 30 fps / H.264 / yuv420p / AAC, 220/340 px safe zones, 3–4 lines, preview
+  frames, and the ffmpeg 9 rule (`-vsync` removed — use `-fps_mode passthrough`
   or omit it).
 - **Retired design skills.** `reel-studio-kit` and `motion-design` are gone from
   the repo, the catalogue and the installed skills folder; startup removes
@@ -307,7 +313,7 @@
 - **Version:** 1.6.9. Server tests 408, Vitest 37, `tsc` and production build
   clean.
 
-## 1.6.8 â€” one DMC Data folder, a linked library, and the Reel Studio Kit
+## 1.6.8 — one DMC Data folder, a linked library, and the Reel Studio Kit
 
 - **The user-facing studio folder.** On first launch the app creates
   `Desktop/DMC Data/` with `assets/`, `voiceover/`, `scripts/`, `frames/`,
@@ -326,10 +332,10 @@
 - **Reel Studio Kit.** A built-in `reel-studio-kit` skill (small markdown, no
   assets) carries the Hinglish reel workflow: voiceover-first timing via
   `ffprobe` + `silencedetect`, Python/Pillow frames, ffmpeg encode, the
-  cream/crimson bold-text design, safe zones, a 3â€“4 line limit and the final
-  **1080Ã—1920 / 30 fps / H.264 / yuv420p / AAC** MP4. The studio folder's
+  cream/crimson bold-text design, safe zones, a 3–4 line limit and the final
+  **1080×1920 / 30 fps / H.264 / yuv420p / AAC** MP4. The studio folder's
   `CLAUDE.md` carries the same guide for the folder itself.
-- **Setup is real and small.** Settings â†’ This machine now shows the DMC Data
+- **Setup is real and small.** Settings → This machine now shows the DMC Data
   folder, its five subfolders, Python, Pillow, NumPy, ffmpeg and ffprobe, with a
   click-only **Install Pillow + NumPy** action (nothing is installed without the
   click). The dashboard has a **Set up** button that opens that page directly.
@@ -340,33 +346,33 @@
   the user's voiceover first, never overwrite user files without asking, and
   check frames for clipped text.
 - **Library search** now splits hyphenated file names into words, so
-  `city-night.mp3` matches â€œcity nightâ€.
+  `city-night.mp3` matches “city night”.
 - **Tests:** 404 server tests (external folder add/delete, watcher sync, legacy
   migration, folder skeleton, studio capability line) and 37 Vitest tests pass;
   `tsc` and the production build are clean.
 
-## 1.6.7 â€” video-first by default, projects optional, and labels are not briefs
+## 1.6.7 — video-first by default, projects optional, and labels are not briefs
 
 - **Projects are optional and off by default.** The dashboard, top bar and left
   panel now list **videos**, not project folders. A new video creates a one-video
   workspace (`standalone`) with the video title the user typed; its scenes,
   sounds, chat, assets and exports belong to that film. `settings.projectsEnabled`
   turns ChatGPT-style grouping back on. Old solo videos remain reachable: the
-  projects dashboard adds a â€œSolo videosâ€ section, and the video list never hides
+  projects dashboard adds a “Solo videos” section, and the video list never hides
   them.
 - **No more style-by-folder-name.** A new chat in the old
-  â€œSkill setup â€” directing-stickman-videosâ€ folder chose stickman because the
+  “Skill setup — directing-stickman-videos” folder chose stickman because the
   folder name was presented to the agent as project context. The prompt now says
   explicitly that the workspace label is storage, never a style/skill/subject
-  brief, and an internal setup workspaceâ€™s name is omitted from the prompt
+  brief, and an internal setup workspace’s name is omitted from the prompt
   entirely. Skill setup marks its scratch workspace `internal`. `list_projects`
   hides internal workspaces; `create_project` refuses while Projects is off.
 - **The workspace label is no longer the title in the UI.** Video cards, the top
   bar switcher and left-panel rows show the video name. A film inside a user
   project keeps a quiet project chip only when that name adds information.
 - **Mode-aware creation and deletion.** `NewProjectDialog` asks for a video title
-  and can create a standalone video; in Projects mode it offers â€œNew projectâ€ vs
-  â€œStandalone videoâ€. The dashboard multi-select deletes videos: a solo
+  and can create a standalone video; in Projects mode it offers “New project” vs
+  “Standalone video”. The dashboard multi-select deletes videos: a solo
   workspace is removed whole, while a film in a multi-video project is removed
   without touching its siblings. Confirmation explains which one will happen.
   Opening a video from another workspace activates that film before the editor
@@ -376,23 +382,23 @@
   horizontal overflow.
 - **Tests:** standalone workspace naming/listing, internal setup detection,
   video/project flattening, and a prompt regression that the setup label and
-  â€œinfer a style from the nameâ€ instructions are gone. Server suite 400 pass,
+  “infer a style from the name” instructions are gone. Server suite 400 pass,
   Vitest 37 pass, `tsc` and production build clean.
 
-## 1.6.6 â€” a streamed table cannot freeze the chat, and exports are the film
+## 1.6.6 — a streamed table cannot freeze the chat, and exports are the film
 
-- **Fixed the â€œapp stuck on a long answerâ€ freeze.** The built-in markdown
-  renderer could not consume a `| # | â€¦ |` table header that had arrived before
+- **Fixed the “app stuck on a long answer” freeze.** The built-in markdown
+  renderer could not consume a `| # | … |` table header that had arrived before
   its `|---|` separator row: the table branch declined it and the paragraph
   branch excluded it, so the loop never advanced. Every reply containing a
   table therefore hung the renderer the moment the header started streaming,
   and reloading showed the completed message. The paragraph branch now takes a
   table-shaped line until a real table starts, with a guard that always consumes
   the line. Verified on the actual 8 000-character report: all 8 000 streaming
-  prefixes render in â‰¤1.4 ms; the old build never returned.
+  prefixes render in ≤1.4 ms; the old build never returned.
 - **`review_video` reviews the file it was given.** The contact sheet used the
   stored render descriptor and fell back to 0.5 s, so a 71.7 s export was
-  â€œreviewedâ€ as one frame. The sheet now probes the MP4 (`server/media-probe.mjs`
+  “reviewed” as one frame. The sheet now probes the MP4 (`server/media-probe.mjs`
   with a last-packet fallback when a container's duration lies) for duration,
   width, height and fps. A regression test reviews a 3 s file while the active
   descriptor says 2 s.
@@ -403,7 +409,7 @@
   previews or hand-mixes audio. `render_preview({ full: true })` renders at the
   project canvas width for inspecting fine type.
 - **`set_canvas`.** Portrait, square and landscape frames are first-class: the
-  tool validates 240â€“4096, rounds to even, sets fps, and reframes Fast canvas
+  tool validates 240–4096, rounds to even, sets fps, and reframes Fast canvas
   nodes around their centres like the aspect switcher.
 - **Animations hold their final frame in an export.** Motion cancels a finished
   WAAPI animation without committing the last keyframe, so a heading animated
@@ -413,12 +419,12 @@
   frame-by-frame in a rendered MP4.
 - **Real word times from edge-tts.** The local neural engine now asks for
   `WordBoundary` events and saves them beside the take (CLI fallback for older
-  packages). Hinglish tokens come back clean (â€œSabkoâ€, â€œlagtaâ€, â€œhaiâ€) instead of
+  packages). Hinglish tokens come back clean (“Sabko”, “lagta”, “hai”) instead of
   Whisper's merged text. Narration, narration_map and set_brief no longer cut
   line text at 80/120/400 characters.
-- **Library search understands a description.** Long queries such as â€œlight
-  curious explainer background bed minimalâ€ match on the words that exist, and
-  when nothing matches by name or tag a medium word (â€œbedâ€, â€œbackgroundâ€) shows
+- **Library search understands a description.** Long queries such as “light
+  curious explainer background bed minimal” match on the words that exist, and
+  when nothing matches by name or tag a medium word (“bed”, “background”) shows
   the real music on the shelf with an explicit fallback flag. The capability
   block now states the shelf's item counts so the agent plans with what exists.
 - **Skill package fixes (installed copy).** `audio-library.mjs` compared a URL
@@ -427,21 +433,21 @@
   `export` work. The B-style preview ceiling is 180 s instead of 60 s, so a
   72 s film can be reviewed in one piece.
 
-## 1.6.5 â€” chats belong to films, and the dashboard starts the work
+## 1.6.5 — chats belong to films, and the dashboard starts the work
 
 - **Chat history is a small anchored menu, not a full-screen drawer.** It opens
   inside the assistant pane below the clock button with no page scrim. Escape
   or an outside click closes it; the clock button toggles it. The list keeps
   rename, delete, new chat and clear; current-film chats come first.
-- **â€œFollow the open videoâ€ (on by default).** Conversations now store an
+- **“Follow the open video” (on by default).** Conversations now store an
   optional `videoId`. Opening a project, switching a film, creating a video, or
   reopening one restores that film's newest chat or starts one for it. An older
   project-wide chat is adopted by the first film instead of becoming invisible.
   New chats, clears and the last deleted chat stay attached to the film. The
   setting is persisted and can be switched off to return to one project-wide
   list. Server tests cover reopen, adoption, lazy creation, clear and delete.
-- **Dashboard prompt composer.** The home page now has a real â€œdescribe the
-  filmâ€ box that creates the project on the selected canvas and sends the first
+- **Dashboard prompt composer.** The home page now has a real “describe the
+  film” box that creates the project on the selected canvas and sends the first
   instruction into that film's own chat, with loading and no-key states.
 - **Bulk project selection.** The dashboard can search projects, show all
   projects beyond the recent six, enter Select mode, choose several, and delete
@@ -472,7 +478,7 @@
   place with 12 s healed to 12.0 s (fit 66 %, full pane) and a ruler drag landed
   exactly on the pointer.
 
-## 1.6.4 â€” the agent knows what exists, and the timeline stops re-rendering itself
+## 1.6.4 — the agent knows what exists, and the timeline stops re-rendering itself
 
 - **The agent gets a live capability block every turn.** Stock (Pixabay key and
   enabled kinds), the shared library, local/cloud voice engines, SFX engines,
@@ -526,12 +532,12 @@
   memoised; markdown for a persisted reply is parsed once; scroll-to-latest
   measurement is throttled to one animation frame; the retry clock stops when
   the turn does. A transport failure is labelled as an interrupted run and its
-  partial steps are preserved, not shown as â€œyou stopped this runâ€.
+  partial steps are preserved, not shown as “you stopped this run”.
 - **Effects now sit under the voice.** In a narrated film `generate_sound`
   defaults an effect to 35% instead of 50%, caps it at 80%, and returns a
   `mix_note` when a requested level is too high. The tool descriptions and the
-  system prompt teach the range (0.3â€“0.45 normal, 0.5â€“0.65 deliberate impact,
-  0.2â€“0.3 UI, 0.25â€“0.35 ambience) and say to use `list_sounds` + `move_sound`
+  system prompt teach the range (0.3–0.45 normal, 0.5–0.65 deliberate impact,
+  0.2–0.3 UI, 0.25–0.35 ambience) and say to use `list_sounds` + `move_sound`
   after narration. The mixer trims every effect by 15% when narration exists
   and by another 45% when it covers a line, so one loud effect can no longer
   bury the words. Covered by `server/test/sound-switch.test.mjs`.
@@ -540,15 +546,15 @@
   Assets and Exports. The active video highlight follows `project.activeVideoId`
   immediately, and nested scene action buttons keep their own Enter/Space.
 
-## 1.6.3 â€” app tools survive background work
+## 1.6.3 — app tools survive background work
 
 - **`mcp__dmc__*` tools no longer die after a background render.** The agent turn
   was sent to the SDK as a string prompt, which is a one-shot run: the SDK
   closed the CLI's stdin at the model's first result. When the background
   render finished and the session woke again, Read/Bash still worked, but every
   app tool (`register_render`, `list_videos`, `generate_sound`,
-  `mix_render_audio`, `review_video`) was aborted with â€œThe tool call was
-  interrupted before a result was receivedâ€ for the rest of the turn. Turns now
+  `mix_render_audio`, `review_video`) was aborted with “The tool call was
+  interrupted before a result was received” for the rest of the turn. Turns now
   stream their input (`server/turn-input.mjs`) and hold it open while
   `background_tasks_changed` reports live work; the input closes after a result
   with no live task, and the SDK ends stdin only when the run is genuinely over.
@@ -570,7 +576,7 @@
   and a per-task Stop; finished tasks leave the bar. While the model is paused
   on background work the normal spinner is hidden (the bar is the status).
   Stopping a task wakes the model with a short follow-up instead of leaving the
-  turn paused on a queued â€œkilledâ€ notification. A stop keeps the SSE open
+  turn paused on a queued “killed” notification. A stop keeps the SSE open
   until the server has saved the stopped turn, so the next message starts
   cleanly instead of racing a closing process; the stopped turn's thinking,
   tools and answer stay in the transcript when that next message is sent. Only
@@ -584,8 +590,8 @@
   key now speaks through the local engine and returns `fallback: true` with the
   reason; a cloud sound prompt maps to the closest local preset. The turn's
   context and Settings say which engine is available. `narration_map` reports
-  the actual timing source (â€œWhisper timingsâ€, â€œvoice-engine timingsâ€, or
-  â€œEstimated timingsâ€), never a bare voice-engine name, and does not run
+  the actual timing source (“Whisper timings”, “voice-engine timings”, or
+  “Estimated timings”), never a bare voice-engine name, and does not run
   Whisper over a take that already has the voice engine's word times.
 - **`.deepmotion/tmp` is writable again.** The write hook was denying the exact
   review-stills folder the prompt told the agent to use, so each still produced
@@ -593,30 +599,30 @@
   checkpoints, previews and the render descriptor stay app-managed.
 - **Tool rows stop pretending.** A call with no detail (ToolSearch's
   `[tool_reference]`) is one non-expandable line with a useful label instead of
-  an empty â€œCallâ€ box. Failed tools keep a neutral row, add a small `error` tag
+  an empty “Call” box. Failed tools keep a neutral row, add a small `error` tag
   and show the error text inside; no full red row and no cross.
 - **Timeline follows the real MP4.** When the browser probes a duration/size
   different from the descriptor, the server saves the truth; if the probe cannot
   be saved, the decoded values are adopted locally. The timeline re-fits when
   the render duration arrives or the pane resizes until the user zooms, and a
-  drag uses the live duration, so the â€œtimeline half, video fullâ€ and playhead
+  drag uses the live duration, so the “timeline half, video full” and playhead
   jump after a stopped or imperfect render no longer reproduce.
 
-## 1.6.2 â€” film timeline, calmer agent, better review
+## 1.6.2 — film timeline, calmer agent, better review
 
 - **One film, one timeline.** A skill-engine MP4 is now a single **Film** clip
   spanning the whole picture. Eleven scene clips with guessed cuts, the
   half-length lane and the separate voice/SFX lanes on a baked film are gone.
-  Numbered markers show the engineâ€™s scene starts; the left panel still opens
-  every sceneâ€™s real source. â€œSkill cutsâ€, â€œBaked MP4â€, â€œFilm audioâ€, â€œTimeline
-  audioâ€, â€œMix timeline audioâ€ and â€œSync scenesâ€ were removed from the editor
+  Numbered markers show the engine’s scene starts; the left panel still opens
+  every scene’s real source. “Skill cuts”, “Baked MP4”, “Film audio”, “Timeline
+  audio”, “Mix timeline audio” and “Sync scenes” were removed from the editor
   (their backend tools remain for the agent).
 - **The whole film fits on open.** A 75 s Short opens at ~12 px/s, one screen
   wide, instead of 6,800 px of horizontal scrolling that looked like the
   timeline stopped after ten seconds. The view refits on pane resize until the
   user zooms.
 - **Review sheets are readable.** Contact sheets pack 24 frames at 2 px gaps,
-  use the filmâ€™s own portrait/landscape aspect (no black bars), stamp absolute
+  use the film’s own portrait/landscape aspect (no black bars), stamp absolute
   times, and page across up to 6 images (144 moments) for longer films. A
   75 s film produced two tight sheets instead of one sparse mosaic.
 - **Chat images behave.** Tool images stay collapsed with the tool row; opening
@@ -628,13 +634,13 @@
 - **The agent waits like Claude Code.** The prompt now requires one background
   launch, one Monitor, and no tail/sleep/BashOutput polling loops; tool elapsed
   time is recorded so usage can prove it. SDK task tools are exposed in Customize.
-- **Left panel** has separate â€œnew videoâ€ and â€œadd sceneâ€ buttons in their own
+- **Left panel** has separate “new video” and “add scene” buttons in their own
   sections, hides secondary metadata as the panel narrows, and never overflows.
 - **Playback** seeks the baked MP4 when metadata arrives and calls play() inside
   the click gesture, so the first frame and its audio start together.
 - **Full-quality previews.** Baked MP4s play at their native resolution. The
   app engine now renders previews at 1080p by default; 480p is opt-in and saved.
-  Existing â€œlowâ€ defaults migrate to high.
+  Existing “low” defaults migrate to high.
 - **Registration cannot look lost.** `register_render` saves the render and
   returns without building a contact sheet, so an interrupted tool result no
   longer hides a completed registration. `list_videos` reports the render file
@@ -643,7 +649,7 @@
 - **Contact sheet pages have no black cells.** Pages end on a whole row and the
   interval absorbs the remainder.
 
-## 1.6.1 â€” skill-engine films match their MP4
+## 1.6.1 — skill-engine films match their MP4
 
 - **The player follows the film's own frame.** A skill that renders a vertical
   Short no longer appears stretched into the project's 16:9 canvas. The stage
@@ -656,7 +662,7 @@
   duration is the film; engine cut points are used while they still match the
   rows; rows without a cut are placed in their gap; a reorder or delete spreads
   the rows proportionally instead of collapsing the lane to half the picture.
-  This is the â€œtimeline ends before the videoâ€ bug.
+  This is the “timeline ends before the video” bug.
 - **Playhead dragging no longer jumps.** The playback clock checks the live
   playing flag before writing a frame, so a scrub that pauses cannot be
   overwritten by the frame already in flight. Scrubbing captures the ruler rect
@@ -701,7 +707,7 @@
   handoff journal are gone. The README codebase map and `docs/dsl.md` reflect the
   current files and format.
 
-## 1.6.0 â€” Stickman Video Director and reliable large-skill updates
+## 1.6.0 — Stickman Video Director and reliable large-skill updates
 
 - **New built-in: Stickman Video Director.** The catalogue now offers
   `kaomei/stickman-video-director` (`directing-stickman-videos`): stickman
@@ -716,20 +722,20 @@
   are no longer mistaken for failed web pages. A real install was verified
   against all 1,928 upstream files with zero missing.
 - **Faster, safer skill updates.** Update checks compare the lightweight root
-  tree SHA instead of downloading a giant recursive tree; Lemo-Opuscarâ€™s check
+  tree SHA instead of downloading a giant recursive tree; Lemo-Opuscar’s check
   no longer times out. Motion Design was updated end-to-end from the UI path
   and the new skill reports current.
 - **Staging stays out of the skill roots.** A half-downloaded package used to
-  sit under `~/.claude/skills/.stage-â€¦`, where the official discovery could show
+  sit under `~/.claude/skills/.stage-…`, where the official discovery could show
   it as a skill. Staging now lives in `~/.deepmotioncode/.staging` and is only
   swapped in after validation.
 - **Setup respects package.json.** When a package ships a manifest, Setup runs
-  `npm install --no-save`, using the authorâ€™s pinned versions instead of
+  `npm install --no-save`, using the author’s pinned versions instead of
   resolving the latest by name.
-- **Test isolation.** `userSkillsDir()` no longer reads the developerâ€™s real
+- **Test isolation.** `userSkillsDir()` no longer reads the developer’s real
   `~/.claude/skills` during tests.
 
-## 1.5.2 â€” render can no longer freeze the editor
+## 1.5.2 — render can no longer freeze the editor
 
 - **MCP images are valid MCP content.** `review_video` and the contact sheet
   returned by `register_render` used the Anthropic message shape
@@ -755,13 +761,13 @@
   locally when the SDK has not sent progress yet, and the work bar names the
   running call and its command.
 
-## 1.5.1 â€” truthful running state and consistent Bash rows
+## 1.5.1 — truthful running state and consistent Bash rows
 
-- **A running tool never says â€œdoneâ€.** The closed Bash row used to fall back to
-  the literal text â€œdoneâ€ when it had no output yet, even while the spinner was
+- **A running tool never says “done”.** The closed Bash row used to fall back to
+  the literal text “done” when it had no output yet, even while the spinner was
   still running. A running row now shows no result line, an elapsed chip
-  (`4m 05s`), and the work bar names the real call â€” â€œRunning Bashâ€ with the
-  command â€” instead of a rotating â€œPonderingâ€¦â€ while the command is still going.
+  (`4m 05s`), and the work bar names the real call — “Running Bash” with the
+  command — instead of a rotating “Pondering…” while the command is still going.
 - **One shape for every Bash row.** Collapsed Bash rows clamp the command to two
   lines and the output to three; expanded rows wrap long commands and cap output
   at 260 px with their own scroll. Every row is the same width and the same
@@ -773,7 +779,7 @@
   the installer is a little larger but a release build no longer spends minutes
   grinding an 800 MB app through `7za -mx=9`.
 
-## 1.5.0 â€” skill films become editable scenes, one-sheet review and batching
+## 1.5.0 — skill films become editable scenes, one-sheet review and batching
 
 - **A skill-rendered film now has real scenes.** `register_render` reads the
   engine's timed scene index (HyperFrames `index.html` + `compositions/`, or an
@@ -797,7 +803,7 @@
   `generate_sound` accepts every effect as `sounds: [...]`; the chat shows one
   expandable row with all results. Cloud sound credits are still per rendered
   clip; batching saves calls, not credits.
-- **Audio that reaches the film.** Long â€œeffectâ€ beds (the 30s designed sounds)
+- **Audio that reaches the film.** Long “effect” beds (the 30s designed sounds)
   now duck under narration like music, and short effects over a line step back
   further. A baked film exposes **Film audio / Timeline audio** in the player and
   a **Mix timeline audio** action, so moving a sound on the timeline is audible
@@ -812,16 +818,16 @@
   states that writes outside the project are blocked, so the agent stops
   retrying the memory folder.
 
-## 1.4.0 â€” plugins, tested MCPs and honest engine labels
+## 1.4.0 — plugins, tested MCPs and honest engine labels
 
-- **Plugin library.** `Customize â†’ Plugins` installs official Claude Code plugin
+- **Plugin library.** `Customize → Plugins` installs official Claude Code plugin
   packages through `plugins: [{ type: 'local', path }]`, not a custom runtime.
   HyperFrames by HeyGen is a built-in library card: Download verifies the
   release archive and its checksum, Setup runs the plugin's own pinned CLI, and
   the card only switches the plugin on after that passes. GitHub marketplace /
   folder installs and folder uploads are validated for a real plugin manifest and
   video relevance; unrelated plugins are rejected before they reach the SDK.
-- **MCP library.** `Customize â†’ MCPs` manages external Model Context Protocol
+- **MCP library.** `Customize → MCPs` manages external Model Context Protocol
   servers from a curated, video-only library (FFmpeg tools, CaptionsEasy,
   MakeAIVideo, DemoMagic). Install writes a server config; Setup connects with
   the real MCP client, lists its tools and stores the result. A server is only
@@ -832,8 +838,8 @@
 - **Engine chip in chat.** App tool rows now say which engine actually ran:
   Whisper / voice engine / Estimated for `narration_map`, ElevenLabs / local
   voices for voice, the sound engine for effects, React for previews, ffmpeg for
-  audio mixing and â€œSkill engineâ€ for baked renders. External MCP rows show their
-  server name. No more guessing from a generic â€œBoth enginesâ€ tag.
+  audio mixing and “Skill engine” for baked renders. External MCP rows show their
+  server name. No more guessing from a generic “Both engines” tag.
 - **Slash attachments are real.** The `/` picker now has **Plugins** and **MCPs**
   groups beside Skills. A picked plugin skill is attached by its canonical
   `plugin:skill` name; the turn prompt now tells the agent to load it with the
@@ -848,17 +854,17 @@
   transport, tool count, setup state, progress/cancel, details and private key
   forms. Cards wrap instead of clipping at narrow widths.
 
-## 1.3.0 â€” full-resolution export, real transcription and no stuck turns
+## 1.3.0 — full-resolution export, real transcription and no stuck turns
 
 - **Vertical export keeps its resolution.** Web export chose a *height* and
-  derived the width from the aspect, so a 1080Ã—1920 project exported as
-  608Ã—1080. The export dialog now chooses a **width** (Full / 75% / Half), and
-  Full sends the canvas width (1080), producing 1080Ã—1920. The summary and toast
+  derived the width from the aspect, so a 1080×1920 project exported as
+  608×1080. The export dialog now chooses a **width** (Full / 75% / Half), and
+  Full sends the canvas width (1080), producing 1080×1920. The summary and toast
   show the real output size.
 - **No more stuck after the final message.** The chat store reconciles with the
   saved transcript and releases the composer if the SSE stream closes without a
   terminal `done`; the auto-register scan has a 20s cap; unfinished tool rows are
-  closed as â€œstoppedâ€. Web export has a stall watchdog (3 minutes with no
+  closed as “stopped”. Web export has a stall watchdog (3 minutes with no
   progress) and an overall cap, so a browser renderer that stops painting ends
   with a real error instead of a frozen app.
 - **Real transcription in narration_map.** Placed voice clips (not only a
@@ -870,7 +876,7 @@
   not separate `generate_voice` clips at scene starts. `narration_map` reports
   `silent_gaps` for any gap over 0.8s and the fit/move steps to close it; the
   prompt requires the exact requested total duration.
-- **Video naming.** If the active video is still â€œVideo 1â€/â€œUntitledâ€ and the
+- **Video naming.** If the active video is still “Video 1”/“Untitled” and the
   request names the film, the agent renames it with `rename_video` before
   finishing.
 - **Python commands work in Bash.** The app finds the real Python folder even
@@ -878,14 +884,14 @@
   `python`/`python3`/`pip`/`pip3` launchers for `py`-only installs.
 - **Read path trap fixed.** A `Read /tmp/...` from Git Bash is denied with a
   clear instruction to use the project `.deepmotion/tmp/` or the Windows TEMP
-  path, instead of a raw â€œFile does not existâ€.
+  path, instead of a raw “File does not exist”.
 - **Tool UI truthfulness.** Failed tools show the real first error line, not
-  â€œFailedâ€. Successful tools with no output no longer print fake â€œdone/okâ€;
-  video rename/switch/delete rows show the video name instead of `v_â€¦` ids. Bash
+  “Failed”. Successful tools with no output no longer print fake “done/ok”;
+  video rename/switch/delete rows show the video name instead of `v_…` ids. Bash
   output has no scrollbar while collapsed and expands to the full output when
   opened; Write follows the same rule.
 
-## 1.2.0 â€” engine policy, preview audio and faster turns
+## 1.2.0 — engine policy, preview audio and faster turns
 
 - **The preview now has sound.** `readVolume()` treated a missing stored value
   as `Number(null) === 0`, so the player started at 0% and every finished
@@ -893,7 +899,7 @@
   it), while a silent baked MP4 keeps the timeline soundtrack. This was the
   reason the GPS film looked like it had no voiceover even though the MP4 had an
   AAC audio stream.
-- **Engine policy setting.** Settings â†’ Engines offers **Auto â€” app + skill
+- **Engine policy setting.** Settings → Engines offers **Auto — app + skill
   engines** and **App engine only**. Auto uses a skill's renderer/TTS/SFX only
   where the package actually provides them, then falls back to DMC. App only
   uses DMC React/Canvas, voice, sound effects and narration_map; `register_render`
@@ -929,17 +935,17 @@
   `mix_render_audio` mixes or preserves it; Preview uses the MP4's audio for a
   baked film and the timeline soundtrack only for a silent one.
 
-## 1.1.0 â€” background work, official SDK updates and a closer Claude Code chat
+## 1.1.0 — background work, official SDK updates and a closer Claude Code chat
 
 - **Tool rows are closer to Claude Code.** Read shows the file and the exact
   `lines x-y` that came back; Bash shows the command and the first output lines
   outside, then the full command/output when expanded; Write shows the file
   name, line count and the first lines outside, opens the same file in the
   centre editor when expanded or clicked; Edit stays in the chat with a
-  `modified` label for a one-line change and `N lines added Â· M lines removed`
+  `modified` label for a one-line change and `N lines added · M lines removed`
   for a larger one. Scene sidecars open under their scene name, not their
   generated id.
-- **Official Claude Agent SDK updates.** Settings â†’ This machine checks the
+- **Official Claude Agent SDK updates.** Settings → This machine checks the
   official npm registry (`@anthropic-ai/claude-agent-sdk` and its native
   runtime), shows installed vs latest, downloads and installs a newer release
   into the app home with progress/cancel, and switches to it on the next turn.
@@ -966,7 +972,7 @@
   scene Re-render controls.
 - **The baked preview no longer clears itself.** A per-scene effect ran in the
   same commit as the baked-film effect and reset the URL to empty; that is why a
-  skill film existed on disk but the centre player said â€œNo preview yetâ€.
+  skill film existed on disk but the centre player said “No preview yet”.
 - **Skill paths are repaired and built-ins stay built-in.** Stale
   `~/.deepmotioncode/skills` paths are rewritten to the package the SDK actually
   discovers (`~/.claude/skills` or the bundled folder). A shipped/catalogue
@@ -987,7 +993,7 @@
 - **Setup paths.** This machine lists the projects folder, official user skills
   folder and bundled skills folder beside ffmpeg/Python/browser status.
 
-## 1.0.0 â€” the Claude Agent SDK replaces the custom agent
+## 1.0.0 — the Claude Agent SDK replaces the custom agent
 
 - **The agent is now the official Claude Agent SDK.** `query()` owns the loop,
   context, compaction, sessions, tools, skills and permissions. The custom agent
@@ -1016,18 +1022,18 @@
 - **Skill-owned engines can deliver an MP4.** `register_render` records a baked
   film; Preview, Timeline duration and Export use the MP4 instead of running the
   scene renderer on stale metadata.
-- **Chat is a Claude Code transcript.** Flat rows, `âº` tool bullets, indented `âŽ¿` results, inline edit diffs, thinking rows, plan checklists and one generic renderer for every official tool and `mcp__dmc__*` action. The chat no longer prints the same assistant paragraph twice: streamed text is reused by the final assistant message, and legacy duplicate text rows are dropped when a transcript is rendered.
+- **Chat is a Claude Code transcript.** Flat rows, `⏺` tool bullets, indented `⎿` results, inline edit diffs, thinking rows, plan checklists and one generic renderer for every official tool and `mcp__dmc__*` action. The chat no longer prints the same assistant paragraph twice: streamed text is reused by the final assistant message, and legacy duplicate text rows are dropped when a transcript is rendered.
 - **Chat commands and mentions.** `/` opens the Claude Code command surface (`/clear`, `/compact`, `/model`, `/permissions`, `/context`, `/cost`, `/export`, `/skills`, `/resume`, `/init`, `/help`) plus official skills; `@` lists scenes and project files, and file mentions use the SDK's own `@path` expansion.
-- **Live session events.** The status line clarifies that the skill count is **available**, not loaded, and shows loaded skills, subagent tasks, compaction notices and a rotating Claude Code work indicator (`Vibing`, `Crafting`, `Pondering`, â€¦). Tool rows use `âº` and `âŽ¿` result lines.
+- **Live session events.** The status line clarifies that the skill count is **available**, not loaded, and shows loaded skills, subagent tasks, compaction notices and a rotating Claude Code work indicator (`Vibing`, `Crafting`, `Pondering`, …). Tool rows use `⏺` and `⎿` result lines.
 - **Timeline and left panel pass.** The timeline has real horizontal scrolling, sticky layer heads/ruler, a playhead spanning every lane, an add-scene action and a zoom readout; scene rows open the `.tsx`/`.html` sidecar, can be duplicated, and actions reveal on hover. Tab strips are unchanged.
 - **Long renders no longer wedge the app.** The MCP call's abort signal and the turn's stop signal now reach the tool state, a scene render has a finite timeout, and scene-by-scene progress is streamed into the working indicator. Stop cancels the browser render instead of leaving the app busy.
 - **Export understands baked films.** A skill-rendered MP4 gets a dedicated export card and is copied into `exports/` without re-running the scene renderer.
-- **Settings reorganized.** â€œVoiceover & sound effectsâ€ replaces the old sound tab; Setup moved into **This machine**, with Whisper downloads, Claude Code runtime/Git Bash status, ffmpeg/Python/browser links, skills and project paths in one place.
+- **Settings reorganized.** “Voiceover & sound effects” replaces the old sound tab; Setup moved into **This machine**, with Whisper downloads, Claude Code runtime/Git Bash status, ffmpeg/Python/browser links, skills and project paths in one place.
 - **Dashboard, header, tabs and side panels.** New wide dashboard with recent-project cards, canvas presets and an agent preview; compact responsive header with panel controls; editor tab strip and preview transport cleaned up (removed duplicate render/resolution/checkerboard/safe-area clutter).
 - **Timeline pass.** Horizontal scrolling, sticky ruler and layer heads, a playhead spanning every lane, add-scene and zoom readout, clip polish and responsive controls.
-- **Claude Code tool inner UI.** Edit now renders a side-by-side old/new diff card with file name and +/- counts; Write shows the file and line count; Bash shows `$ command` plus output; official/MCP tools share the same `âº â€¦ âŽ¿` rows.
+- **Claude Code tool inner UI.** Edit now renders a side-by-side old/new diff card with file name and +/- counts; Write shows the file and line count; Bash shows `$ command` plus output; official/MCP tools share the same `⏺ … ⎿` rows.
 - **Playhead and timeline fixes.** The timeline head width is measured instead of hard-coded, so clicking/dragging the playhead lands exactly under the pointer; the line spans every lane and is directly draggable.
-- **Chat polish.** Read image results show a small thumbnail and file name inline, with the full image one click away; scene ids are replaced by scene/file names in Read/Edit/Write/MCP rows; render preview rows show live progress and open into their output. The composer now has the Claude Code `â€º` prompt, attach button, model/effort, permission chip, context/compact meter and Claude-style slash/@ menus and attachment cards.
+- **Chat polish.** Read image results show a small thumbnail and file name inline, with the full image one click away; scene ids are replaced by scene/file names in Read/Edit/Write/MCP rows; render preview rows show live progress and open into their output. The composer now has the Claude Code `›` prompt, attach button, model/effort, permission chip, context/compact meter and Claude-style slash/@ menus and attachment cards.
 - **Preview controls.** Re-render and preview quality are restored; duplicate checkerboard/safe-area/FPS clutter stays removed. Export card, dashboard, header, tab strip and left panel remain responsive.
 - **Workspace access.** Settings now has three modes: Read only (no file/app mutation), Write (open project only), and Full (all projects and outside DeepMotionCode). Full mode exposes list_projects, list_scenes, create_project, open_project and rename_project tools; a project switch opens the project in the editor. In write mode those project-level writers are hidden.
 - **Playback/tool UI cleanup.** Playback transport buttons are restored (play/pause, step, loop, re-render, preview quality); timeline playhead now uses the measured ruler origin so clicks land where the pointer is. Scene/asset ids are replaced by friendly names in Read/Edit/Write/MCP rows, Read images show thumbnails, and Edit uses a side-by-side old/new diff card.
@@ -1045,9 +1051,9 @@
   compressor, old coding tools and their tests. Version 1.0.0 is the cutover
   release; the remaining editor-panel polish is tracked as a follow-up.
 
-## 0.9.0 â€” real word timings, a Setup page, a leaner tool menu
+## 0.9.0 — real word timings, a Setup page, a leaner tool menu
 
-- **Whisper.cpp runs locally for real word timestamps.** Settings â†’ Setup can
+- **Whisper.cpp runs locally for real word timestamps.** Settings → Setup can
   download the CPU engine and one ggml model (`base.en` for English,
   `small-q5_1` for Urdu/Hindi/mixed) with byte progress and cancel. Once present,
   `generate_narration` and `narration_map` get word-level times from the audio
@@ -1070,7 +1076,7 @@
   `list_skills`, `load_skill`, `read_skill_file`) remain executable for old
   transcripts but are hidden from the model and Customize. `skill_view` now says
   plainly that the turn is already preloaded and it is for unshown resources.
-- **No hard â€œread a skill firstâ€ gate.** Preloading the matching material is the
+- **No hard “read a skill first” gate.** Preloading the matching material is the
   route; a scene write is never blocked by `skill_required`/`style_required`.
   The prompt was rewritten to use the loaded material instead of naming a
   playbook to read, and the attached-chip block no longer asks for a second
@@ -1080,7 +1086,7 @@
   when Whisper is not installed. `generate_narration` reports the same and keeps
   working if transcription fails.
 
-## 0.8.0 â€” the chat shows what it loaded, skills open whole, catalogue downloads
+## 0.8.0 — the chat shows what it loaded, skills open whole, catalogue downloads
 
 - **The chat now records context, not only calls.** Before the first model call
   the agent emits a `context` step listing every skill it preloaded, why it was
@@ -1091,7 +1097,7 @@
   never used it. A skill that was only *suggested* is not claimed as loaded.
 - **Every tool row names its call and exposes its input.** The closed row shows
   the tool name beside the sentence; the open row keeps the formatted result and
-  adds a collapsible â€œInputâ€ with the stored call payload. `skill_view` labels
+  adds a collapsible “Input” with the stored call payload. `skill_view` labels
   now include the file, section or grep window, so two reads of one skill are
   distinguishable.
 - **A turn's tokens and cost are visible.** Finished and live turns show prompt
@@ -1104,7 +1110,7 @@
 - **Skill View is the whole package.** The detail pane shows SKILL.md plus a
   package file tree, installed library guides, all styles and library resources;
   any text file opens raw in place. The skill-file route uses the same resolver
-  as `skill_view`, so it can read `runtime/â€¦` without widening the path guard.
+  as `skill_view`, so it can read `runtime/…` without widening the path guard.
 - **Built-in catalogue instead of bundling.** Lemo-Opuscar and Motion Design are
   no longer packed into the installer. They appear as built-in cards with
   **Download**; the server chooses the upstream URL, the normal GitHub job shows
@@ -1118,11 +1124,11 @@
 - The system prompt no longer points referenced scenes at the retired
   `edit_file`; it names `patch`.
 
-## 0.7.8 â€” backend audit: state safety, setup safety and render truth
+## 0.7.8 — backend audit: state safety, setup safety and render truth
 
 - **Checkpoint ids are validated.** `deleteCheckpoint`/`restoreCheckpoint` used
   the URL id directly in `path.join`; a crafted id could recursively delete
-  directories outside the project. Ids now match `cp_â€¦` and must exist in the
+  directories outside the project. Ids now match `cp_…` and must exist in the
   folder's index.
 - **Video scene ids are validated.** A crafted `videos[].sceneIds` could make
   `deleteVideo` or `asset-owners` address arbitrary `.json` files. Scene ids are
@@ -1166,17 +1172,17 @@
 - **Body-parser errors keep their status** (400 malformed JSON, 413 too large)
   instead of becoming generic 500s.
 
-## 0.7.7 â€” the skillâ€™s whole library is the playbook
+## 0.7.7 — the skill’s whole library is the playbook
 
-- **One resolver for skill material.** Package files, `runtime/â€¦`, style slugs
+- **One resolver for skill material.** Package files, `runtime/…`, style slugs
   and titles, nested references and bare asset names all resolve through the
   same server path, so `skill_view`, `skill_asset` and `skill_run` cannot
   disagree about where a skill keeps its work.
-- **Style candidates are ranked against the request.** Every style skillâ€™s
+- **Style candidates are ranked against the request.** Every style skill’s
   package references and installed styles get a title/body score. A style named
-  in the brief â€” â€œimpastoâ€, â€œswissâ€, â€œwatercolourâ€ â€” is treated as a match, and
+  in the brief — “impasto”, “swiss”, “watercolour” — is treated as a match, and
   the closest candidates are loaded into the turn with exact `file_path`s. The
-  top candidateâ€™s document is preloaded (whole when the style is named).
+  top candidate’s document is preloaded (whole when the style is named).
 - **`skill_view` returns the complete manifest.** Package references (including
   nested `director/`, `patterns/` folders), scripts, presets, binary assets,
   runtime guides, installed styles and runtime resources are listed in one
@@ -1189,9 +1195,9 @@
 - **Audio import reuses the project copy.** A missing `~/Downloads` path matches
   the uploaded asset by normalized name and hash suffix, places that existing
   file without copying it again, and falls back to the shared library. Sound
-  paths may contain parentheses, so the userâ€™s own filename stays valid.
+  paths may contain parentheses, so the user’s own filename stays valid.
 - **Library readiness is generic.** A runtime is ready when it contains source
-  files, guides or styles â€” not only when one particular library ships
+  files, guides or styles — not only when one particular library ships
   `core/render/still.mjs`.
 - **The project map is not silently cut.** `buildContext` now keeps 24k chars
   instead of 7k, so the skill index, engine references and assets survive a
@@ -1200,7 +1206,7 @@
   names from the workflow and voice guidance; retrieval and manifests carry the
   specifics.
 
-## 0.7.6 â€” no hardcoded playbook names; every installed skill exposes its files
+## 0.7.6 — no hardcoded playbook names; every installed skill exposes its files
 
 - **The prompt is provider-neutral.** Removed the Lemo-Opuscar and HyperFrames
   names from system instructions. The contract is now generic: the retrieved or
@@ -1214,7 +1220,7 @@
 - **Style paths are normalised generically.** A retrieved style reference and
   its actual `runtime/styles/<slug>/STYLE.md` both work.
 
-## 0.7.5 â€” skill manifests, runtime styles and references are part of the turn
+## 0.7.5 — skill manifests, runtime styles and references are part of the turn
 
 - **Search reaches runtime styles.** `search_skills` now scans installed library
   style files such as `runtime/styles/swiss-motion/STYLE.md`, not only the two-file
@@ -1231,12 +1237,12 @@
   missing, import matches the existing project asset and saves it to the shared
   library.
 
-## 0.7.4 â€” Lemo styles resolve and attached context is not a stub
+## 0.7.4 — Lemo styles resolve and attached context is not a stub
 
 - **Style paths resolve to the installed library.** `references/styles/swiss.md`
   (and the same path under `runtime/`) now resolves to
   `styles/swiss-motion/STYLE.md` through a prefix match instead of failing with
-  â€œnot a file of lemo-opuscarâ€.
+  “not a file of lemo-opuscar”.
 - **Retrieved style skills are loaded, not just indexed.** The top retrieved
   style skill now contributes its body and installed `AGENTS.md` guide even when
   it was named in the request instead of attached with `/`.
@@ -1248,9 +1254,9 @@
   on the music lane and saves it to the shared library.
 - **`list_files` now includes assets**, not only scenes/project source.
 
-## 0.7.3 â€” attached skills carry their library, and local music can come in
+## 0.7.3 — attached skills carry their library, and local music can come in
 
-- **Attached loader skills now arrive with their library guide.** Lemoâ€™s
+- **Attached loader skills now arrive with their library guide.** Lemo’s
   `SKILL.md` is a setup wrapper; attaching it used to inject only the wrapper,
   so the agent defaulted to the generic scene contract. The turn now also
   injects the installed `runtime/AGENTS.md` guide and tells the agent that setup
@@ -1263,16 +1269,16 @@
 - **Music import has a compact result card.** It shows the track name, start
   time and whether it reached the library, not the source path or JSON.
 
-## 0.7.2 â€” skills choose their engine during setup
+## 0.7.2 — skills choose their engine during setup
 
 - **Setup decides the renderer.** After reading a package, the agent records
   `cinematic` (React), `fast` (Canvas) or `both` with `skill_setup({ action:
   "engine" })`. The choice is persisted, shown on the skill card, and used by
   `list_skills`/`skills_list`; the other engine no longer sees the skill.
 - **The test project follows the engine.** A setup project starts empty with
-  the packageâ€™s declared engine. If the agent narrows an unknown package, the
+  the package’s declared engine. If the agent narrows an unknown package, the
   setup project switches engine before the first scene, so a Canvas-only skill
-  is never â€œtestedâ€ in a React project (or the reverse). The switch is refused
+  is never “tested” in a React project (or the reverse). The switch is refused
   once scenes exist, because the two renderers cannot be converted.
 - **Shared dependencies for both.** `both` packages install their dependency
   set once and use it from either engine; they are not duplicated per engine.
@@ -1294,16 +1300,16 @@
   `set_video` uses a switch icon and says only which film is open. Both hide
   ids, JSON, arguments and duplicate output.
 
-## 0.7.1 â€” setup never touches your film
+## 0.7.1 — setup never touches your film
 
 - **Setup is isolated.** Starting setup creates a fresh project and a new chat; the test film lives there, never in the open project.
 - **Install progress is real.** GitHub installs run as cancellable jobs and show downloaded bytes, total size, speed, file count and phase. The add-skill form is locked while one runs.
 - **One Add new skill flow.** GitHub and folder upload are the two choices; writing a blank skill was removed. GitHub packages can be updated from their official source, uploads cannot.
-- **Built-ins are full packages.** Lemo-Opuscar and Motion Design ship as app skills; fragmented design style packages are gone. Lemo library dependencies are part of its setup gate, and its cloned `AGENTS.md`/style files are readable through `runtime/â€¦` after setup.
-- **Voices follow Settings.** Voice engine and ElevenLabs model moved to Settings. Customize â†’ Voices shows the selected engine only; local voices are starred from the full library into My voices.
+- **Built-ins are full packages.** Lemo-Opuscar and Motion Design ship as app skills; fragmented design style packages are gone. Lemo library dependencies are part of its setup gate, and its cloned `AGENTS.md`/style files are readable through `runtime/…` after setup.
+- **Voices follow Settings.** Voice engine and ElevenLabs model moved to Settings. Customize → Voices shows the selected engine only; local voices are starred from the full library into My voices.
 - **Search rows are queries, not forms.** `search_files` and `search_skills` show the pattern and matching lines only.
 
-## 0.7.0 â€” installed skills are set up before use
+## 0.7.0 — installed skills are set up before use
 
 - **Live tool rows speak in the present tense.** `Rendering 3 scenes` becomes
   `Rendered 3 scenes` when the result lands; a running render expands to its
@@ -1335,11 +1341,11 @@
   `SKILL.md` and its linked `files`; `read_skill_file` returns the whole reference
   by default. The old 60-line preview was the reason an agent could not follow a
   playbook. The index carries when-to-use, engine and package size.
-- **One install, one package.** GitHub and folder installs keep the authorâ€™s
+- **One install, one package.** GitHub and folder installs keep the author’s
   exact bytes and canonical name, reject non-video packages before keeping them,
   and never create duplicate skills for one package.
 
-## 0.6.8 â€” skills are retrieved, then read before the first frame
+## 0.6.8 — skills are retrieved, then read before the first frame
 
 - **Skill retrieval works on real briefs.** `skillsForQuery` used to scan whole
   skill bodies requiring every word of a sentence, so a Titanic documentary brief
@@ -1352,7 +1358,7 @@
   one `references/styles/<slug>.md` must be read too. If no skill is installed the
   gate is bypassed, so ordinary projects are never blocked. A failed read does not
   count as a read.
-- **A plan is written once, with the method.** `set_plan` asks for 3â€“6 steps naming
+- **A plan is written once, with the method.** `set_plan` asks for 3–6 steps naming
   the skill/tool and the scene, voice or sound each produces, plus the look and
   runtime; the prompt says not to re-plan at the end or after a render. Repeated
   identical plans return the saved plan instead of creating another one.
@@ -1367,10 +1373,10 @@
   assistant turn is marked continued, and the backend replays the stopped turn's
   saved `api` transcript (tool calls and results included) before the hidden
   continuation request. An interrupted tool call is repaired with an explicit
-  â€œnot runâ€ result instead of leaving an unanswered call.
+  “not run” result instead of leaving an unanswered call.
 - **The prompt reads like an operating brief.** The studio prompt is now grouped
-  into clear blocks â€” role, objective, scope, workflow, tool protocol, craft,
-  narration, execution/recovery, shape, guardrails, output and examples â€” with
+  into clear blocks — role, objective, scope, workflow, tool protocol, craft,
+  narration, execution/recovery, shape, guardrails, output and examples — with
   context/environment kept as a separate dynamic block. The scene gate only
   applies to the first content write of a new scene; editing existing content no
   longer forces a skill read.
@@ -1379,19 +1385,19 @@
   other payload noise; opened cards have real padding; an empty result says so
   instead of dumping the call's arguments; the render icon is a play glyph.
   Scene cards now read `Added N scenes` / `Updated N scenes` / `Rendered N scenes`
-  / `Reviewed N scenes` / `Patched N scenes` with no second â€œN callsâ€ cell;
+  / `Reviewed N scenes` / `Patched N scenes` with no second “N calls” cell;
   add/update/review bodies list real scene names without ids; render shows input
   and output; review shows the verdict, not a note count. Writes and patches share
-  one compact diff card with green/red `+N âˆ’N` beside the title and wrapped code.
+  one compact diff card with green/red `+N −N` beside the title and wrapped code.
 - **Files-changed card is one line.** The film label no longer sits on a second
   line: the header reads `Vid 2 and 11 files changed`, with the full film name
   kept in its tooltip. Long labels ellipsize instead of wrapping the row.
 
-## 0.6.7 â€” previews stay with their video
+## 0.6.7 — previews stay with their video
 
 - **One preview directory implementation.** `previewDirFor` and the preview
   writer now share the same function; the duplicate copy had a broken character
-  class and reduced every video id to â€œwâ€, so a render could be written into (or
+  class and reduced every video id to “w”, so a render could be written into (or
   read from) the wrong film's folder.
 - **DMCKIT counters seek correctly.** Setting an animation's `currentTime` in
   headless Chrome does not fire `Animation.onframe`; the seek loop now calls it.
@@ -1400,19 +1406,19 @@
 - **The Blender film's version scene** now shows `5.3` from its first frame instead
   of counting from `0.0`, and the scene was re-rendered.
 
-## 0.6.6 â€” skills that behave like skills
+## 0.6.6 — skills that behave like skills
 
-- **A â€œ/â€ skill is loaded, not suggested.** Picking a skill in the composer now puts
+- **A “/” skill is loaded, not suggested.** Picking a skill in the composer now puts
   its body in the turn context before the first tool call; the agent no longer has
   to decide to call `skill_view`, and a work turn cannot start without it.
 - **The request bubble and the pinned prompt show what was attached.** Skill and
   rule chips travel on the user message, render in the bubble, survive a reload and
   stay visible in the sticky prompt.
 - **Packages install exactly as written.** `Add package` accepts a folder or GitHub
-  link, keeps the authorâ€™s `SKILL.md` and frontmatter, and carries references,
+  link, keeps the author’s `SKILL.md` and frontmatter, and carries references,
   scripts and binary assets. Limits are now 500 files / 64 MB / 20 MB per file;
   any file type is accepted and unsafe paths are refused. The old app-marker gate
-  is gone â€” the engine tag filters a skill instead of the app refusing the package.
+  is gone — the engine tag filters a skill instead of the app refusing the package.
 - **Assets and scripts are first-class.** `skill_asset` copies a bundled image,
   clip, sound, font or SVG into the project and returns a URL; `skill_run` runs a
   script shipped by a trusted skill in its own folder. The skill files index now
@@ -1428,8 +1434,8 @@
 - **Docs and tests** cover exact package installs, binary upload, skill assets,
   skill scripts, the GSAP seek path and the corrected skill names (`388` tests).
 
-- **Package skill import is paused.** Customize â†’ Skills shows â€œAdd package
-  (soon)â€ disabled; GitHub package installs and folder uploads return a clear
+- **Package skill import is paused.** Customize → Skills shows “Add package
+  (soon)” disabled; GitHub package installs and folder uploads return a clear
   `skill_import_coming_soon` error from the backend. The **New skill** form still
   writes a skill normally. The `install_skill` tool is no longer offered to the
   agent; its executor stays for old transcripts and returns the same message.
@@ -1462,23 +1468,23 @@
   `window.motion`, and the renderer rewrites that destructure in old scene files
   so an existing film does not stay black.
 - **A page read no longer succeeds with an empty body.** Blocked, paywalled and
-  JS-only pages used to return `{ok:true, content:""}` â€” the row showed only the
+  JS-only pages used to return `{ok:true, content:""}` — the row showed only the
   URL, and the agent had nothing to cite. Both engines now return `page_empty`
-  with a â€œread another resultâ€ hint. Search rows and exported transcripts show
+  with a “read another result” hint. Search rows and exported transcripts show
   each result's **summary**, not just its title and URL.
 - **One search is enough.** The search result hint now says the summary is the
-  answer, and to `web_extract` one page if a fact is missing â€” rephrasing the
+  answer, and to `web_extract` one page if a fact is missing — rephrasing the
   same query returns the same pages. The product-vs-concept rule handles
-  â€œGameLoop on PUBG Mobileâ€ before the turn is spent on the wrong film.
+  “GameLoop on PUBG Mobile” before the turn is spent on the wrong film.
 - **A named length is a target, not a contract.** A 15-second ask may land at
-  17â€“19 seconds when the language needs the words; the prompt no longer invites
+  17–19 seconds when the language needs the words; the prompt no longer invites
   a paid re-record to shave seconds. Re-record only a bad read.
 - `cinematic-scene` is named as the pre-scene read, and the first scene is a
   smoke test: render that one scene before writing the rest, so one broken
   contract cannot spread across five.
 - `skill_view` accepts `section`, `offset`, `limit` and `grep`; a wrong section
-  returns the real section list instead of â€œno readable bodyâ€.
-- `review_project` is labelled a **structural** review â€” it cannot see a blank
+  returns the real section list instead of “no readable body”.
+- `review_project` is labelled a **structural** review — it cannot see a blank
   frame; `render_preview` remains the runtime gate.
 - Headlines must be complete from their first frame: emphasis is scale/colour,
   never `opacity: 0` on a key word, and a wrapped line may not leave an orphan
@@ -1488,7 +1494,7 @@
 
 - **The header project menu lists projects only.** No videos or scenes inside it.
   Each row shows the project name and how many videos it holds; video switching
-  stays in the left panelâ€™s Videos tab, where it belongs. The menu is a fixed
+  stays in the left panel’s Videos tab, where it belongs. The menu is a fixed
   288px, rows are 47px with a left-aligned name and count, long names ellipsize
   with the full name in a tooltip, and there is no horizontal scrollbar.
 - The generic menu shortcut wrapper no longer centres `.menu-item-main`, which was
@@ -1499,7 +1505,7 @@
 - **Local search no longer loses the first turn.** The disposable worker now has
   a 40-second cap and one fresh retry; the retry switches ddgs to its `html`
   backend. A cold Python/ddgs start or a rate-limited backend used to surface as
-  â€œNo results foundâ€ on the first search of a turn; the event now fills with real
+  “No results found” on the first search of a turn; the event now fills with real
   hits instead of an error.
 - **The chat prompt is compact again.** The clock / restore / copy cluster is no
   longer a reserved 16px row inside the bubble. It is an absolute overlay in the
@@ -1507,22 +1513,22 @@
   76px, and the clamp mask on the sticky prompt cannot fade the controls. Same
   behaviour for every prompt and for the pinned prompt.
 - **Search events are identical for both engines.** Local ddgs and DeepSeek
-  official both produce â€œSearched â€˜queryâ€™â€ rows with the query line, result
-  count, and title + three-line snippet; a grouped run says â€œN queriesâ€.
+  official both produce “Searched ‘query’” rows with the query line, result
+  count, and title + three-line snippet; a grouped run says “N queries”.
 - Verified live: one turn searched and built a scene with `web_search` +
   `build_scene`; the local event rendered six title/snippet rows; the sticky
-  promptâ€™s footer stayed visible over the mask.
+  prompt’s footer stayed visible over the mask.
 
 ## 0.6.2
 
-- **â€œI cannot search â€” this turn has no toolsâ€ is gone.** A conversation turn used
+- **“I cannot search — this turn has no tools” is gone.** A conversation turn used
   to receive an empty tool list, so a question about the news reached the model
   with a working local search engine but no way to call it. Chat now gets the
   **read-only half** of the toolset: `web_search`, `read_web_page`, file/scene
   reads and skills. Write tools are still absent, so the project cannot change on
   a chat turn.
-- **Lookup requests are work, not chatter.** â€œtum kr web or searchâ€, â€œgoogle â€¦â€,
-  â€œlook up â€¦â€, â€œlatest newsâ€ and the Roman-Urdu lookup verbs are classified as a
+- **Lookup requests are work, not chatter.** “tum kr web or search”, “google …”,
+  “look up …”, “latest news” and the Roman-Urdu lookup verbs are classified as a
   job before any model call. The exact failing message now gets the full toolset.
 - **The chat prompt says what is true:** read-only research is allowed; building
   and editing are not. It no longer tells the model that it has no tools.
@@ -1532,15 +1538,15 @@
   claim the other one is running. Both remain visible in Settings.
 - **Selected engine only, including the cache.** The search and page caches are
   keyed by engine, so switching engines can never replay the other engine's result
-  and label it as the selected one. Live check: official â†’ `engine: deepseek`,
-  billed; local â†’ `engine: local`, free.
+  and label it as the selected one. Live check: official → `engine: deepseek`,
+  billed; local → `engine: local`, free.
 - **Search events are Hermes-shaped for both engines.** A single search reads
-  â€œSearched â€˜queryâ€™â€, a page read names the host (â€œRead openai.comâ€), results are
+  “Searched ‘query’”, a page read names the host (“Read openai.com”), results are
   title + three-line snippet instead of a URL dump, and a grouped run says
-  â€œSearched Â· N queriesâ€.
+  “Searched · N queries”.
 - **Page reads are in the chat toolset too:** `web_extract` is read-only, so a
   conversation can search and open the page it needs without becoming a build.
-- Verified live: a plain chat question (â€œWhat is the latest OpenAI news?â€) called
+- Verified live: a plain chat question (“What is the latest OpenAI news?”) called
   `web_search` and answered from the results; the exact failing message classifies
   as `work/lookup`; the write tools remain out of chat.
 
@@ -1548,15 +1554,15 @@
 
 - **Local web search is now Hermes' ddgs engine, copied exactly.** The previous
   long-lived worker, its forced `auto`/`html` backend loop and the
-  â€œsimplify the query and retryâ€ step are gone. Each query runs in a disposable
-  Python child with a 30-second wall-clock cap â€” `DDGS(timeout=10)` and
+  “simplify the query and retry” step are gone. Each query runs in a disposable
+  Python child with a 30-second wall-clock cap — `DDGS(timeout=10)` and
   `client.text(query, max_results=limit)`, the same calls as Hermes'
-  `plugins/web/ddgs` provider â€” and returns the same
+  `plugins/web/ddgs` provider — and returns the same
   title/url/description/position rows. A hung native request can no longer hold
   the agent.
 - **`read_web_page` still works locally** through a separate one-shot ddgs
   extractor, so switching to the free engine does not lose page reading.
-- **Settings names it honestly:** â€œDuckDuckGo (ddgs) â€” free Â· no keyâ€, with the
+- **Settings names it honestly:** “DuckDuckGo (ddgs) — free · no key”, with the
   installed ddgs version and the same Install / repair action.
 
 ## 0.6.0
@@ -1565,16 +1571,16 @@
   requires `app: deepmotioncode` in its SKILL.md; a coding, office or other-app
   playbook is refused with the exact line to add. The agent's index filters
   anything without the marker, so it can never pull a video turn into a different
-  domain. Customize still lists an old incompatible install â€” with a warning, a
+  domain. Customize still lists an old incompatible install — with a warning, a
   disabled switch and Delete, so it can be cleaned up instead of lingering.
 - **Assets belong to the film that uses them.** The Assets tab shows the open
   film's media by default (`This video`) and the whole project on request
   (`All videos`, with the owning film on each row). Ownership is derived from the
   scene sources and the film's audio, so existing projects need no migration.
-- **Reusable by choice.** Settings â†’ Stock media has â€œSave new assets to the
-  global libraryâ€: stock photos/clips and generated sound effects are copied into
+- **Reusable by choice.** Settings → Stock media has “Save new assets to the
+  global library”: stock photos/clips and generated sound effects are copied into
   the shared library and become available in every project. Narration is never
-  copied â€” a voice take belongs to its script.
+  copied — a voice take belongs to its script.
 - **A film can be started by hand.** Compositions has a labelled New video row;
   it creates and opens an empty film and starts its rename, next to the copy and
   delete actions.
@@ -1584,7 +1590,7 @@
   first, the active video's scenes underneath (click to jump), then the other
   projects with video counts. File gains New Video; Export and Logs are no longer
   duplicated in menus that already have a button.
-- **Files changed reads in two lines:** the count, then the film name â€” not the
+- **Files changed reads in two lines:** the count, then the film name — not the
   film squeezed after the count.
 - **Effort can be changed while a reply runs.** The new level applies to the next
   message, with a composer note saying so; the running turn keeps the level it
@@ -1603,12 +1609,12 @@
 
 - **The context tail is Hermes-shaped.** History now keeps six *complete* turns
   (the same tail `CONTEXT_LIMITS.keepTurns` compacts to), not the last eight
-  messages â€” a message count could keep half a turn and summarise the other half.
+  messages — a message count could keep half a turn and summarise the other half.
 - **Old tool output is demoted, not dropped.** When the replayed transcript no
   longer fits the 200k-character budget, the older turn keeps its shape: tool
-  results become a 1.2k stub with a â€œcall the tool againâ€ marker and long
+  results become a 1.2k stub with a “call the tool again” marker and long
   reasoning is cut to 1.5k. Before this, an over-budget turn was dropped whole and
-  its unanswered `tool_calls` were repaired as â€œinterruptedâ€, which read like a
+  its unanswered `tool_calls` were repaired as “interrupted”, which read like a
   failure. Mirrors Hermes' `_lean_recovery_stub`.
 - **A stopped or failed turn keeps its transcript too.** `api` is now written on
   the stop and error records as well (capped 160k, 12k per tool result), so a
@@ -1622,7 +1628,7 @@
   so a pasted 7.5k-character script lost half its instructions on the next turn.
   User messages now keep 16,000; assistant replies still 4,000; the transcript
   budget bounds the total.
-- Verified from code and a live `toApiMessages` probe (300k tool result â†’ 1,275
+- Verified from code and a live `toApiMessages` probe (300k tool result → 1,275
   characters with pairing intact); the full suite was not re-run in this pass.
 
 ## 0.5.98
@@ -1632,28 +1638,28 @@
   reasoning, the tool results that answered them, and the notes in between
   (capped at 160k characters). The next request replays it newest-first within a
   120k budget; only turns that no longer fit fall back to their written reply.
-  This is the Hermes/Claude Code behaviour the agent was missing â€” it can see the
+  This is the Hermes/Claude Code behaviour the agent was missing — it can see the
   calls it already made and the exact data they returned. Verified end to end on
   a real turn: 22 transcript parts, 10 tool messages replayed. The browser never
   receives `api` (the GET route and the `done` event strip it).
-- **â€œDeepSeek rejected the requestâ€ is fixed at its cause.** When a tool failed
-  twice, the loop pushed a plain `user` note *inside* the tool round â€” before the
+- **“DeepSeek rejected the request” is fixed at its cause.** When a tool failed
+  twice, the loop pushed a plain `user` note *inside* the tool round — before the
   failed call's own tool result. DeepSeek requires every `tool_calls` message to
-  be followed by tool messages, so the next request died with â€œinsufficient tool
-  messages following tool_calls messageâ€. Notes are now queued and appended only
+  be followed by tool messages, so the next request died with “insufficient tool
+  messages following tool_calls message”. Notes are now queued and appended only
   after the whole block is answered, and `sanitize()` repairs any transcript that
   still arrives with a missing result (or an orphan tool message) instead of
   letting the provider reject the turn.
 - **Continue finishes the interrupted turn.** A resume message now carries a
-  RESUME block built from the stored steps of the stopped turn â€” what ran, what
-  failed, the last thing it said â€” and the replayed transcript above. It no
+  RESUME block built from the stored steps of the stopped turn — what ran, what
+  failed, the last thing it said — and the replayed transcript above. It no
   longer starts by auditing the same files again.
 - **A new chat starts clean.** The project-level `plan.json` is injected only
   when it belongs to the current conversation (`chatId`) and never on a
   conversation's first turn; a brief for a new film now calls `create_video`
   instead of restyling the open one.
-- **The search row tells the truth.** `search_files` summarised `data.hits` â€” a
-  field that never existed â€” so every search read â€œ0 hitsâ€ while its body listed
+- **The search row tells the truth.** `search_files` summarised `data.hits` — a
+  field that never existed — so every search read “0 hits” while its body listed
   real matches; that is why the agent searched twelve times. It now counts
   `matches` / `files` for all three output modes.
 - **The preview metric stops inviting a loop.** `render_preview` now says that a
@@ -1668,7 +1674,7 @@
   `resolveMode`, the per-mode tool blocklist and the per-mode review bar are all
   removed. Effort is the only depth control, and it is the provider's own: low
   asks for a lean frame, high/max for a composed one. Every project now gets the
-  full tool set and the full skill index â€” nothing is hidden behind a mode.
+  full tool set and the full skill index — nothing is hidden behind a mode.
 - **The two engines are separated by capability, not by rank.** `executeTool`
   now refuses a tool the project's engine cannot draw, in words the model can
   act on (`add_node` on Cinematic, `set_scene_react` on Fast), so a stale or
@@ -1679,7 +1685,7 @@
   used to sit in the frozen system prompt of every project, including React
   ones. Cinematic now receives `reactReference` (component shape, motion globals,
   no canvas layers); Fast receives the layer fields and `dslReference`. Every
-  tool definition carries an `[Engine: â€¦]` tag and a test enforces it.
+  tool definition carries an `[Engine: …]` tag and a test enforces it.
 - **Prompt cleanup.** The "reason briefly / two or three lines / never draft in
   reasoning" block is gone (Effort decides how much the model thinks), the
   duplicated asset-download rule is gone, and the long THINKING OFF directive is
@@ -1695,28 +1701,28 @@
   ladder in the picker and trusting the guess on the wire. The catalogue is read
   now, cached per model, and the request sends the chosen `reasoning_effort` on
   every call. Measured on the same planning prompt: `low` = 1,142 reasoning
-  characters in 7.3s, `max` = 5,692 in 12.5s â€” the control does what it says.
+  characters in 7.3s, `max` = 5,692 in 12.5s — the control does what it says.
 - **The thought cap is gone.** 0.5.95 switched thinking off for the rest of a
   turn after 4,000 reasoning characters, which could silence a model in the
   middle of a fix that needed the deliberation. That guard is removed: the model
   is never cut off for thinking, and effort is the one honest control. Quick mode
   still runs with no reasoning pass at all, and `think` stays in `usage.jsonl` so
   a slow turn can still be traced.
-- **The prompt no longer rations thinking.** The â€œthree lines / ~400 charactersâ€
+- **The prompt no longer rations thinking.** The “three lines / ~400 characters”
   rule is deleted; what remains is the loop prevention that is actually true:
   trust the number a tool returned instead of recomputing it. Deep mode plans at
   the start and revisits the plan when a tool contradicts it.
 - **Off is always offered.** The provider lists thinking levels only, so the
-  picker adds Off itself â€” it sends `thinking: { type: "disabled" }`, not a level.
+  picker adds Off itself — it sends `thinking: { type: "disabled" }`, not a level.
 - Tests: 368 pass.
 
 ## 0.5.95
 
 - **Quick and Deep are two different engines now, not two adjectives.** Quick
-  runs with no reasoning pass at all â€” a real three-scene teaser finished in
+  runs with no reasoning pass at all — a real three-scene teaser finished in
   58.5s with 0 thoughts and 0 reasoning events. Deep plans once at the chosen
   effort, then executes: measured on the same brief, one 8.8s thought (5.4k
-  characters) and nothing after it, where the old build scattered 20â€“45s
+  characters) and nothing after it, where the old build scattered 20–45s
   thoughts through the whole turn.
 - **A reasoning budget, enforced.** `reasoning_effort` is accepted by DeepSeek
   but does not change how long the model thinks (measured: `low` 668 chars,
@@ -1732,15 +1738,15 @@
   runs briskly.
 - **The files-changed card keeps a scene's name after it is deleted.** Labels
   were resolved against the *current* scene list, so every deleted scene fell
-  back to the literal word â€œSceneâ€ (or a raw `sc_â€¦` id). A delete now reads the
+  back to the literal word “Scene” (or a raw `sc_…` id). A delete now reads the
   name out of the snapshot the turn started with, and an unknown scene is
   labelled `Scene abcd`, never a bare id.
 - Tests: 365 pass.
 
 ## 0.5.94
 
-- **Narration is measured at last.** `generate_narration` passed `assetPath()` â€”
-  an async function â€” straight into ffprobe, so every take failed to measure, the
+- **Narration is measured at last.** `generate_narration` passed `assetPath()` —
+  an async function — straight into ffprobe, so every take failed to measure, the
   error was swallowed, and each scene got an equal four-second window. In a real
   62.7s Urdu film that put line two at 4s (it starts at 7.2s) and left every
   scene after the first reporting no line at all; the agent then re-derived the
@@ -1757,18 +1763,18 @@
   `timing: measured | estimated`, and an unmeasured take is shared out by how
   much each line says instead of by equal windows.
 - **The review stops flagging vectors it cannot see.** The depth check looked for
-  `<svg`, but cinematic scenes draw with `<motion.svg>` / `<motion.path>` â€” all
+  `<svg`, but cinematic scenes draw with `<motion.svg>` / `<motion.path>` — all
   eight finished scenes were reported as having no vector and the agent spent
   eight patches adding detail that was already there. Thin is judged by
   composition (elements, vectors, images), not by line count.
-- **Note counts include low.** The row said â€œok Â· 0 notesâ€ above a list of eight
+- **Note counts include low.** The row said “ok · 0 notes” above a list of eight
   notes because only medium was counted.
 - **Tool rows tell the truth about React scenes and the library.**
-  `list_layers` reports â€œreact Â· 4.8k chars Â· 52 linesâ€ instead of â€œ0 layersâ€,
+  `list_layers` reports “react · 4.8k chars · 52 lines” instead of “0 layers”,
   `library_search` counts matches instead of everything on the shelf, a sound
   item is refused while sound effects are off, and stock results show their tags
   so relevance can be judged before downloading.
-- **The facts no longer read as â€œone budget for the whole turnâ€.** The reply
+- **The facts no longer read as “one budget for the whole turn”.** The reply
   ceiling is per assistant reply, which is what the model needs to know to build
   a film across several messages instead of compressing every scene to fit one.
 - **Prompt:** read the retrieved playbook before the first scene, read a scene
@@ -1784,14 +1790,14 @@
   builds a text report: the turn's header with date, duration and usage, every
   thought with its timing, every tool call with pretty-printed arguments, its
   summary and its real output, search results, diffs, the final response and the
-  film's file list â€” the same merged set the card shows. Verified on a real turn:
+  film's file list — the same merged set the card shows. Verified on a real turn:
   323,497 characters, 20 thoughts, 47 tool calls, 17 file rows.
 - Tests: 355 pass.
 
 ## 0.5.92
 
 - **The files-changed card belongs to the film, not to the last fix pass.** A
-  build is several turns â€” build, render, review, repair, render again â€” and each
+  build is several turns — build, render, review, repair, render again — and each
   turn reported only its own files, so the card under the final answer showed the
   two scenes that were repaired and none of the film's real files. Cards are now
   merged across every turn that touched the same video, the latest diff for a file
@@ -1809,17 +1815,17 @@
 
 ## 0.5.90
 
-- **Manual edit is three tabs.** The panel now reads Scene Â· Timeline Â· Audio.
+- **Manual edit is three tabs.** The panel now reads Scene · Timeline · Audio.
   Timeline holds the two actions that shape the film's structure (add a scene,
   show/hide the layer column) and the working notes; Audio holds the narration's
   file, length and volume plus the repeatable Remove silence button. Only things
-  that edit the generated video are in there â€” the chat keeps everything else.
+  that edit the generated video are in there — the chat keeps everything else.
 - **The timeline toolbar is view-only**: zoom out, zoom in, fit. The silence
   button, the layer toggle and add-scene moved to Manual edit; the duplicate fit
   control is gone.
-- **Drag the empty timeline to pan**, like a hand tool. Measured 0 â†’ 180px on a
+- **Drag the empty timeline to pan**, like a hand tool. Measured 0 → 180px on a
   180px drag.
-- **No horizontal scrollbar under the timeline** â€” the strip is panned, not
+- **No horizontal scrollbar under the timeline** — the strip is panned, not
   scrolled; vertical scrolling is untouched.
 - Tests: 355 pass.
 
@@ -1829,7 +1835,7 @@
   decodes the file with ffmpeg to 4 kHz mono, keeps the min/max of each bucket and
   caches the result under `.deepmotion/waveforms/`. Voice, effects and soundtrack
   clips draw those peaks on a canvas, and the bucket count follows the clip's pixel
-  width â€” zooming in asks for finer peaks, so words and breaths resolve instead of
+  width — zooming in asks for finer peaks, so words and breaths resolve instead of
   a stretched 200-number sketch. Flat stretches are real silence.
 - **The timeline can no longer clip its last lane.** The panel's height is
   `max(measured rows, the height you dragged)`, re-measured when lanes appear, so a
@@ -1841,7 +1847,7 @@
 
 - **The code pane no longer flashes.** The immediate tokeniser used VS Code's
   palette (orange strings) and was replaced a frame later by Shiki's
-  github-dark-dimmed â€” that swap read as a yellow flash. Both layers now share one
+  github-dark-dimmed — that swap read as a yellow flash. Both layers now share one
   palette, so the hand-off is invisible.
 - **Dead code removed**: the old `SceneThumb` (superseded by the ffmpeg filmstrip)
   and its `.tl-thumb` rule, the attachment chip row's CSS, and the silence-level
@@ -1852,7 +1858,7 @@
 
 - **Remove silence works again.** `assetPath()` is async, but the route used its
   return value directly, so `path.dirname()` received a Promise and every press
-  ended in "Something went wrong on the local server" â€” the narration was never
+  ended in "Something went wrong on the local server" — the narration was never
   even read. The source, the target and the path handed to `splitNarration` are
   all awaited now.
 - **Clicking empty timeline clears the focus.** A scene stays selected until you
@@ -1864,15 +1870,15 @@
 
 - **Silence is one button, pressed again.** The low/high/zero selector is gone.
   Each press runs `silenceremove` again on the *already cleaned* take with a
-  tighter threshold (0.45s â†’ 0.28s â†’ 0.14s), re-times the scenes to the result,
-  and the button reads `Remove silence Â· 1/3`, `2/3`, then `Silence removed` and
+  tighter threshold (0.45s → 0.28s → 0.14s), re-times the scenes to the result,
+  and the button reads `Remove silence · 1/3`, `2/3`, then `Silence removed` and
   disables itself. The step lives on the project (`narration.silenceStep`), so a
   reload remembers where the voice got to.
 - **Attachments live inside the composer**, the way Hermes shows them: a bordered
   card with the picture as its thumbnail, the file name, and the stored path
   underneath, with the remove control on the corner. Clicking opens the image in
   a lightbox; the old chip row above the box is gone.
-- **The user bubble carries the file too** â€” the same card above the text, so a
+- **The user bubble carries the file too** — the same card above the text, so a
   sent request shows what went with it.
 - **Thoughts stop following themselves once they are done.** Auto-scroll now
   happens only while the thought is live; opening a finished one starts at its
@@ -1886,32 +1892,32 @@
   length, extracted with ffmpeg from that scene's rendered preview
   (`GET /api/projects/:id/thumb/:sceneId?t=`), cached as JPEG under
   `.deepmotion/preview/<video>/thumbs/`. Tiles are a fixed pixel width, so the
-  count follows the zoom â€” a few wide tiles zoomed out, a dense strip zoomed in â€”
+  count follows the zoom — a few wide tiles zoomed out, a dense strip zoomed in —
   never "one frame per second" regardless of scale.
 - **Older scene renders count.** `preview-scenes` fell back to no URL whenever an
   edit changed the cache hash; it now serves the newest render of that scene and
   marks the set incomplete instead of pretending there is nothing.
 - **Expanded tools read like Hermes**: `ARGUMENTS` key/value rows above an
   `OUTPUT` block with Copy. Every event opens now, and the body is the tool's real
-  result â€” `summarizeDetail` prints the payload for unlisted tools and has proper
+  result — `summarizeDetail` prints the payload for unlisted tools and has proper
   sentences for `list_voices`, `list_sounds` and the audio generators.
 - Tests: 355 pass.
 
 ## 0.5.84
 
 - **Thoughts have a glyph.** The thinking row now shows a three-dot mark like every
-  other event, in the same 14px cell â€” the earlier spiral turned into a blob at
+  other event, in the same 14px cell — the earlier spiral turned into a blob at
   12px.
 - **A thought watches itself.** It opens the moment the model starts thinking,
   scrolls to the newest line with no scrollbar to grab, and folds back to its
   one-line record when the thought ends. The scrollbar appears only afterwards,
   when there is something to scroll back to.
-- **No top gap inside an opened thought** â€” 2px under the row, zero margins.
+- **No top gap inside an opened thought** — 2px under the row, zero margins.
 - **Every event opens, and every body is real.** Tool rows are always expandable
   and print the tool's actual result. `summarizeDetail` no longer returns '' for
   unlisted tools: it prints the payload (with `ok`/`hint` stripped), and the tools
-  that had no sentence â€” `list_voices`, `list_sounds`, `generate_voice`,
-  `generate_sound`, `generate_music` â€” now report engine, voice counts, file,
+  that had no sentence — `list_voices`, `list_sounds`, `generate_voice`,
+  `generate_sound`, `generate_music` — now report engine, voice counts, file,
   duration and characters. A record that stored only "ok" falls back to the call's
   recorded arguments rather than pretending an output exists.
 - Tests: 355 pass.
@@ -1920,7 +1926,7 @@
 
 - **The timeline no longer clips its last lane.** The panel's height came from a
   guessed constant and from its own scroll box (which fed the measurement back
-  into itself); it is now the sum of the real rows â€” header + ruler + each lane â€”
+  into itself); it is now the sum of the real rows — header + ruler + each lane —
   so the voice lane is always inside the panel, with no empty strip under it.
 - **Dragging the timeline actually resizes it.** The drag origin and starting
   height refs were never assigned, so every drag computed `0 - clientY` and
@@ -1938,7 +1944,7 @@
 - **The plate behind the sticky prompt is gone.** `.msg-user::before` painted a
   dark rectangle (plus a blur) behind the pinned message, which is what read as a
   black shadow following it down the transcript. The bubble is now opaque
-  (`rgb(22,28,51)` â€” the panel with the blue wash flattened), insets 12px from the
+  (`rgb(22,28,51)` — the panel with the blue wash flattened), insets 12px from the
   panel edges, and nothing is painted behind it.
 - **The pinned prompt sits on a panel-coloured band**, edge to edge: the sticky
   row paints `--panel` itself, so nothing scrolling underneath shows above,
@@ -1949,16 +1955,16 @@
   whole, fades under a 58% mask and ends with an ellipsis instead of sliced
   glyphs.
 - **The clamp lands on a whole line.** 85.6px cut the fourth line through its
-  glyphs; it is now `18px + 4 Ã— 20.8px` = 101.2px, so four complete lines fade
+  glyphs; it is now `18px + 4 × 20.8px` = 101.2px, so four complete lines fade
   under a 62% mask.
 - **The transcript dissolves into the composer** instead of being sliced on a
-  hard edge â€” a 20px gradient above the input.
+  hard edge — a 20px gradient above the input.
 - **Scrollbar waits for the pointer**: 8px, 7% ink at rest, 14% on hover.
 - Bullets sit 18px in with a 35% marker; the 84px void under the last turn is
   down to 64px.
 - **Opened prompts stay pinned.** Opening the newest request used to drop it back
   into the flow; it now opens in place on the band, with its own 352px scroll
-  window, and only leaves the top when a newer request takes the pin â€” older
+  window, and only leaves the top when a newer request takes the pin — older
   prompts were never sticky to begin with.
 - **Balanced side space**: the pin band bleeds to both panel edges and holds the
   bubble 12px in on each side.
@@ -1966,7 +1972,7 @@
   scroll past the turn and the prompt leaves with it, while an opened prompt keeps
   its open state instead of haunting the transcript.
 - **Prompt hover controls moved inside the card**: Restore and the timestamp sit
-  in a reserved 16px row under the text â€” no plate, no blur, no shadow, nothing
+  in a reserved 16px row under the text — no plate, no blur, no shadow, nothing
   overlapping the message. Fade-in only changes ink, never layout.
 - Tests: 355 pass.
 
@@ -1974,7 +1980,7 @@
 
 - **The side gutter is gone.** A legacy `margin-left:-4px` on the scaffold toggle
   (left over from the old hover plate) pulled every event row four pixels left of
-  the reply text and clipped its first glyph â€” "Thought" rendered as "hought".
+  the reply text and clipped its first glyph — "Thought" rendered as "hought".
   Rows are now flush with the paragraph they belong to, and the 12px indent I had
   added is removed too: Hermes has no scaffold gutter.
 - **One authoritative block owns the row shape.** 18px line, 6px gaps, 11px label,
@@ -1982,7 +1988,7 @@
   earlier `.scaffold-*` / `.tool-*` rule is neutralised in that block, so the
   surface cannot drift again.
 - **Meta stops echoing tool arguments.** A row used to print raw params
-  (`name World War II â€” 1939-1945`); now it shows a duration, a count or a diff
+  (`name World War II — 1939-1945`); now it shows a duration, a count or a diff
   stat, and nothing else.
 - **Thinking reads as a caption**: 12px/16px at 56% ink, 4px under the row, 10px
   before the next block, no card, no border, 128px scroll window.
@@ -1993,13 +1999,13 @@
 Engines get their real names, a page that explains them, and the mode is Quick/Deep.
 
 - **Names that say what they are**: `React Engine` (React 19 scenes, captured frame by frame) and `Canvas Engine` (canvas layers, native MP4). Used in the top bar, New Project and the guide.
-- **Engine lives in the header**: a chip reading `Engine Â· React`, with both engines in its menu and a **Learn more about enginesâ€¦** entry that opens a written page â€” what each engine is, how it works, what it is best for, what it costs in time, and a side-by-side table. Switching is offered from the page itself.
+- **Engine lives in the header**: a chip reading `Engine · React`, with both engines in its menu and a **Learn more about engines…** entry that opens a written page — what each engine is, how it works, what it is best for, what it costs in time, and a side-by-side table. Switching is offered from the page itself.
 - **Mode reads `Quick` / `Deep`** (was Std/Deep).
 - **Composer options breathe**: 10px between the options, no crowding.
-- **The prompt's furniture floats on top of it**: the clock, Restore and Copy are positioned over the bubble's corner instead of living inside its scroll area, so expanding a long brief and scrolling never drags them along â€” and closing it puts the bubble back at its top line.
-- **The pin is a clean card**: solid lid instead of a blur (the blur left a dark smudge behind the prompt), a crisp bottom hairline, and the Hermes clamp â€” four lines with the fade starting at 55%.
+- **The prompt's furniture floats on top of it**: the clock, Restore and Copy are positioned over the bubble's corner instead of living inside its scroll area, so expanding a long brief and scrolling never drags them along — and closing it puts the bubble back at its top line.
+- **The pin is a clean card**: solid lid instead of a blur (the blur left a dark smudge behind the prompt), a crisp bottom hairline, and the Hermes clamp — four lines with the fade starting at 55%.
 - **Square-ish chrome everywhere**: 6px corners on bubbles, cards, menus and the composer's options, 8px on the composer itself; only real circles keep their radius.
-- **Events take Hermes' ladder**: 11px labels on an 18px line, 6px between rows, 10px meta, no hover plate anywhere â€” tool rows and thinking rows are text, not cards.
+- **Events take Hermes' ladder**: 11px labels on an 18px line, 6px between rows, 10px meta, no hover plate anywhere — tool rows and thinking rows are text, not cards.
 - **Thinking prints a label, never the reasoning**: `Thought for 1.1s` with no caret, no body, no raw chain-of-thought to open and scroll. The body styles that came with the old expandable view are gone.
 - Tests: 355 pass. Installer and portable rebuilt.
 
@@ -2007,11 +2013,11 @@ Engines get their real names, a page that explains them, and the mode is Quick/D
 
 The composer becomes a strip of plain words, and the engine leaves the prompt.
 
-- **The composer's options are words, not buttons**: `deepseek-flash`, `High`, `Deep` â€” no border, no chip, no shadow; they take the text colour on hover and nothing else. The real control is `.picker-btn`, which is what the styles now target.
-- **Effort reads `Off / Low / High / Max`** â€” the "â€” balanced" tails are gone everywhere, including the model list.
-- **Engine left the composer**: it is chosen when the video is created (New Project) and changed later from the **Project** menu (`Engine: Cinematic â†’ Fast`), which refuses once scenes are built â€” the same rule as before, in the place where project settings live.
+- **The composer's options are words, not buttons**: `deepseek-flash`, `High`, `Deep` — no border, no chip, no shadow; they take the text colour on hover and nothing else. The real control is `.picker-btn`, which is what the styles now target.
+- **Effort reads `Off / Low / High / Max`** — the "— balanced" tails are gone everywhere, including the model list.
+- **Engine left the composer**: it is chosen when the video is created (New Project) and changed later from the **Project** menu (`Engine: Cinematic → Fast`), which refuses once scenes are built — the same rule as before, in the place where project settings live.
 - **Smaller, calmer metrics**: 10px corners (not a pill), 8px side padding, options at 11.5px on a 22px line, a 28px `+` with a 17px glyph, and 7px of air under the control row so nothing sits on the floor.
-- **Usage moved to the footer, beside the version** (`151 req Â· 5.77M in Â· 277k out Â· $0.289`), opening the ledger on click.
+- **Usage moved to the footer, beside the version** (`151 req · 5.77M in · 277k out · $0.289`), opening the ledger on click.
 - **Timeline**: resize is measured from the drag origin, so the panel no longer jumps when you touch the handle; default height is 150px and auto-fits the lanes that exist (no empty strip when a film has no voice or effects), and dragging past the default is honoured up to 360px.
 - Tests: 355 pass. Installer and portable rebuilt.
 
@@ -2019,9 +2025,9 @@ The composer becomes a strip of plain words, and the engine leaves the prompt.
 
 Message meta, the timeline strip, and a release.
 
-- **The message clock is Hermes':** `3:27 PM`, `Yesterday, 3:27 PM`, `Sep 28, 3:27 PM` â€” tabular numerals at 0.6875rem in tertiary ink, with the age and the full date in the tip. Copy is one quiet icon that turns green when it lands.
-- **The prompt carries its own footer**: clock, Restore and Copy sit inside the bubble's bottom-right corner, on a soft scrim, revealed only while you are on the message â€” not a row under it, not a bar over the transcript.
-- **Timeline header rebuilt**: a 32px strip with a hairline under it, `Timeline Â· 6 scenes Â· 24.0s` on the left, and on the right one `Silence:` select instead of four buttons, a shorter zoom slider, icon buttons for fit / layers / add, and 24px control heights that match the composer.
+- **The message clock is Hermes':** `3:27 PM`, `Yesterday, 3:27 PM`, `Sep 28, 3:27 PM` — tabular numerals at 0.6875rem in tertiary ink, with the age and the full date in the tip. Copy is one quiet icon that turns green when it lands.
+- **The prompt carries its own footer**: clock, Restore and Copy sit inside the bubble's bottom-right corner, on a soft scrim, revealed only while you are on the message — not a row under it, not a bar over the transcript.
+- **Timeline header rebuilt**: a 32px strip with a hairline under it, `Timeline · 6 scenes · 24.0s` on the left, and on the right one `Silence:` select instead of four buttons, a shorter zoom slider, icon buttons for fit / layers / add, and 24px control heights that match the composer.
 - **Track controls appear on approach** instead of sitting lit in every row; zoom and dividers step out of the way under 1024px, the scene count under 1240px.
 - Removed the dead `.tl-silence*`, `.tl-text-btn` and `.tl-add` rules left by the old header.
 - Tests: 355 pass. Installer and portable rebuilt.
@@ -2030,29 +2036,29 @@ Message meta, the timeline strip, and a release.
 
 The composer is one surface, the panel is resizable, and the CSS duplicates are gone. Not released yet.
 
-- **Composer docked like Hermes**: the box is the surface â€” one 14px rounded rectangle, a hairline border, the text on top and a single quiet control row inside (`+`, model, effort, engine, mode, send). The band, the top rule and the extra padding behind it are gone.
+- **Composer docked like Hermes**: the box is the surface — one 14px rounded rectangle, a hairline border, the text on top and a single quiet control row inside (`+`, model, effort, engine, mode, send). The band, the top rule and the extra padding behind it are gone.
 - **Short labels**: `Studio` / `Fast` for the engine and `Std` / `Deep` for the mode; the model keeps its real id. The row never wraps inside the panel.
-- **Usage moved to the app footer**: a quiet `12 req Â· 84.2k in Â· 9.1k out Â· $0.0412` button that opens the usage ledger â€” project totals, not the last turn's.
-- **The assistant panel resizes**: drag its left edge (320â€“760px, clamped to the window), double-click to return to the shipped width; the width is remembered.
+- **Usage moved to the app footer**: a quiet `12 req · 84.2k in · 9.1k out · $0.0412` button that opens the usage ledger — project totals, not the last turn's.
+- **The assistant panel resizes**: drag its left edge (320–760px, clamped to the window), double-click to return to the shipped width; the width is remembered.
 - **One border everywhere**: `--border` is the same hairline the composer and bubbles use, with `--radius-sm/md/lg` tokens.
-- **Removed 6.3k characters of duplicated composer CSS** across `04-chat.css` and `09-ui.css` â€” several rules had been fighting each other, which is why earlier border and radius changes looked ignored.
+- **Removed 6.3k characters of duplicated composer CSS** across `04-chat.css` and `09-ui.css` — several rules had been fighting each other, which is why earlier border and radius changes looked ignored.
 - Tests: 355 pass.
 
 ## 0.5.76
 
 The pinned prompt gets its Hermes shape, and the clamp has one owner. Not released yet.
 
-- **Three lines and a faded fourth**, slightly narrower than the column (6px inset) â€” the shape itself says the brief continues, instead of a hard sliced edge.
+- **Three lines and a faded fourth**, slightly narrower than the column (6px inset) — the shape itself says the brief continues, instead of a hard sliced edge.
 - **Not glued to the top**: the pinned row keeps an 8px pad, and the row's opaque lid covers that strip, so a pinned prompt breathes without a line of the answer showing above it.
 - **A click anywhere closes an expanded prompt**, not just a second click on the bubble; the panel itself never scrolls away under it.
-- **Removed eight duplicate `.msg-bubble.is-clamped` rules** (08-polish Ã—2, 09-ui Ã—6) â€” one of them set `max-height: none !important` and silently beat every later rule, which is why earlier clamps were ignored. One rule now owns the clamp.
+- **Removed eight duplicate `.msg-bubble.is-clamped` rules** (08-polish ×2, 09-ui ×6) — one of them set `max-height: none !important` and silently beat every later rule, which is why earlier clamps were ignored. One rule now owns the clamp.
 - Tests: 355 pass.
 
 ## 0.5.75
 
 The prompt pins to the pane's top edge, and the scrollbar is an overlay. Not released yet.
 
-- **Nothing shows above the pinned prompt**: the transcript's top padding is gone (the first row brings the gap back with a margin), the prompt sticks at `-1px`, and its lid is opaque â€” a blur alone left a line of the answer visible in the strip above it.
+- **Nothing shows above the pinned prompt**: the transcript's top padding is gone (the first row brings the gap back with a margin), the prompt sticks at `-1px`, and its lid is opaque — a blur alone left a line of the answer visible in the strip above it.
 - **Overlay scrollbars everywhere**: a 10px transparent gutter with a rounded 4px pill that sits on the content (white at 12%, 22% on hover), plus `scrollbar-width: thin` for Firefox. No more carved gutter and no more flat grey bar.
 - Tests: 355 pass.
 
@@ -2060,21 +2066,21 @@ The prompt pins to the pane's top edge, and the scrollbar is an overlay. Not rel
 
 The prompt bubble is the column, and its furniture moved out of it. Not released yet.
 
-- **The user message spans the chat column**, the way a Hermes human message does â€” no right-aligned card with a gap on the left â€” and it pins to the top while its answer scrolls (`position: sticky`, with its own surface so text does not show through).
+- **The user message spans the chat column**, the way a Hermes human message does — no right-aligned card with a gap on the left — and it pins to the top while its answer scrolls (`position: sticky`, with its own surface so text does not show through).
 - **Copy, time and Restore left the bubble**: they are a quiet footer row under it, right-aligned, revealed on hover, so nothing sits on top of the prompt.
-- **An expanded prompt is capped**: `min(50vh, 20rem)` with its own thin scrollbar, so opening a long brief no longer pushes the conversation off screen â€” the bubble grows a little and scrolls inside itself.
+- **An expanded prompt is capped**: `min(50vh, 20rem)` with its own thin scrollbar, so opening a long brief no longer pushes the conversation off screen — the bubble grows a little and scrolls inside itself.
 - **The `/` palette has two modes**: an empty box lists `Actions` first, then `Skills & rules`; typing before the `/` narrows it to skills and rules only, grouped under their own labels.
 - **One card per film**: a turn that touched two videos now renders one changed-files card per video, and the diff no longer reports another film's scenes as deleted when the turn switched videos.
-- **No â€œOpenâ€ button in the card** (Hermes has none): a row opens its diff, and the diff header carries â€œOpen fileâ€.
+- **No “Open” button in the card** (Hermes has none): a row opens its diff, and the diff header carries “Open file”.
 - Tests: 355 pass.
 
 ## 0.5.73
 
 Checkpoints, the way Hermes does them: on the request, not in a card. Not released yet.
 
-- **The checkpoint block is gone from the changed-files card** â€” and with it the Save button, which Hermes never had. The card is a card again: files, stats, diffs.
+- **The checkpoint block is gone from the changed-files card** — and with it the Save button, which Hermes never had. The card is a card again: files, stats, diffs.
 - **Restore lives on the user message**, where the request is: hovering a message shows `Restore`, which confirms the time, restores the project to the state before that turn, and keeps the state it replaced as its own checkpoint so the restore is undoable. The conversation is left intact and the dialog says so.
-- **The restore path is verified end to end**: a checkpoint taken before an edit brings the scene back (`BEFORE`, not `AFTER`), and a `Before restoring â€¦` checkpoint is kept for undo.
+- **The restore path is verified end to end**: a checkpoint taken before an edit brings the scene back (`BEFORE`, not `AFTER`), and a `Before restoring …` checkpoint is kept for undo.
 - Dead code removed with the block: the client `saveCheckpoint` call and the checkpoint CSS.
 - Tests: 355 pass (2 new for restore).
 
@@ -2082,9 +2088,9 @@ Checkpoints, the way Hermes does them: on the request, not in a card. Not releas
 
 The changed-files card and the composer, measured against Hermes. Not released yet.
 
-- **Card header reads â€œN files changedâ€**, with the +/âˆ’ total flush right like Hermes' changed-files card; the list stops at ~5 rows (9.375rem) and scrolls instead of pushing the composer away.
-- **Rows line up**: the name takes the width, the language and the +/âˆ’ sit in one right-aligned cluster, and the diff opens inside the row with both number gutters and GitHub's dimmed colours.
-- **Attachment pills**: a 22px icon tile, the file name at `0.72rem` medium, and a circular remove at the top-right corner that appears on hover â€” the shape Hermes uses for composer attachments.
+- **Card header reads “N files changed”**, with the +/− total flush right like Hermes' changed-files card; the list stops at ~5 rows (9.375rem) and scrolls instead of pushing the composer away.
+- **Rows line up**: the name takes the width, the language and the +/− sit in one right-aligned cluster, and the diff opens inside the row with both number gutters and GitHub's dimmed colours.
+- **Attachment pills**: a 22px icon tile, the file name at `0.72rem` medium, and a circular remove at the top-right corner that appears on hover — the shape Hermes uses for composer attachments.
 - **Checkpoint rows** take a hover surface with Restore tucked behind the row; every hover-only action is revealed on touch and keyboard.
 - Tests: 353 pass.
 
@@ -2092,8 +2098,8 @@ The changed-files card and the composer, measured against Hermes. Not released y
 
 Hermes' voice in the prompt, its effort clamping, and the composer's quiet chips. Not released yet.
 
-- **`0 Â· VOICE` added to the system prompt** with Hermes' own rules: plain claims over adjectives; agree because it is right; depth is earned; preserve identifiers exactly and never â€œrepairâ€ a token that fails a format; do not narrate every tool call.
-- **Effort is clamped, not rejected**: `clampEffort()` picks the nearest weaker level the model's cached capability list accepts (`max â†’ high`, `high â†’ low`), so a level the wire would refuse never reaches the request and the user's ask is never silently upgraded.
+- **`0 · VOICE` added to the system prompt** with Hermes' own rules: plain claims over adjectives; agree because it is right; depth is earned; preserve identifiers exactly and never “repair” a token that fails a format; do not narrate every tool call.
+- **Effort is clamped, not rejected**: `clampEffort()` picks the nearest weaker level the model's cached capability list accepts (`max → high`, `high → low`), so a level the wire would refuse never reaches the request and the user's ask is never silently upgraded.
 - **Composer chips read like Hermes'**: attached files are a small surface with one icon, the name, and a remove that appears on hover; the pad above the box holds them on their own row.
 - **Checkpoint rows** take a hover surface with the restore tucked behind the row, matching the changed-file rows rather than sitting as permanent blue text.
 - Tests: 353 pass (3 new for effort clamping).
@@ -2102,9 +2108,9 @@ Hermes' voice in the prompt, its effort clamping, and the composer's quiet chips
 
 Created files look like created files, and a search looks like a list. Not released yet.
 
-- **A new scene opens as its file, in colour**: the row carries the diff the tool wrote (`create_scene +28 âˆ’1`, then `set_scene_react +4 âˆ’1`), green for added lines, red for removed, two number gutters â€” the same shape as a Hermes file-edit card. Patches show their own diff too.
-- **Search results are a list, not a sentence**: `web_search` returns its hits into the row (title at reading ink, `host Â· url` under it at meta ink) with the query above them; verified live with five real hits.
-- **No more â€œCrafted cinematic React sceneâ€**: writing a scene reads `Wrote scene â€œCard testâ€` / `Writing scene`, the way Hermes names a file write. `patch` rows read `Patched â€œCard testâ€`.
+- **A new scene opens as its file, in colour**: the row carries the diff the tool wrote (`create_scene +28 −1`, then `set_scene_react +4 −1`), green for added lines, red for removed, two number gutters — the same shape as a Hermes file-edit card. Patches show their own diff too.
+- **Search results are a list, not a sentence**: `web_search` returns its hits into the row (title at reading ink, `host · url` under it at meta ink) with the query above them; verified live with five real hits.
+- **No more “Crafted cinematic React scene”**: writing a scene reads `Wrote scene “Card test”` / `Writing scene`, the way Hermes names a file write. `patch` rows read `Patched “Card test”`.
 - **Tool icons cover the Hermes names** (`patch`, `skills_list`, `skill_view`, `web_extract`, `render_preview`, library and video tools), and the live event carries `diff`/`searchHits` so the row is complete before a reload.
 - Tests: 350 pass.
 
@@ -2112,9 +2118,9 @@ Created files look like created files, and a search looks like a list. Not relea
 
 Provider retries in the open, and Hermes' edit tool. Not released yet.
 
-- **â€œWaiting on the provider â€” retry n/4 in Nsâ€** in the chat while a dropped socket is retried, with the attempt number, the countdown and the reason code. The answer continues from what is already written, and the turn no longer dies into an error the user has to answer by typing continue. Verified with the fault hook: `retry {attempt: 1, of: 4, wait: 874, code: stream_interrupted}` â†’ the turn finished normally.
+- **“Waiting on the provider — retry n/4 in Ns”** in the chat while a dropped socket is retried, with the attempt number, the countdown and the reason code. The answer continues from what is already written, and the turn no longer dies into an error the user has to answer by typing continue. Verified with the fault hook: `retry {attempt: 1, of: 4, wait: 874, code: stream_interrupted}` → the turn finished normally.
 - **`patch` replaces `edit_file`/`patch_file`** with Hermes' own name, arguments and description (`path`, `old_string`, `new_string`, `replace_all`), fuzzy matching over the snippet the model actually read, a unified diff back, and scene validation after the edit. The legacy names still execute for old chats but are no longer offered.
-- **Every editing call shows its diff inside the row** â€” green added lines, red removed lines, two number gutters â€” for `patch`, `write_file` and every scene mutator (`set_scene_react`, `update_scene`, â€¦), because the agent snapshots the file before and after the call.
+- **Every editing call shows its diff inside the row** — green added lines, red removed lines, two number gutters — for `patch`, `write_file` and every scene mutator (`set_scene_react`, `update_scene`, …), because the agent snapshots the file before and after the call.
 - Tests: 345 pass (4 new for `patch`).
 
 ## 0.5.68
@@ -2123,19 +2129,19 @@ Hermes parity, phase 1: the transcript and the code view.
 
 - **Tool rows now read like Hermes**: a glyph cell, the line, one fact (duration, count, or the arguments a reader would ask about), and a caret that sits next to the text and appears on hover. A running call narrates itself in the present tense ("Reading reference") and switches to the past when the result lands ("Read SKILL.md").
 - **The body shows the result, never the row again.** A result that only repeats the line is not expandable and has no caret; the body is an `Output` section with the text in a 5rem scroll surface and a Copy that keeps the full output. Paint is capped at 20 000 characters; the copy is not.
-- **Scene builds stopped opening into noise** â€” their outcome is the scene, which the row already names, so they stay closed.
+- **Scene builds stopped opening into noise** — their outcome is the scene, which the row already names, so they stay closed.
 - **Changed files open into a real diff**: two number gutters, `+`/`-` lines on GitHub's dimmed palette, context trimmed to two lines, clipped at 240 lines. `server/summaries.mjs` computes the unified diff from the scene JSON before and after the turn.
 - **Scene code reads like Hermes**: Shiki with the `github-dark-dimmed` theme (the same engine and theme as the Hermes transcript), `#0d1117` surface, dimmed line numbers, with the old tokeniser painting instantly while the grammar loads.
-- `docs/parity-plan.md` â€” the phase map, file by file.
+- `docs/parity-plan.md` — the phase map, file by file.
 - Tests: 341 pass.
 
 ## 0.5.67
 
 `analyseScene is not defined`, and the small voice jump at scene changes.
 
-- **The preview no longer reports a phantom failure.** The blank check calls `analyseScene`, and the import for it had never landed in `server/routes/export.mjs` â€” so every scene of a 0.5.66 preview raised a ReferenceError and the overlay said â€œN scenes need a fixâ€ although the renders were fine. Fixed, and a regression test now asserts that every helper the export route calls is imported (the class of bug `node --check` cannot see). Verified end to end: a real `preview-stream` on a six-scene project returns `{ok: true, failed: []}`.
+- **The preview no longer reports a phantom failure.** The blank check calls `analyseScene`, and the import for it had never landed in `server/routes/export.mjs` — so every scene of a 0.5.66 preview raised a ReferenceError and the overlay said “N scenes need a fix” although the renders were fine. Fixed, and a regression test now asserts that every helper the export route calls is imported (the class of bug `node --check` cannot see). Verified end to end: a real `preview-stream` on a six-scene project returns `{ok: true, failed: []}`.
 - **The blank verdict is cached beside the clip** (`.look.json`, keyed by mtime), so a second preview does not re-run two ffmpeg passes per scene.
-- **No more voice jump when the picture moves to the next scene.** The player used to re-time *all* placed sounds on a scene switch, which restarted the one continuous narration mid-file â€” an audible skip. `resyncEffects` now re-times only the one-shots; the voice and the bed keep running.
+- **No more voice jump when the picture moves to the next scene.** The player used to re-time *all* placed sounds on a scene switch, which restarted the one continuous narration mid-file — an audible skip. `resyncEffects` now re-times only the one-shots; the voice and the bed keep running.
 - **The playhead drags while the film is playing.** Scrubbing used to fight the video clock: the seek was overwritten on the next frame, so the line looked stuck. A drag now pauses playback first (the video seeks to the playhead while paused), and the line has a 12px grab target on both sides with a `col-resize` cursor.
 - Tests: 341 pass.
 
@@ -2143,19 +2149,19 @@ Hermes parity, phase 1: the transcript and the code view.
 
 Real word timings from the voice, and a motion kit that is fast by default.
 
-- **ElevenLabs alignment, not an estimate.** Narration is generated through `/v1/text-to-speech/{voice}/with-timestamps`; the character-level start/end seconds are grouped into words and written into the narration map (`timing: "measured"`). `generate_narration` uses those seconds for every word, and the take keeps its leading silence so the times stay true â€” trimming is the user's own silence remover, not an invisible shift before the picture is built.
+- **ElevenLabs alignment, not an estimate.** Narration is generated through `/v1/text-to-speech/{voice}/with-timestamps`; the character-level start/end seconds are grouped into words and written into the narration map (`timing: "measured"`). `generate_narration` uses those seconds for every word, and the take keeps its leading silence so the times stay true — trimming is the user's own silence remover, not an invisible shift before the picture is built.
 - **Fallback stays honest.** If the endpoint or the model refuses, the plain take is used and the map marks the timings `estimated`; nothing dies and no generation is wasted.
 - **The motion kit ships in every scene**: `window.DMCKIT` with `pop`, `slide`, `wipe`, `stagger`, `count`, `type`, `mark`. Each is a paused Web Animation with a millisecond `at`, so the renderer's clock lands it on the same frame in the preview and the export. Verified: a wipe at `at: 400` leaves the frame dark before the beat (`YMAX 22`) and fully revealed after it (`YMAX 255`).
-- **Fast by default in the prompt**: a cut-in is 140â€“320ms, a counter 500â€“900ms, a wipe 300ms; ten spoken words carry several beats, not one long fade.
-- **New playbook `motion-kit`** (skills index now 20): the helper table, timing rules, and recipes â€” a number that counts, a staggered list, a word wiped in on its own second, a transition panel at 0.
+- **Fast by default in the prompt**: a cut-in is 140–320ms, a counter 500–900ms, a wipe 300ms; ten spoken words carry several beats, not one long fade.
+- **New playbook `motion-kit`** (skills index now 20): the helper table, timing rules, and recipes — a number that counts, a staggered list, a word wiped in on its own second, a transition panel at 0.
 - Tests: 340 pass (2 new for alignment).
 
 ## 0.5.65
 
-The black-scene bug, found and fixed â€” plus the words on screen now have to be the voice.
+The black-scene bug, found and fixed — plus the words on screen now have to be the voice.
 
 - **Root cause of black scenes: React error #62.** Every scene written as plain HTML was converted into a JSX component and handed to React, which refuses a string `style` attribute. The mount threw, the catch panel never showed, and the frame stayed black while ffmpeg exited 0. Static markup now mounts as HTML with its CSS animations driven by the seek runtime; only real components go through the JSX transform. Verified end to end: a white test scene went from 92% black to `mean luma 234.8, contrast 255, blank false`.
-- **The preview now reports blank scenes to the Fix button.** The preview stream measures each rendered (and cached) scene with `blackdetect`/`signalstats`; a blank one raises `sceneFailed` with â€œrendered blank â€” N% of the frame is blackâ€, so the existing card shows it and **Fix with the agent** sends the numbers, the scene name and its id.
+- **The preview now reports blank scenes to the Fix button.** The preview stream measures each rendered (and cached) scene with `blackdetect`/`signalstats`; a blank one raises `sceneFailed` with “rendered blank — N% of the frame is black”, so the existing card shows it and **Fix with the agent** sends the numbers, the scene name and its id.
 - **A restore point per change card.** The checkpoint is created before a work turn's first edit and attached to that turn's `changes`; the card shows its own single checkpoint instead of the project's newest four, which made every card look identical.
 - **The words on screen must be the line.** `server/sync.mjs` reads the visible text out of a scene and compares it with the narration line: below 50% word coverage, or a different script, the turn is sent back with the exact line and what the frame actually says, and must fix it before the preview gate.
 - Tests: 338 pass (3 new for scene mounting, 3 for script sync).
@@ -2166,26 +2172,26 @@ Renderer diagnostics, and what the black-frame hunt found.
 
 - **The browser renderer can now show why a page failed**: `DMC_RENDER_DEBUG=1` turns on `Runtime.consoleAPICalled` / `Runtime.exceptionThrown` forwarding, so a scene whose script threw prints `[page error]` instead of writing a black video and exiting 0. The CDP client grew the event hook this needs.
 - **Stage CSP allows its own frames**: `frame-src`/`child-src` for this origin and inline documents, `object-src 'none'`, `base-uri 'none'`. Previously frames fell back to `default-src 'none'`.
-- **Honest status**: a white test scene still renders black in isolation, and a direct headless screenshot of the generated stage is black too â€” the failure is inside the stage document, not the capture loop. The iframes are `display: none` until each scene posts `dmc:ready`; that handshake is where the next fix goes. The blank-scene detector from 0.5.63 catches the result either way.
+- **Honest status**: a white test scene still renders black in isolation, and a direct headless screenshot of the generated stage is black too — the failure is inside the stage document, not the capture loop. The iframes are `display: none` until each scene posts `dmc:ready`; that handshake is where the next fix goes. The blank-scene detector from 0.5.63 catches the result either way.
 - Tests: 332 pass.
 
 ## 0.5.63
 
 Blank scenes are caught, not shipped.
 
-- **DeepSeek cannot watch frames** â€” it reads text only â€” so a rendered scene is described in numbers the model can act on: `black_ratio`, `mean_luma`, `min_luma`, `max_luma`, `contrast`. Measured with `blackdetect` and `signalstats` on the actual file, at 4 samples per second.
-- **Blank means no picture, not a dark design.** A scene is blank when it is â‰¥90% black with nothing bright anywhere, or when its luminance range is under 10 â€” a solid fill, a failed mount, type the same colour as the background. A dark background with one line of white type keeps a wide range and passes.
+- **DeepSeek cannot watch frames** — it reads text only — so a rendered scene is described in numbers the model can act on: `black_ratio`, `mean_luma`, `min_luma`, `max_luma`, `contrast`. Measured with `blackdetect` and `signalstats` on the actual file, at 4 samples per second.
+- **Blank means no picture, not a dark design.** A scene is blank when it is ≥90% black with nothing bright anywhere, or when its luminance range is under 10 — a solid fill, a failed mount, type the same colour as the background. A dark background with one line of white type keeps a wide range and passes.
 - **Cached scenes are checked too**, because a scene can be black because it was always black.
-- **The agent is told, with the numbers**, and must fix that scene (`set_scene_react`, then `render_preview` with `force: true`) before it may answer. `render_preview` now returns `BLANK â€” <scene>: 92% black, mean luma 16`.
+- **The agent is told, with the numbers**, and must fix that scene (`set_scene_react`, then `render_preview` with `force: true`) before it may answer. `render_preview` now returns `BLANK — <scene>: 92% black, mean luma 16`.
 - Tests: 332 pass.
 
 ## 0.5.62
 
 Switching sound effects off actually switches them off.
 
-- **`generate_sound` refuses while the switch is off** â€” no local render, and above all no paid ElevenLabs call for a clip that could not be placed. The error says why and tells the agent to report it rather than retry, and the state reaches the model in APP FACTS (`sound effects are OFF`).
+- **`generate_sound` refuses while the switch is off** — no local render, and above all no paid ElevenLabs call for a clip that could not be placed. The error says why and tells the agent to report it rather than retry, and the state reaches the model in APP FACTS (`sound effects are OFF`).
 - **`audio.generateSound` enforces the same rule** for every other caller, so a route or a script cannot bypass the switch.
-- Verified with a regression test: with `soundsEnabled: false` and the engine set to ElevenLabs, the tool rejects with â€œswitched offâ€, the audio module rejects too, and the facts block carries the state. Nothing touches the network.
+- Verified with a regression test: with `soundsEnabled: false` and the engine set to ElevenLabs, the tool rejects with “switched off”, the audio module rejects too, and the facts block carries the state. Nothing touches the network.
 - Tests: 332 pass.
 
 ## 0.5.61
@@ -2193,8 +2199,8 @@ Switching sound effects off actually switches them off.
 The picture follows the words.
 
 - **Voice first, enforced.** The prompt now says a narrated film writes and places the voice before a single scene exists, because a scene written before the narration map is a guess.
-- **Word timings in the map.** `generate_narration` writes `.deepmotion/narration.json` with every line's window and, inside it, the second each word starts. `narration_map` returns those per scene (`words[]`, `line_duration`, `out_of_sync`). Words are placed by their share of the spoken line â€” within a few frames of the speaker, and exact enough to move a shape on the word.
-- **Animation on the words, not on the scene.** The craft section now demands several beats per line: the number ticks on the number, the item lands on the item, the frame changes when the sentence says it changed â€” and a scene that would sit under any other sentence is called wrong for this one.
+- **Word timings in the map.** `generate_narration` writes `.deepmotion/narration.json` with every line's window and, inside it, the second each word starts. `narration_map` returns those per scene (`words[]`, `line_duration`, `out_of_sync`). Words are placed by their share of the spoken line — within a few frames of the speaker, and exact enough to move a shape on the word.
+- **Animation on the words, not on the scene.** The craft section now demands several beats per line: the number ticks on the number, the item lands on the item, the frame changes when the sentence says it changed — and a scene that would sit under any other sentence is called wrong for this one.
 - **The sync gate.** Before a narrated film may be answered, the turn compares each scene's duration with its line; a scene more than 0.3s off gets a message back with the exact numbers and must be fitted (`fit_scene_duration`) before the answer. Runs once, before the preview gate, from the same map.
 - Tests: 331 pass.
 
@@ -2202,33 +2208,33 @@ The picture follows the words.
 
 One narration take, scenes that follow it, and a silence remover the user controls.
 
-- **Narration is one file, whole.** `generate_narration` speaks the script in a single request and places that one file at 0s â€” no per-scene cuts, no trimming of the original. The pauses stay exactly as spoken.
+- **Narration is one file, whole.** `generate_narration` speaks the script in a single request and places that one file at 0s — no per-scene cuts, no trimming of the original. The pauses stay exactly as spoken.
 - **Scenes follow the voice.** The tool measures where each line sits inside the take and sets every scene's duration to that span, so a scene no longer ends with dead air after its words. The screenshot case (2.8s scene, 1.9s line) becomes a 1.9s scene.
-- **Silence remover on the timeline.** A small group next to the timeline title â€” **Off Â· Low Â· High Â· Zero** â€” filters the single take (`silenceremove`, 0.45s/-40dB, 0.28s/-32dB, 0.14s/-26dB), re-measures it and re-times the scenes to the cleaned audio, so the picture stays on the words. The original asset is kept.
-- **The â€œno readable durationâ€ bug is fixed.** Duration is read with `ffprobe` first, then `ffmpeg -i`, then the decode log; a take that cannot be measured is still placed whole instead of being thrown away.
-- **A scene trim catches on the last word.** Dragging a scene's right edge snaps to the end of the voice clip inside it (within 100ms) â€” a detent you can drag through, like the trim in CapCut.
+- **Silence remover on the timeline.** A small group next to the timeline title — **Off · Low · High · Zero** — filters the single take (`silenceremove`, 0.45s/-40dB, 0.28s/-32dB, 0.14s/-26dB), re-measures it and re-times the scenes to the cleaned audio, so the picture stays on the words. The original asset is kept.
+- **The “no readable duration” bug is fixed.** Duration is read with `ffprobe` first, then `ffmpeg -i`, then the decode log; a take that cannot be measured is still placed whole instead of being thrown away.
+- **A scene trim catches on the last word.** Dragging a scene's right edge snaps to the end of the voice clip inside it (within 100ms) — a detent you can drag through, like the trim in CapCut.
 - **One preview render.** The agent, the gate and the editor write and read the same per-scene cache, and a project now runs one render at a time; a second request waits instead of fighting for the same files.
 - Tests: 331 pass (2 new: duration reading, silence removal measured on a real ffmpeg run).
 
 ## 0.5.59
 
-The build is not done until the film renders â€” and the agent now says what it is doing while it works.
+The build is not done until the film renders — and the agent now says what it is doing while it works.
 
 - **The preview gate.** After a cinematic build the turn itself renders every scene, waits, and reads the result before the agent may answer. If a scene produced no frames, the real renderer error is handed back to the model, which must fix that scene and render it again (`scene_id` + `force`). Once verified, the answer is written. A turn that already called `render_preview` does not render twice.
-- Verified live: a two-scene test film produced `load_skill â†’ set_scene_react Ã—2 â†’ review_scene â†’ render_preview â†’ review_project â†’ render_preview`, with the answer only after the renders passed (â€œNow I'll check both frames and render. Done â€” both frames render cleanâ€).
-- **Work talk is first person and English**, as asked: â€œI'll check the cinematic scene conventions, then build two 2-second scenes.â€ The finished reply stays in the user's language.
+- Verified live: a two-scene test film produced `load_skill → set_scene_react ×2 → review_scene → render_preview → review_project → render_preview`, with the answer only after the renders passed (“Now I'll check both frames and render. Done — both frames render clean”).
+- **Work talk is first person and English**, as asked: “I'll check the cinematic scene conventions, then build two 2-second scenes.” The finished reply stays in the user's language.
 - Tests: 329 pass.
 
 ## 0.5.58
 
 One narration take, checkpoints you can return to, and a footer that tells the truth.
 
-- **`generate_narration`: one voice, many scenes.** The whole script is spoken in a single request â€” so pitch and energy stay the same across the film â€” then cut at the pauses the voice itself left, with the leading silence trimmed. Every line points at the same file with its own `trim`, so the film carries one take and one asset. Falls back to per-line clips when the engineâ€™s character limit refuses the script (the error says which limit).
-- **Checkpoints and restore.** Every turn that changes the film leaves a checkpoint (project.json + the scenes it points at) inside `.deepmotion/checkpoints`; the change card lists the last four with a Save button and Restore. A restore is itself undoable: the state it replaces is checkpointed first. Verified: save â†’ add a scene â†’ restore returns the earlier film.
+- **`generate_narration`: one voice, many scenes.** The whole script is spoken in a single request — so pitch and energy stay the same across the film — then cut at the pauses the voice itself left, with the leading silence trimmed. Every line points at the same file with its own `trim`, so the film carries one take and one asset. Falls back to per-line clips when the engine’s character limit refuses the script (the error says which limit).
+- **Checkpoints and restore.** Every turn that changes the film leaves a checkpoint (project.json + the scenes it points at) inside `.deepmotion/checkpoints`; the change card lists the last four with a Save button and Restore. A restore is itself undoable: the state it replaces is checkpointed first. Verified: save → add a scene → restore returns the earlier film.
 - **Undo/redo never crosses films.** Snapshots carry the video id, and a stack is cleared when the film changes; an undo from another video is refused instead of silently rewriting the wrong one.
-- **The agent knows which engine it is in.** APP FACTS now states that `render_preview` exists only on the Cinematic engine and that the Fast engine draws live â€” so it cannot wait for a preview that will never come.
+- **The agent knows which engine it is in.** APP FACTS now states that `render_preview` exists only on the Cinematic engine and that the Fast engine draws live — so it cannot wait for a preview that will never come.
 - **Status footer**, 22px: backend state (live `/api/health` every 30s) and platform on the left, build version on the right, read from the running server. The app grid gained a third row for it, so no panel is squeezed.
-- **Export modes measured** (`scripts/bench-export-modes.mjs`, 4s 1080Ã—1920 sample): Balanced 1,959 ms / 127 KB Â· Fast 1,090 ms / 96 KB Â· Flash 636 ms / 268 KB. The modes change the encode, not only the label.
+- **Export modes measured** (`scripts/bench-export-modes.mjs`, 4s 1080×1920 sample): Balanced 1,959 ms / 127 KB · Fast 1,090 ms / 96 KB · Flash 636 ms / 268 KB. The modes change the encode, not only the label.
 - Tests: 329 pass.
 
 ## 0.5.57
@@ -2245,15 +2251,15 @@ A film is only finished when its scenes actually render.
 
 Interrupts, error cards and the way a reply is drawn.
 
-- **Stop then send works.** A message sent a moment after pressing Stop met â€œthe agent is already workingâ€ because the abort had not unwound yet. The server now waits for the previous run to release the project (up to three seconds) before accepting the next message, and the editor keeps the draft in the box with a plain notice while a run is live instead of losing it.
-- **â€œClear errorâ€ no longer wipes the conversation.** It cleared the chat; it is now **Dismiss**, which only closes the error card. Retry and Open Settings stay.
+- **Stop then send works.** A message sent a moment after pressing Stop met “the agent is already working” because the abort had not unwound yet. The server now waits for the previous run to release the project (up to three seconds) before accepting the next message, and the editor keeps the draft in the box with a plain notice while a run is live instead of losing it.
+- **“Clear error” no longer wipes the conversation.** It cleared the chat; it is now **Dismiss**, which only closes the error card. Retry and Open Settings stay.
 - **Markdown renders while it streams.** Text steps were printed raw, so `**` appeared until the turn finished and occasionally stayed. A streaming balancer drops a half-written marker and the step text is rendered as markdown from the first character; final replies are balanced too.
-- **Work talk is English; the reply is the userâ€™s.** The between-tool line is now explicitly English regardless of the request language â€” the finished answer stays in the userâ€™s language and script.
+- **Work talk is English; the reply is the user’s.** The between-tool line is now explicitly English regardless of the request language — the finished answer stays in the user’s language and script.
 - **Reasoning stays small.** No JSX, JSON, scene copy or tool arguments inside thinking; two or three lines for one scene or one edit, and a plan belongs in `set_plan`, not in an essay.
 - **The preview joins again.** Since 0.5.54 the step that concatenates per-scene renders called ffmpeg with an undefined `mode` variable, so every preview ended in a server error: scenes rendered, the film never assembled, and the status reset to zero. `mode` is now a real parameter (default balanced), and a full preview finishes with `ok: true`.
 - **One bad scene no longer cancels the rest.** Failures are collected per scene and reported in `failed[]` with a `sceneFailed` event; the other scenes still render, and the join runs when everything that could render has.
-- **Re-render works on what is missing.** The button counts the scenes with no preview and rebuilds only those (`Re-render 3`); when nothing is missing it asks before rebuilding the whole film. A scene with no preview also offers â€œRender this scene onlyâ€.
-- **Status is a count, not a number that jumps**: â€œRendering 3 of 7 scenes â€” 42% Â· 2 failedâ€.
+- **Re-render works on what is missing.** The button counts the scenes with no preview and rebuilds only those (`Re-render 3`); when nothing is missing it asks before rebuilding the whole film. A scene with no preview also offers “Render this scene only”.
+- **Status is a count, not a number that jumps**: “Rendering 3 of 7 scenes — 42% · 2 failed”.
 - Tests: 325 pass (6 external stock/ElevenLabs tests fail only when the free APIs rate-limit a parallel run; they pass on their own).
 
 ## 0.5.55
@@ -2261,71 +2267,71 @@ Interrupts, error cards and the way a reply is drawn.
 Playback, progress and the small things around them.
 
 - **A film plays through.** The end of a scene used to replay that same scene (or stop), so a finished video never played as one piece. The player now advances to the next rendered scene from its first frame, wraps only when loop is on, and stops at the end when it is off.
-- **A paused film stays paused** when a new render arrives â€” the picture no longer starts itself.
-- **Render status is stable**: â€œRendering 3 of 7 scenes â€” 42%â€ instead of a scene number that jumped 1 â†’ 3 as renders finished out of order.
+- **A paused film stays paused** when a new render arrives — the picture no longer starts itself.
+- **Render status is stable**: “Rendering 3 of 7 scenes — 42%” instead of a scene number that jumped 1 → 3 as renders finished out of order.
 - **Renaming a film updates the left panel at once**, and any film the agent creates, renames or deletes appears without switching videos.
-- **The export estimate follows resolution**: 4K is four times 1080pâ€™s pixels, so the frame count and the time estimate move when size, frame rate, quality or speed mode change.
-- **Layer column is denser**: 22px rows, 16px buttons, one-line names â€” readable at a glance while a film plays.
+- **The export estimate follows resolution**: 4K is four times 1080p’s pixels, so the frame count and the time estimate move when size, frame rate, quality or speed mode change.
+- **Layer column is denser**: 22px rows, 16px buttons, one-line names — readable at a glance while a film plays.
 - Tests: 325 pass.
 
 ## 0.5.54
 
-Multi-video correctness: what the editor shows, what the agent edits, and what gets rendered are now the same film â€” plus the app's real limits are in every turn.
+Multi-video correctness: what the editor shows, what the agent edits, and what gets rendered are now the same film — plus the app's real limits are in every turn.
 
-- **`rename_video` no longer fails.** It called `loadProject` without importing it, so every rename ended in â€œSomething went wrong on the local serverâ€. Fixed, and a tool-layer test now runs all five video tools end to end so a missing import fails the suite.
+- **`rename_video` no longer fails.** It called `loadProject` without importing it, so every rename ended in “Something went wrong on the local server”. Fixed, and a tool-layer test now runs all five video tools end to end so a missing import fails the suite.
 - **Previews are per video.** Scene clips, the joined render and the cache manifest live under `.deepmotion/preview/<videoId>/`, and the editor's local cache is keyed by video too. The old project-wide cache could replay the first film's clips while the second was rendering.
-- **The open film is the film that gets edited.** The editor sends its `videoId` with each message; if the server still had another film active, it switches before the turn runs and tells the editor. A stale client can no longer write one film's scene into another â€” `saveProject` drops foreign scenes instead of adopting them.
+- **The open film is the film that gets edited.** The editor sends its `videoId` with each message; if the server still had another film active, it switches before the turn runs and tells the editor. A stale client can no longer write one film's scene into another — `saveProject` drops foreign scenes instead of adopting them.
 - **Exports carry the film's name** (`project-video-timestamp.mp4`), so two videos exported in the same minute no longer collide, and the soundtrack mixed is that film's own.
 - **Truncated scene calls recover.** A call cut off by the output limit is retried up to three times with its measured size and a concrete split plan (frame and anchors first, sections via `edit_file`); the prompt now states the real per-call budget so the first attempt fits.
-- **APP FACTS in every working turn**: what the app is, where projects live, the storage shape, the engine in use, every limit read from `LIMITS` (200 scenes, 24 videos, 96 layers, 0.4â€“180s, 4000 chars, 240â€“4096px, 1â€“60fps, 120 sounds), file and upload caps, the current output-token budget and derived character ceiling, the context window, and the live model/thinking/effort settings.
-- **Export dialog, rebuilt.** It names the film it is exporting (â€œroman empireâ€ Â· 1080Ã—1920 Â· 30 fps Â· 1m 00s), shows the frame count and a time estimate taken from this machineâ€™s last export, and locks its close button and settings until the render is stopped. Animated GIF is gone.
+- **APP FACTS in every working turn**: what the app is, where projects live, the storage shape, the engine in use, every limit read from `LIMITS` (200 scenes, 24 videos, 96 layers, 0.4–180s, 4000 chars, 240–4096px, 1–60fps, 120 sounds), file and upload caps, the current output-token budget and derived character ceiling, the context window, and the live model/thinking/effort settings.
+- **Export dialog, rebuilt.** It names the film it is exporting (“roman empire” · 1080×1920 · 30 fps · 1m 00s), shows the frame count and a time estimate taken from this machine’s last export, and locks its close button and settings until the render is stopped. Animated GIF is gone.
 - **Four speeds**: Balanced, Fast, Flash and Smart. Flash warns before it is chosen and trades file size and heat for time; Smart measures a second of frames and adapts; the browser renderer maps them to ffmpeg presets and thread use, the canvas renderer to encoder preference and yield cadence.
-- **Exports carry the filmâ€™s name** in both engines, so two films exported in the same minute no longer collide.
+- **Exports carry the film’s name** in both engines, so two films exported in the same minute no longer collide.
 - Tests: 325 pass.
 
 ## 0.5.53
 
-Every prompt the app sends to the model is English â€” instructions and examples alike.
+Every prompt the app sends to the model is English — instructions and examples alike.
 
-- The work-talk line now demonstrates itself in English: â€œFirst I will check the assets, then write the scene.â€ No Urdu, no Hindi, no Roman Urdu appears in any system prompt, tool description or skill body; the reply-language rule stays an English instruction (â€œanswer in the language the script the user wrote inâ€), it is no longer illustrated with foreign text.
+- The work-talk line now demonstrates itself in English: “First I will check the assets, then write the scene.” No Urdu, no Hindi, no Roman Urdu appears in any system prompt, tool description or skill body; the reply-language rule stays an English instruction (“answer in the language the script the user wrote in”), it is no longer illustrated with foreign text.
 - Verified: the full system prompt (18,851 chars), the chat prompt, the compaction summariser prompt, tool schemas and the 19 bundled playbooks contain no non-Latin script.
 
 ## 0.5.52
 
 Polish on the video/library work, plus the answer to "which film did that change land in?"
 
-- **Changes say where they landed.** A turn's change card now names the video (â€œ5 changes in Second filmâ€), and marks any row whose file belongs to a different film. Bookkeeping diffs to `project.json` (scene ids shifting when a scene is added) no longer appear as â€œProject settings +8 âˆ’4â€.
-- **Library search is ranked, not substring-only.** Exact name, then name prefix, then tokens in the name, tags, category and kind â€” every word must appear â€” with recency as the tie-break. No embeddings, no model call: the words people file a sound under are the words they search.
+- **Changes say where they landed.** A turn's change card now names the video (“5 changes in Second film”), and marks any row whose file belongs to a different film. Bookkeeping diffs to `project.json` (scene ids shifting when a scene is added) no longer appear as “Project settings +8 −4”.
+- **Library search is ranked, not substring-only.** Exact name, then name prefix, then tokens in the name, tags, category and kind — every word must appear — with recency as the tie-break. No embeddings, no model call: the words people file a sound under are the words they search.
 - **The library refuses what it cannot safely serve.** Extensions allowlisted (audio, images, video, fonts); SVG, HTML, JS, archives and executables are refused; the first bytes must match the claimed type; served with `nosniff`. Uploads are limited to 20/minute, edits 90/minute (429 with `Retry-After`); project asset uploads 60/minute.
-- **The agent narrates its work** in the user's language between steps (â€œPehle assets dekhta hoon, phir scene likhta hoonâ€), and knows how many videos the project holds, which is open and what each contains.
+- **The agent narrates its work** in the user's language between steps (“Pehle assets dekhta hoon, phir scene likhta hoon”), and knows how many videos the project holds, which is open and what each contains.
 - **Naming a film switches to it.** `set_video` moves the editor with the agent, and the selection follows to that film's first scene. Scenes from any video can be read with `read_file`, including films that are not open.
 - **Touch and narrow layouts**: video rows, library rows and their actions get real tap targets, the library bar stacks and its kind strip scrolls sideways.
-- Tests: 323 pass (9 new â€” library ranking and upload refusal, multi-video persistence, duplication and deletion).
+- Tests: 323 pass (9 new — library ranking and upload refusal, multi-video persistence, duplication and deletion).
 
 ## 0.5.51
 
-A project is now a series, not a single film â€” plus a shared library and Hermes-style context compaction.
+A project is now a series, not a single film — plus a shared library and Hermes-style context compaction.
 
 - **Videos in a project.** `project.json` holds `videos[]`; every scene carries its `videoId`, and the active video supplies the scenes, sounds, brief and music the editor shows. One file format, hydrated on load and folded back on save; existing projects migrate themselves the first time they are opened. New tools: `list_videos`, `create_video`, `set_video`, `rename_video`, `delete_video`.
 - **Left panel: Videos.** A row per film with scene count and length, the active one marked; click to switch, double-click to rename, hover to duplicate or delete, `+` for a new film. Scenes below belong to the selected video.
 - **Shared library.** `~/.deepmotioncode/library` keeps music, effects, images, clips and fonts across projects, with kind, category, tags and size. A modal Library (Assets tab or Settings) uploads by button or drop, searches, filters by tag, renames in place, previews audio and copies an item into the open project. `library_search` and `library_add` give the agent the same shelf; access is per project and can be switched off.
-- **Context compression.** `/compress` in the composer, plus an automatic pass before a turn once a chat passes 64k tokens. Older turns become one summary â€” what was asked, which videos exist, standing preferences, what is unfinished â€” shown in the chat as a collapsible `Context compacted` line and read by later turns as `<context_summary>`.
-- Verified end to end on the dev server: the agent created a second video, searched the library, placed its piano bed at 0.5s on the new film's timeline, and the chat compacted 16 messages into one summary (616 â†’ 432 tokens).
+- **Context compression.** `/compress` in the composer, plus an automatic pass before a turn once a chat passes 64k tokens. Older turns become one summary — what was asked, which videos exist, standing preferences, what is unfinished — shown in the chat as a collapsible `Context compacted` line and read by later turns as `<context_summary>`.
+- Verified end to end on the dev server: the agent created a second video, searched the library, placed its piano bed at 0.5s on the new film's timeline, and the chat compacted 16 messages into one summary (616 → 432 tokens).
 
 ## 0.5.50
 
 Prompt and trace pass, benchmarked against Hermes Agent's own system prompt.
 
 - **Identity carries the sizing rule**: a question gets a sentence, a finished film gets a short report; say what is true rather than what sounds impressive.
-- **No turn ends on a promise** â€” anything announced is done in the same turn.
+- **No turn ends on a promise** — anything announced is done in the same turn.
 - **Held against the request** before the closing report: every subject, word, number and constraint the user named is in the film, at the length they asked for.
-- **Literal preservation**: names, spellings, prices, claims, URLs and hashtags the user supplies go in exactly as written â€” not tidied, translated or "improved".
+- **Literal preservation**: names, spellings, prices, claims, URLs and hashtags the user supplies go in exactly as written — not tidied, translated or "improved".
 - **Playbooks are conventions, not documentation**: load the one that covers the craft about to be used, even when the answer feels known.
-- **A fact a tool can answer is never guessed** â€” price, date, spec, brand colour, spelling; assumptions are named when the turn proceeds without one.
+- **A fact a tool can answer is never guessed** — price, date, spec, brand colour, spelling; assumptions are named when the turn proceeds without one.
 - **Tool detail reads like a trace**: mono tool name, quiet key/value rows, output on a hairline rail, no "ok" badge and no framed input boxes.
 - **Skills are retrieved, not hoped for**: the two playbooks that match a request are in the turn's context with their section titles, and search ranks name and summary far above body text.
 
-## 0.5.49 â€” voice-first timing, search that retries, thinking that follows itself
+## 0.5.49 — voice-first timing, search that retries, thinking that follows itself
 
 **Voice first, picture second**
 
@@ -2333,28 +2339,28 @@ Prompt and trace pass, benchmarked against Hermes Agent's own system prompt.
   `ends`, the silence around it, and each scene's `suggested_duration`
   (speech + 0.5 s). Verified: a 2.444 s line on a 5 s scene suggests **2.9 s**.
 - **`fit_scene_duration` now prefers the voice** over the copy estimate: it never
-  shrinks a scene below its last spoken word (verified 5 s â†’ 2.9 s).
-- The playbook and the `voiceover` skill changed order: brief â†’ assets â†’ scene
-  shells â†’ narration â†’ **measure** â†’ scenes at the measured length â†’ effects â†’
+  shrinks a scene below its last spoken word (verified 5 s → 2.9 s).
+- The playbook and the `voiceover` skill changed order: brief → assets → scene
+  shells → narration → **measure** → scenes at the measured length → effects →
   review. The renderer seeks frames to exact times, so drift came from writing the
   picture before the voice, not from render latency.
 
 **Web search**
 
 - The local engine now tries `auto` then `html`, eight seconds each, and returns
-  **empty instead of an error** when a site answers â€œno resultsâ€ â€” then retries
+  **empty instead of an error** when a site answers “no results” — then retries
   once with a simplified query (quotes, stop words and operators removed).
-- Errors are classified: rate-limited gets â€œwait a few seconds or switch engineâ€,
+- Errors are classified: rate-limited gets “wait a few seconds or switch engine”,
   a genuine miss says so and tells the model to stop repeating the same search.
 
 **Chat**
 
 - Thinking **auto-scrolls while it streams** (only when you are already at the
-  bottom â€” scrolling up holds your place).
-- The closing report has a shape now: one bold line and 3â€“6 bullets, not a run-on
+  bottom — scrolling up holds your place).
+- The closing report has a shape now: one bold line and 3–6 bullets, not a run-on
   paragraph. No heading inside a chat reply, no tool names unless one failed.
 
-## 0.5.48 â€” the exporter knows which keychain it is looking at
+## 0.5.48 — the exporter knows which keychain it is looking at
 
 Pinning `userData` was not enough: electron-builder's portable build overrides it,
 so `npm run keys:dev` still guessed the wrong identity and failed to decrypt.
@@ -2365,7 +2371,7 @@ so `npm run keys:dev` still guessed the wrong identity and failed to decrypt.
   portable build, and any future rename without a flag.
 - `DMC_KEYS_APPDIR` still overrides it when a blob comes from somewhere else.
 
-## 0.5.47 â€” one keychain identity, and a way back to dev
+## 0.5.47 — one keychain identity, and a way back to dev
 
 Electron derives the safeStorage key from the app's `userData` folder, so the
 installed build and the portable build were encrypting with **different** keys and
@@ -2381,32 +2387,32 @@ neither could read the other's file. Pinned it:
   `keys.enc`, deleted `.env`, answered `hasKey: true` and passed the ElevenLabs
   test (24 voices); `npm run keys:dev` then restored dev.
 
-## 0.5.46 â€” fewer, better skills; a clock on every call; keys in the OS keychain
+## 0.5.46 — fewer, better skills; a clock on every call; keys in the OS keychain
 
-**Skills: 28 â†’ 19, formed by merging what said the same thing**
+**Skills: 28 → 19, formed by merging what said the same thing**
 
-- `motion` â† motion-design + motion-and-timing + animate-scenes (principles, timing, scene plans)
-- `motion-briefs` â† motion-brief-writer + motion-prompt-writer + reference-to-motion
-- `sound-design` â† sound-design + ui-sound-palette + sfx-elevenlabs (design rules, interface cues, cloud prompts)
-- `voiceover` â† voiceover + elevenlabs-voice
-- `data-and-charts` â† data-and-charts + animated-chart
-- `motion-graphics` â† motion-graphics + reel-export
+- `motion` ← motion-design + motion-and-timing + animate-scenes (principles, timing, scene plans)
+- `motion-briefs` ← motion-brief-writer + motion-prompt-writer + reference-to-motion
+- `sound-design` ← sound-design + ui-sound-palette + sfx-elevenlabs (design rules, interface cues, cloud prompts)
+- `voiceover` ← voiceover + elevenlabs-voice
+- `data-and-charts` ← data-and-charts + animated-chart
+- `motion-graphics` ← motion-graphics + reel-export
 - Every merged playbook keeps its sources as H2 sections, so `load_skill(name, { section })` still reads one part instead of the whole file. Index is now **~490 tokens** (was ~780).
 
 **Tool rows tell the time**
 
-- A running call shows its own seconds; past a minute it says `still running Â· 63s` so a hung fetch no longer looks like a fast one.
+- A running call shows its own seconds; past a minute it says `still running · 63s` so a hung fetch no longer looks like a fast one.
 
 **Faster reads**
 
-- Independent read-only calls in one step now start together and are consumed in order â€” same transcript, same guards, less waiting (verified by `agent-tool-messages`, `read-memo`, `tool-limits` tests).
+- Independent read-only calls in one step now start together and are consumed in order — same transcript, same guards, less waiting (verified by `agent-tool-messages`, `read-memo`, `tool-limits` tests).
 
 **Keys in the OS keychain**
 
 - Packaged app: keys are encrypted with Electron `safeStorage` (DPAPI on Windows) into `keys.enc`; the plain `.env` is migrated once and deleted. The server is a utility process, so main decrypts at launch into its environment and re-encrypts on save (`set-secret` message).
-- Dev (`npm run dev`) keeps the `.env` file â€” and if encryption or messaging is ever unavailable, writing falls back to `.env` instead of losing the key.
+- Dev (`npm run dev`) keeps the `.env` file — and if encryption or messaging is ever unavailable, writing falls back to `.env` instead of losing the key.
 
-## 0.5.45 â€” skill packs, sound that lands on the beat
+## 0.5.45 — skill packs, sound that lands on the beat
 
 Thirteen new built-in playbooks (all MIT except the one we wrote ourselves), a
 scene beat that narration and effects sync to, and role-based levels in the mixer.
@@ -2415,100 +2421,100 @@ scene beat that narration and effects sync to, and role-based levels in the mixe
 
 **Skills (bundled, MIT, loaded on demand)**
 
-- **motion-design** â€” LottieFiles' MIT playbook: timing, easing, choreography, the
+- **motion-design** — LottieFiles' MIT playbook: timing, easing, choreography, the
   Disney principles as decisions a scene can take.
 - **Ten Charlie Hills skills** (MIT): `motion-effects` (16 interface/type effects),
   `motion-brief-writer`, `motion-prompt-writer`, `milestone-reveal`,
   `launch-video`, `animated-chart`, `title-sequence-3d`, `reel-export`,
   `reference-to-motion`.
-- **stage-show** â€” original text for this app (cursor arcs, anchors, acts, poster
+- **stage-show** — original text for this app (cursor arcs, anchors, acts, poster
   frame). Benji Taylor's upstream skill declares no licence, so none of its text
   is copied.
 - Provenance and licence per skill: `docs/skills-bundled.md`; the Customize card
   shows `source` and `licence`.
 - Fixed: `listSkills('both')` returned only engine-neutral skills, so Customize
-  hid every Cinematic-only playbook (15 of 24 were listed). It now means â€œevery
-  engineâ€.
+  hid every Cinematic-only playbook (15 of 24 were listed). It now means “every
+  engine”.
 - Index trimmed to one ~78-character line per skill (24 lines, ~2.4 KB).
 
 **Sound: placement, level and prompts**
 
 - **`beat`** on a scene (`set_scene_react`/`set_scene_html`/`build_scene`/
   `update_scene`): seconds until the first element lands. Narration defaults to
-  `beat âˆ’ 0.05`, effects to `beat`, so sync comes from the scene instead of a
-  guess. Verified: beat 0.6 â†’ voice at 0.533 s, effect at 0.600 s.
-- **Levels by role**: effects default 0.5 (ceiling 0.85), beds 0.32, voice 1.0 â€”
+  `beat − 0.05`, effects to `beat`, so sync comes from the scene instead of a
+  guess. Verified: beat 0.6 → voice at 0.533 s, effect at 0.600 s.
+- **Levels by role**: effects default 0.5 (ceiling 0.85), beds 0.32, voice 1.0 —
   no more every-sound-at-0.8. In the mixer, an effect overlapping a line is
   pulled down 4.4 dB.
 - `projectSounds()` keeps the lane (`voice`/`music`/`effect`); dropping it made
   the ducking rule unreachable.
-- Cloud SFX prompts get a production line appended (â€œsingle clean sound effect,
-  close-miked, dry, no music, no speech, no ambience, studio qualityâ€) and
-  `prompt_influence` defaults to 0.4 â€” the generator stops making cartoon noises.
+- Cloud SFX prompts get a production line appended (“single clean sound effect,
+  close-miked, dry, no music, no speech, no ambience, studio quality”) and
+  `prompt_influence` defaults to 0.4 — the generator stops making cartoon noises.
 - `sound-design` skill gained: beat anchoring, level table, ElevenLabs prompt
   craft with worked examples, and where **not** to place a sound.
 
-## 0.5.44 â€” a stale environment key can no longer shadow the saved one
+## 0.5.44 — a stale environment key can no longer shadow the saved one
 
 The installed build showed `from ELEVENLABS_API_KEY` where the masked key should
-be, and â€œTest keyâ€ answered **ElevenLabs rejected that key** â€” while the same key
+be, and “Test key” answered **ElevenLabs rejected that key** — while the same key
 worked in development. The machine had an **old user-level environment variable**
-`ELEVENLABS_API_KEY` (â€¦dff8, dead: `/v1/user` â†’ **401**); the app read the
+`ELEVENLABS_API_KEY` (…dff8, dead: `/v1/user` → **401**); the app read the
 environment first, so it used that key instead of the valid one saved in
-`~/.deepmotioncode/.env` (â€¦11cc, 24 voices, starter plan).
+`~/.deepmotioncode/.env` (…11cc, 24 voices, starter plan).
 
 - **The file is now authoritative; the environment is the fallback** when the file
   has no entry (CI still works). A key saved in the app is always the key used.
 - `setSecret()` writes through to `process.env`, so saving a key takes effect in
-  the same session â€” no restart.
-- The UI shows the **masked key** (`â€¢â€¢â€¢â€¢11cc`) with the source as a separate,
+  the same session — no restart.
+- The UI shows the **masked key** (`••••11cc`) with the source as a separate,
   quiet line, instead of printing `from ELEVENLABS_API_KEY` in the value slot.
-- Tests: 6 secrets tests, including â€œa stale environment variable cannot shadow a
-  saved keyâ€ and â€œthe environment is still used when the file has no entryâ€.
+- Tests: 6 secrets tests, including “a stale environment variable cannot shadow a
+  saved key” and “the environment is still used when the file has no entry”.
 
-## 0.5.43 â€” a saved key is usable immediately
+## 0.5.43 — a saved key is usable immediately
 
 Moving the keys to `.env` left one stale copy behind: `saveSettings()` blanked the
 key fields in the object it cached in memory, so right after saving a key the app
-answered â€œElevenLabs rejected that API keyâ€ until a restart, even though the key
+answered “ElevenLabs rejected that API key” until a restart, even though the key
 was on disk and valid.
 
 - The cache is now re-read from `.env` at the end of every save, so the next
   status call sees the new key.
-- Verified live: save â†’ `hasElevenKey: true` â†’ `/api/voice` reports **24 voices,
+- Verified live: save → `hasElevenKey: true` → `/api/voice` reports **24 voices,
   available** in the same process, and a real TTS call returns `eleven_v4_turbo`
   audio (1.5 s). The cloud sound engine also reaches the API (bytes returned).
 - Regression test: `a key just saved reads back without a restart` (5 secrets
   tests total).
 
-## 0.5.42 â€” keys in .env, a scene that cannot be erased, thinking that stays in its card
+## 0.5.42 — keys in .env, a scene that cannot be erased, thinking that stays in its card
 
 **Secrets**
 
-- **All API keys move to `~/.deepmotioncode/.env`** (`server/secrets.mjs`): DeepSeek, ElevenLabs, Pixabay. Written `0600`, never returned by an API, never logged. `settings.json` keeps preferences only â€” a key an older version left there is moved on first load and deleted from the JSON. A real environment variable still wins over the file.
+- **All API keys move to `~/.deepmotioncode/.env`** (`server/secrets.mjs`): DeepSeek, ElevenLabs, Pixabay. Written `0600`, never returned by an API, never logged. `settings.json` keeps preferences only — a key an older version left there is moved on first load and deleted from the JSON. A real environment variable still wins over the file.
 - 4 tests in `server/test/secrets.test.mjs` cover the move, the mode intent, legacy migration and env precedence.
 
 **The scene-overwrite bug from the last run**
 
-- `set_scene_react` with no `scene_id` used to fall back to the selected scene (or â€œthe only sceneâ€) and **overwrote the scene just written**. It now fills only an *empty* placeholder and otherwise creates a new scene, returning `created: true` and the new id. The cost of that bug was two extra turns and a scene rewritten twice.
+- `set_scene_react` with no `scene_id` used to fall back to the selected scene (or “the only scene”) and **overwrote the scene just written**. It now fills only an *empty* placeholder and otherwise creates a new scene, returning `created: true` and the new id. The cost of that bug was two extra turns and a scene rewritten twice.
 
 **Engines that fail instead of the work**
 
 - `generate_sound` no longer dead-ends when the ElevenLabs key is wrong/absent: the call falls back to the local synth, renders the same beat, and reports `fallback: true` with the reason.
-- `generate_voice` says `fallback: true, engine_requested: elevenlabs` when the cloud voice could not answer and a local voice spoke â€” the model is told to say so rather than pass it off as the cloud voice.
+- `generate_voice` says `fallback: true, engine_requested: elevenlabs` when the cloud voice could not answer and a local voice spoke — the model is told to say so rather than pass it off as the cloud voice.
 
 **Thinking and the working line**
 
 - Thinking opens in a **fixed 300 px card with its own scrollbar** (`overscroll-behavior: contain`), so a 6,500 px reasoning dump can no longer swallow the chat scroll. The fade/mask is gone.
-- **â€œWorking for â€¦â€ now appears for every busy turn** (it was gated on a tool having run), with the name of the call in flight.
+- **“Working for …” now appears for every busy turn** (it was gated on a tool having run), with the name of the call in flight.
 - At effort **low** the prompt now states the budget in words: six short lines, then act.
 
-## 0.5.41 â€” the file tools, ported from Hermes
+## 0.5.41 — the file tools, ported from Hermes
 
 `server/fuzzy.mjs` is a line-by-line port of Hermes Agent's match chain
-(`tools/fuzzy_match.py`): **exact â†’ line_trimmed â†’ whitespace_normalized â†’
-indentation_flexible â†’ escape_normalized â†’ trimmed_boundary â†’ unicode_normalized â†’
-block_anchor â†’ context_aware**, stopping at the first tier that matches. Approximate
+(`tools/fuzzy_match.py`): **exact → line_trimmed → whitespace_normalized →
+indentation_flexible → escape_normalized → trimmed_boundary → unicode_normalized →
+block_anchor → context_aware**, stopping at the first tier that matches. Approximate
 tiers (block anchor, context aware) are allowed for one replacement and refused
 under replace-all, exactly as Hermes does.
 
@@ -2516,58 +2522,58 @@ under replace-all, exactly as Hermes does.
   `matched_by` + `line`. Curly quotes, tabs, stripped indentation, escaped
   newlines and a single drifted line in a block all match now. Ambiguity still
   refuses with the line numbers instead of guessing.
-- **`delete_file`** (new): removes one asset â€” image, video, audio, font â€” with
+- **`delete_file`** (new): removes one asset — image, video, audio, font — with
   scene files redirected to `delete_scene` and `project.json` refused outright.
   The result names what was removed so the call is auditable.
 - 8 new tests in `server/test/fuzzy.test.mjs` cover the tiers, ambiguity and
   replace-all.
 
-## 0.5.40 â€” cheaper thinking, tighter narration, skills that know where they came from
+## 0.5.40 — cheaper thinking, tighter narration, skills that know where they came from
 
 **Agent cost and behaviour**
 
-- **A conversation is no longer a job.** A greeting used to send the full 14 KB directing manual, the skill index and the whole tool catalogue: 5,021 prompt tokens and a reasoning pass. Chat turns now get a 456-character brief and a 254-character context, thinking is switched off for them, and the same â€œhiâ€ costs **199 prompt tokens, 29 output, $0.000094, 1.85 s** â€” about 13Ã— cheaper, with no thinking delay.
-- The closing â€œhere is what changedâ€ summary also runs with thinking off: it is one sentence.
+- **A conversation is no longer a job.** A greeting used to send the full 14 KB directing manual, the skill index and the whole tool catalogue: 5,021 prompt tokens and a reasoning pass. Chat turns now get a 456-character brief and a 254-character context, thinking is switched off for them, and the same “hi” costs **199 prompt tokens, 29 output, $0.000094, 1.85 s** — about 13× cheaper, with no thinking delay.
+- The closing “here is what changed” summary also runs with thinking off: it is one sentence.
 - Reasoning discipline is now written down: plan in a few lines, do not restate the brief, do not weigh options you are not taking.
 
 **Narration placement (the gaps)**
 
-- **Silence trimmed from every clip.** TTS engines leave 0.2â€“0.4 s of dead air at each end; each render is now trimmed (60 ms head, 80 ms tail) before it is measured, so a 1.92 s line becomes 1.75 s of actual speech.
-- **Lines chain inside a scene.** `generate_voice` with `scene_id` and no offset now starts 80 ms after the previous line in that scene instead of back at the cut â€” that restart was the source of the silence between two lines.
+- **Silence trimmed from every clip.** TTS engines leave 0.2–0.4 s of dead air at each end; each render is now trimmed (60 ms head, 80 ms tail) before it is measured, so a 1.92 s line becomes 1.75 s of actual speech.
+- **Lines chain inside a scene.** `generate_voice` with `scene_id` and no offset now starts 80 ms after the previous line in that scene instead of back at the cut — that restart was the source of the silence between two lines.
 - **The tool reports the gap.** Every result carries `next_line_at` and `silence_after`, and a gap over 1.2 s is called out with the three fixes (later offset, `tail: true`, longer line).
 - **The same words are never rendered twice.** A repeat returns the existing clip with `reused: true` and points at `move_sound`, so a looping model cannot bill the same line again.
 
 **Security**
 
-- The settings file is written `0600` and re-chmodded on save â€” the DeepSeek and ElevenLabs keys live there and nowhere else. They are never returned by an API, never written to the log or the usage ledger.
+- The settings file is written `0600` and re-chmodded on save — the DeepSeek and ElevenLabs keys live there and nowhere else. They are never returned by an API, never written to the log or the usage ledger.
 
 **The loop**
 
-- **`set_plan`**: 1â€“8 short steps plus `done: n`, saved to `.deepmotion/plan.json` beside the project and read back into the next turn as `[x]` / `[ ]` with â€œNext step: â€¦â€. The trace shows it as a checklist. A long build now resumes on its own plan instead of re-deriving one from the chat.
-- `docs/agent-architecture.md` records the honest comparison with Hermes Agent â€” turn loop, effort ladder, tool guarantees, skills, plans, event rendering â€” including the four things DMC still does not do (per-model effort clamping, parallel reads, sub-agents, shell).
+- **`set_plan`**: 1–8 short steps plus `done: n`, saved to `.deepmotion/plan.json` beside the project and read back into the next turn as `[x]` / `[ ]` with “Next step: …”. The trace shows it as a checklist. A long build now resumes on its own plan instead of re-deriving one from the chat.
+- `docs/agent-architecture.md` records the honest comparison with Hermes Agent — turn loop, effort ladder, tool guarantees, skills, plans, event rendering — including the four things DMC still does not do (per-model effort clamping, parallel reads, sub-agents, shell).
 
 **Skills**
 
-- `listSkills()` now carries `origin: system | user`, the prompt marks the user's own playbooks as â€œ(yours)â€, and **Customize â†’ Skills lists Yours and Built-in separately** with counts. Editing a built-in skill saves your own copy (it already worked that way; the UI now says so).
+- `listSkills()` now carries `origin: system | user`, the prompt marks the user's own playbooks as “(yours)”, and **Customize → Skills lists Yours and Built-in separately** with counts. Editing a built-in skill saves your own copy (it already worked that way; the UI now says so).
 
 **Chat rendering**
 
 - **User bubbles render markdown**: headings, bullets, bold and code, with @Scene pills preserved (rendered from the same HTML, click still focuses the scene).
 - The clamp moved to the bubble's inner block, so the quiet **Show more** control sits inside the bubble instead of being hidden by it; soft shadow, no hard cut.
-- **Thinking renders as text**, not monospace: the same markdown as the reply, folded to a preview with â€œShow allâ€.
+- **Thinking renders as text**, not monospace: the same markdown as the reply, folded to a preview with “Show all”.
 - The **pinned message** shows plain readable text (no `#`, no `**`).
 - **No horizontal scrolling in the trace.** Long paths, JSON lines and command output wrap inside the chat column; nested detail hangs off a 1 px rail instead of a second card.
-- **`edit_file` retries with whitespace tolerance.** When the copied snippet differs only in indentation or trailing spaces, the edit is applied at the matched lines and the result says so â€” the old behaviour was â€œTarget text was not foundâ€, which cost a whole turn and was the cause of the repeated edit loops.
-- **Tool and event rows share one compact scale** â€” 22 px lines, 11.5 px labels, 10 px meta, and the same rhythm for tool details, the changes card and the turn footer. The old cascade of overrides in `09-ui.css` (26 â†’ 24 â†’ 14 px) is replaced by a single block, so nothing drifts back.
+- **`edit_file` retries with whitespace tolerance.** When the copied snippet differs only in indentation or trailing spaces, the edit is applied at the matched lines and the result says so — the old behaviour was “Target text was not found”, which cost a whole turn and was the cause of the repeated edit loops.
+- **Tool and event rows share one compact scale** — 22 px lines, 11.5 px labels, 10 px meta, and the same rhythm for tool details, the changes card and the turn footer. The old cascade of overrides in `09-ui.css` (26 → 24 → 14 px) is replaced by a single block, so nothing drifts back.
 
-## 0.5.39 â€” UI audit: honest playback, real responsiveness
+## 0.5.39 — UI audit: honest playback, real responsiveness
 
 **Playback that cannot lie**
 
 - A voice sample now shows a **spinner while it starts**, and the equaliser only appears when the audio element fires `playing`. A blocked or slow sample used to look like it was playing.
-- Failures are named: `error`/rejected `play()` â†’ â€œThat sample would not play.â€; a sample that never starts within 10 s â†’ â€œThat sample did not start â€” check the output deviceâ€, and the button resets instead of spinning forever.
+- Failures are named: `error`/rejected `play()` → “That sample would not play.”; a sample that never starts within 10 s → “That sample did not start — check the output device”, and the button resets instead of spinning forever.
 
-**Responsive â€” the real bug**
+**Responsive — the real bug**
 
 - **The whole workspace was sized by its content.** `.app` had no explicit column, so the single grid column became `max-content`: at 1024 the workspace was 1060 px wide, the assistant panel and its messages were clipped by the window, and the stage could not shrink. `.app` now declares `minmax(0, 1fr)`, `.workspace` and `.right-panel` carry `min-width: 0`.
 - Verified at **1024 / 1280 / 1440**: workspace width equals the window, right edge lands exactly on the viewport edge, no horizontal overflow, dialogs cap at `100vw - 48px`.
@@ -2580,252 +2586,252 @@ under replace-all, exactly as Hermes does.
 - Error toasts announce with `role="alert"`; the rest stay polite.
 - Timeline clip labels use a block box, so long names get a real ellipsis instead of a hard cut; the voice list has breathing room under its last row.
 
-## 0.5.38 â€” audit: hardening, cleanup, stability
+## 0.5.38 — audit: hardening, cleanup, stability
 
 **Bugs found and fixed**
 
-- **Voices panel could hang on â€œLoading your voicesâ€¦â€** â€” the cancel flag added for closed panels was never reset on mount, so Reactâ€™s double-mount in dev dropped every answer. The flag now resets on mount.
-- **Voice sample routes had no deadline or size cap** â€” a stalled CDN held the request open forever and a huge response was streamed unbounded. One shared `streamAudio` helper now enforces a 20 s deadline, a 24 MB ceiling (413) and maps a timeout to 504; the missing-key case is a 400 with a hint instead of a 500.
-- **A forced voice refresh on every panel open** â€” opening Customize â†’ Voices refetched edge-tts (hundreds of voices) plus ElevenLabs. It is cache-first now; the server already refetches a stale cloud list.
-- **Audio kept playing after the dialog closed, and blob URLs leaked** â€” previews now stop on unmount and every object URL created for a rendered sample is revoked.
-- **Chat and usage files were written in place** â€” a crash mid-write could truncate a conversation or half the usage ledger. Both now write a temp file and rename.
+- **Voices panel could hang on “Loading your voices…”** — the cancel flag added for closed panels was never reset on mount, so React’s double-mount in dev dropped every answer. The flag now resets on mount.
+- **Voice sample routes had no deadline or size cap** — a stalled CDN held the request open forever and a huge response was streamed unbounded. One shared `streamAudio` helper now enforces a 20 s deadline, a 24 MB ceiling (413) and maps a timeout to 504; the missing-key case is a 400 with a hint instead of a 500.
+- **A forced voice refresh on every panel open** — opening Customize → Voices refetched edge-tts (hundreds of voices) plus ElevenLabs. It is cache-first now; the server already refetches a stale cloud list.
+- **Audio kept playing after the dialog closed, and blob URLs leaked** — previews now stop on unmount and every object URL created for a rendered sample is revoked.
+- **Chat and usage files were written in place** — a crash mid-write could truncate a conversation or half the usage ledger. Both now write a temp file and rename.
 - **ElevenLabs selected without a key was invisible to the model** for sound effects; the prompt now says the synth falls back to local, and where to add the key.
-- Attached `/` chips are sanitised to strings on the way in (objects could become â€œ[object Object]â€).
+- Attached `/` chips are sanitised to strings on the way in (objects could become “[object Object]”).
 
 **Cleanup**
 
 - Removed 1.9 KB of dead picker CSS (`.mention-popover*`, `.mention-item*`) left by the new composer picker.
 - Dropped the unused `class-variance-authority` dependency; unused imports removed from Settings.
 - Removed a stray `test_out.mp4` from the repo and ignored the pattern.
-- README corrected: voices live in **Customize â†’ Voices**, the key in **Settings â†’ Sound effects**, and the ElevenLabs engine is listed with the local ones.
+- README corrected: voices live in **Customize → Voices**, the key in **Settings → Sound effects**, and the ElevenLabs engine is listed with the local ones.
 
 **Verification**
 
 - `tsc --noEmit` clean, `npm run build` clean, `vitest` 20/20.
 - Server suite: **300/300** across 49 files (run in chunks after the local test runner refused a whole-glob run in a non-TTY background shell).
 
-## 0.5.37 â€” ElevenLabs voices actually speak
+## 0.5.37 — ElevenLabs voices actually speak
 
-- **Choosing a voice no longer errors.** The list shows ids as `elevenlabs:<id>`; settings stored them that way and then rejected the colon with â€œThat ElevenLabs voice id does not look right.â€ The bare id is stored now (both shapes accepted), so `Use` saves.
-- **The house voice is read from the right field.** Cloud choices go to `elevenVoice`, local ones to `voiceDefault` â€” picking an edge/SAPI voice used to overwrite the cloud id. The highlight survives a reload because the stored bare id is normalised for comparison.
-- **The agent is told which engine speaks.** The context now carries a `NARRATION ENGINE` block: model, price, audio-tag support, the per-line limit, the house voice id, and â€œcall generate_voice without a voice idâ€. It also says out loud when ElevenLabs is selected but no key is saved, instead of promising a cloud voice and silently using edge.
+- **Choosing a voice no longer errors.** The list shows ids as `elevenlabs:<id>`; settings stored them that way and then rejected the colon with “That ElevenLabs voice id does not look right.” The bare id is stored now (both shapes accepted), so `Use` saves.
+- **The house voice is read from the right field.** Cloud choices go to `elevenVoice`, local ones to `voiceDefault` — picking an edge/SAPI voice used to overwrite the cloud id. The highlight survives a reload because the stored bare id is normalised for comparison.
+- **The agent is told which engine speaks.** The context now carries a `NARRATION ENGINE` block: model, price, audio-tag support, the per-line limit, the house voice id, and “call generate_voice without a voice id”. It also says out loud when ElevenLabs is selected but no key is saved, instead of promising a cloud voice and silently using edge.
 - **`list_voices` returns something usable.** It used to return counts only, so on the cloud engine the model had no id to pass. It now returns the engine in force, the house voice with its name, and up to 24 real ids (`elevenlabs:<id>` + name + language + gender); the edge shortlist is only offered when edge is the engine.
-- **A voice passed by name resolves to its id** (â€œAhmed - Professional Hindi Voiceâ€ â†’ `k7nOSUCadIEwB6fdJmbw`) instead of being sent to the API as an invalid id.
-- **The character cap follows the model**: v4/v4 Turbo 3,000, v3 5,000, Flash 40,000 â€” the error names the limit and offers Flash for long lines, instead of a 400 from ElevenLabs after the script was written.
-- Copy updated everywhere: voices live in **Customize â†’ Voices**; the key stays in **Settings â†’ Sound effects**.
+- **A voice passed by name resolves to its id** (“Ahmed - Professional Hindi Voice” → `k7nOSUCadIEwB6fdJmbw`) instead of being sent to the API as an invalid id.
+- **The character cap follows the model**: v4/v4 Turbo 3,000, v3 5,000, Flash 40,000 — the error names the limit and offers Flash for long lines, instead of a 400 from ElevenLabs after the script was written.
+- Copy updated everywhere: voices live in **Customize → Voices**; the key stays in **Settings → Sound effects**.
 
-## 0.5.36 â€” the composer treats / and @ the same way
+## 0.5.36 — the composer treats / and @ the same way
 
-- **No phantom scrollbar.** An empty box is always one line: measuring it looked safer, but in a narrow panel the width collapses, the placeholder wraps one letter per line and `scrollHeight` explodes â€” which is where the scrollbar came from.
+- **No phantom scrollbar.** An empty box is always one line: measuring it looked safer, but in a narrow panel the width collapses, the placeholder wraps one letter per line and `scrollHeight` explodes — which is where the scrollbar came from.
 - **`/` and `@` fire at the caret, anywhere in the message.** Detection used to run against the whole value, so `/` only worked in an empty box and `@` only at the start of a word. Both now open mid-sentence and filter as you keep typing.
-- **`/` attaches the item, it does not write a sentence.** Picking a skill used to replace the entire draft with â€œRead the skill â€¦â€. Now it removes the `/query` text and adds a chip next to the scene chips â€” the message stays exactly what you typed.
-- **Chips reach the model.** Picked skills and rules ride with the request (`skills` / `rules`) and become `load_skill("â€¦")` / `read_rule("â€¦")` lines in the context, capped at twelve each â€” the agent reads the playbook instead of guessing.
-- **One picker for both**, with `â†‘ â†“` to move, `â†µ`/`Tab` to add, `esc` to close, mouse hover to highlight, the active row scrolled into view, and a one-line â€œno matchâ€ state. It is anchored to the input row, not to the whole panel.
+- **`/` attaches the item, it does not write a sentence.** Picking a skill used to replace the entire draft with “Read the skill …”. Now it removes the `/query` text and adds a chip next to the scene chips — the message stays exactly what you typed.
+- **Chips reach the model.** Picked skills and rules ride with the request (`skills` / `rules`) and become `load_skill("…")` / `read_rule("…")` lines in the context, capped at twelve each — the agent reads the playbook instead of guessing.
+- **One picker for both**, with `↑ ↓` to move, `↵`/`Tab` to add, `esc` to close, mouse hover to highlight, the active row scrolled into view, and a one-line “no match” state. It is anchored to the input row, not to the whole panel.
 - Chips sit on their own row above the text (side by side they squeezed the textarea to nothing), and the placeholder now says `@ scene, / skill`.
 
-## 0.5.35 â€” voices moved to Customize
+## 0.5.35 — voices moved to Customize
 
-- **Voices left Settings.** Settings is now **Sound effects**: the on/off switch, the local/cloud engine, the SFX model and the ElevenLabs key both engines use. Narrators moved to **Customize â†’ Voices**, next to skills and rules, because a voice is a creative choice.
+- **Voices left Settings.** Settings is now **Sound effects**: the on/off switch, the local/cloud engine, the SFX model and the ElevenLabs key both engines use. Narrators moved to **Customize → Voices**, next to skills and rules, because a voice is a creative choice.
 - **Three sub-tabs inside Voices**, each on its own page instead of one long scroll:
-  - **My voices** â€” every voice on your account (or this machine), with a **filter** for name, accent or gender, Play and Use. Favourites (â˜…) come first, each with initials, and a `best on v4` hint when the selected model is not the one the voice was tuned for.
-  - **Voice library** â€” search the public ElevenLabs library and add a voice, with the exact `voices_write` permission note when a key is read-only.
-  - **Engine & model** â€” Local or ElevenLabs, and all six speech models with their `$/1k`, context limit and a `tags` / `no tags` badge plus the legend explaining what audio tags do.
-- Voice settings save as you change them (engine, model, house voice) â€” no Save button to forget.
+  - **My voices** — every voice on your account (or this machine), with a **filter** for name, accent or gender, Play and Use. Favourites (★) come first, each with initials, and a `best on v4` hint when the selected model is not the one the voice was tuned for.
+  - **Voice library** — search the public ElevenLabs library and add a voice, with the exact `voices_write` permission note when a key is read-only.
+  - **Engine & model** — Local or ElevenLabs, and all six speech models with their `$/1k`, context limit and a `tags` / `no tags` badge plus the legend explaining what audio tags do.
+- Voice settings save as you change them (engine, model, house voice) — no Save button to forget.
 
-## 0.5.34 â€” keys collapse once they are set
+## 0.5.34 — keys collapse once they are set
 
-- **A saved API key is one status row, not a form**: `API key Â· â€¢â€¢â€¢â€¢d69f Â· change`. Clicking it unfolds the field and the guide; without a key the block is open, because that is the job.
+- **A saved API key is one status row, not a form**: `API key · ••••d69f · change`. Clicking it unfolds the field and the guide; without a key the block is open, because that is the job.
 - Same for the ElevenLabs key (its guide and model stay visible, the key field folds).
-- **Voice rows got avatars and a playing state**: initials in a circle (the ElevenLabs API exposes no pictures for voices â€” `voice_id, name, labels, preview_url, favorited_at_unixâ€¦`, no image field), favourites listed first with a â˜…, and Play swaps to animated equaliser bars while that voice is speaking (`aria-label="Playing â€” click to stop"`).
+- **Voice rows got avatars and a playing state**: initials in a circle (the ElevenLabs API exposes no pictures for voices — `voice_id, name, labels, preview_url, favorited_at_unix…`, no image field), favourites listed first with a ★, and Play swaps to animated equaliser bars while that voice is speaking (`aria-label="Playing — click to stop"`).
 - **Play is now free and instant**: it uses the `preview_url` the catalogue already carries, proxied through `/api/voice/eleven/preview` so the app window can play it (the CDN response is forced to `audio/mpeg`; a `text/plain` sample loads and silently never plays).
-- **Add another voice guide**: Voice Library â†’ search â†’ *Add to my voices* â†’ back here â†’ **Refresh voices**, then Play and Use. The list is fetched from the paginated `/v2/voices` endpoint.
-- **Voices are not filtered by model** â€” checked against the live API: a voice whose `high_quality_base_model_ids` omits the chosen model still answers `200` and speaks. What differs is fidelity and audio tags, so each row now says `best on v4` (or multilingual) when the selected model is not the one the voice was tuned for, with the exact list in its tooltip. Tags themselves only work on v4/v3 models â€” on Flash and Multilingual they are read out loud.
+- **Add another voice guide**: Voice Library → search → *Add to my voices* → back here → **Refresh voices**, then Play and Use. The list is fetched from the paginated `/v2/voices` endpoint.
+- **Voices are not filtered by model** — checked against the live API: a voice whose `high_quality_base_model_ids` omits the chosen model still answers `200` and speaks. What differs is fidelity and audio tags, so each row now says `best on v4` (or multilingual) when the selected model is not the one the voice was tuned for, with the exact list in its tooltip. Tags themselves only work on v4/v3 models — on Flash and Multilingual they are read out loud.
 
-## 0.5.33 â€” an empty timeline is one line, not four
+## 0.5.33 — an empty timeline is one line, not four
 
-- Narratation, Effects and Music lanes no longer draw when they have nothing in them â€” the placeholder rows (â€œNo narration yetâ€¦â€, â€œNo effects yetâ€¦â€, â€œNo music bedâ€¦â€) are gone. A lane appears the moment its first clip lands.
+- Narratation, Effects and Music lanes no longer draw when they have nothing in them — the placeholder rows (“No narration yet…”, “No effects yet…”, “No music bed…”) are gone. A lane appears the moment its first clip lands.
 - Empty lanes take no height either, so the timeline shrinks to what is actually there.
-- A project with nothing in it shows the one existing empty state (â€œAdd a sceneâ€, with the one-line hint) instead of an empty state plus three empty lanes.
-- **Your ElevenLabs voices appear in Settings**, with Play and Use just like the local ones: the whole voice list from your account (24 on the test key), each with language, gender and category. The catalogue no longer stays stale after a key is added â€” a cached list that predates the key is refetched, and pressing `Test key` refreshes the list immediately.
+- A project with nothing in it shows the one existing empty state (“Add a scene”, with the one-line hint) instead of an empty state plus three empty lanes.
+- **Your ElevenLabs voices appear in Settings**, with Play and Use just like the local ones: the whole voice list from your account (24 on the test key), each with language, gender and category. The catalogue no longer stays stale after a key is added — a cached list that predates the key is refetched, and pressing `Test key` refreshes the list immediately.
 
-## 0.5.32 â€” no card in the middle
+## 0.5.32 — no card in the middle
 
-- Sound & voice now reads in one straight line: **engine â†’ key â†’ voice â†’ effects**. The key and model no longer expand *inside* a choice button (that was the awkward card); they get their own card, shown only while ElevenLabs is selected.
-- The voice card is one card for whichever engine is on â€” local voices with Local, ElevenLabs voices with the cloud engine, never both and never an empty duplicate.
-- **The empty â€œElevenLabs voiceâ€ card is gone**: with no key, the tab shows the key card (with Get API key) and nothing else â€” no placeholder list telling you to add a key somewhere above.
+- Sound & voice now reads in one straight line: **engine → key → voice → effects**. The key and model no longer expand *inside* a choice button (that was the awkward card); they get their own card, shown only while ElevenLabs is selected.
+- The voice card is one card for whichever engine is on — local voices with Local, ElevenLabs voices with the cloud engine, never both and never an empty duplicate.
+- **The empty “ElevenLabs voice” card is gone**: with no key, the tab shows the key card (with Get API key) and nothing else — no placeholder list telling you to add a key somewhere above.
 - Sound effects keeps its own switch and engine choice, and says plainly that it uses the key above.
 
-## 0.5.31 â€” one tab, voice first
+## 0.5.31 — one tab, voice first
 
-- Settings tab renamed **Sound & voice** (hint: â€œVoice first, then effectsâ€).
+- Settings tab renamed **Sound & voice** (hint: “Voice first, then effects”).
 - **Voice engine sits above Sound effects**, matching the order the work happens in: pick the voice, then the effects.
-- **One ElevenLabs key for both**: the key field lives once, in the Voice card; the Sound effects card states â€œUses the ElevenLabs key from Voice engine â€” one key for bothâ€ instead of pointing at a second field that never existed.
+- **One ElevenLabs key for both**: the key field lives once, in the Voice card; the Sound effects card states “Uses the ElevenLabs key from Voice engine — one key for both” instead of pointing at a second field that never existed.
 
-## 0.5.30 â€” key guides that match the real screens
+## 0.5.30 — key guides that match the real screens
 
-- **DeepSeek key guide** in Settings â†’ Model, written from the platform itself: sign in, top up (the API is prepaid), API keys â†’ Create new API key, copy once, Test connection, and what a balance error means.
-- **ElevenLabs key guide rebuilt against the actual Create API Key screen**: Name, Expire After, Usage Limits (Credits) â†’ Per credit refresh period, then the Endpoints list â€” `Text to Speech` Access, `Sound Effects` Access, `Voices` Read, `Administration â†’ Models` Access, `Administration â†’ User` Access, everything else No Access, IP restriction off, auto-disable if leaked on.
-- **Get API key button** next to the key field when nothing is saved â€” for DeepSeek (`platform.deepseek.com/api_keys`) and ElevenLabs (`elevenlabs.io/app/developers`); once a key exists it becomes a quiet â€œManage keysâ€ link.
+- **DeepSeek key guide** in Settings → Model, written from the platform itself: sign in, top up (the API is prepaid), API keys → Create new API key, copy once, Test connection, and what a balance error means.
+- **ElevenLabs key guide rebuilt against the actual Create API Key screen**: Name, Expire After, Usage Limits (Credits) → Per credit refresh period, then the Endpoints list — `Text to Speech` Access, `Sound Effects` Access, `Voices` Read, `Administration → Models` Access, `Administration → User` Access, everything else No Access, IP restriction off, auto-disable if leaked on.
+- **Get API key button** next to the key field when nothing is saved — for DeepSeek (`platform.deepseek.com/api_keys`) and ElevenLabs (`elevenlabs.io/app/developers`); once a key exists it becomes a quiet “Manage keys” link.
 - External links open in the system browser, never inside the app window.
 
-## 0.5.29 â€” ElevenLabs: voices, sound effects, and a key guide
+## 0.5.29 — ElevenLabs: voices, sound effects, and a key guide
 
-- **Two engines for narration** â€” local (edge / Windows / Piper) or ElevenLabs, chosen in Settings â†’ Sound like the web-search engine. Speech model picker with ElevenLabs' list prices per 1M characters: `eleven_v4` $80, `eleven_v4_turbo` $40, `eleven_v3` $80, `eleven_v3_conversational` $40, `eleven_multilingual_v2` $80, `eleven_flash_v2_5` $40; the per-line character cap of each model is shown with it.
-- **Two engines for sound effects** â€” the procedural synth, or ElevenLabs `POST /v1/sound-generation` (`eleven_text_to_sound_v3`, 0.5â€“30 s per generation, optional loop and prompt influence). A kind alone is turned into a real sound-designer prompt; a prompt is passed through as written. The on/off switch stays the user's call and hides the sound tools entirely when off.
+- **Two engines for narration** — local (edge / Windows / Piper) or ElevenLabs, chosen in Settings → Sound like the web-search engine. Speech model picker with ElevenLabs' list prices per 1M characters: `eleven_v4` $80, `eleven_v4_turbo` $40, `eleven_v3` $80, `eleven_v3_conversational` $40, `eleven_multilingual_v2` $80, `eleven_flash_v2_5` $40; the per-line character cap of each model is shown with it.
+- **Two engines for sound effects** — the procedural synth, or ElevenLabs `POST /v1/sound-generation` (`eleven_text_to_sound_v3`, 0.5–30 s per generation, optional loop and prompt influence). A kind alone is turned into a real sound-designer prompt; a prompt is passed through as written. The on/off switch stays the user's call and hides the sound tools entirely when off.
 - Voice and sound share one key. `Test key` reports the voice count and the characters left on the plan.
 - **Key guide in Settings**, written from ElevenLabs' own permission model: the five scopes this app calls (`text_to_speech`, `sound_generation`, `voices_read`, `models_read`, `user_read`) and the other 23 to leave off, plus credit quota, IP allowlist and expiry advice.
-- The agent is told which engines are active and how to write for them: audio tags on v4/v3 (`[whispers]`, `[sighs]`, â€¦) and plain punctuation on the older models, and material/distance/room prompts for cloud sound effects. New `elevenlabs-voice` skill carries the deeper guide.
-- **System prompt reorganised into nine lean sections** â€” what a turn is, an ordered playbook for making a video (read â†’ research â†’ brief â†’ structure â†’ build â†’ motion â†’ sound â†’ review â†’ reply), tools, craft rules, narration, discipline, project shape, safety, and how to write. Same rules, one place each.
+- The agent is told which engines are active and how to write for them: audio tags on v4/v3 (`[whispers]`, `[sighs]`, …) and plain punctuation on the older models, and material/distance/room prompts for cloud sound effects. New `elevenlabs-voice` skill carries the deeper guide.
+- **System prompt reorganised into nine lean sections** — what a turn is, an ordered playbook for making a video (read → research → brief → structure → build → motion → sound → review → reply), tools, craft rules, narration, discipline, project shape, safety, and how to write. Same rules, one place each.
 - Fixed two files that a stale watcher had zeroed (`src/types.ts`, `server/prompt.mjs`); writes now go through a temp file and an atomic rename.
 
-## 0.5.28 â€” the timer means work
+## 0.5.28 — the timer means work
 
-- **â€œWorking for â€¦â€ only appears while tools are running.** A greeting or a question is answered without the elapsed bar; the bar belongs to turns that actually touch the project, the way a coding agent behaves.
-- **â€œWorked for â€¦â€ is saved only for turns that did something** (`tools.length` or a changes card). A pure conversation turn stores its duration but shows no footer on reload.
-- Verified both ways: a chat-only turn (`tools: 0`) renders no timer at all; a build turn (`tools: 5`, 1 change) shows â€œWorked for 14sâ€.
+- **“Working for …” only appears while tools are running.** A greeting or a question is answered without the elapsed bar; the bar belongs to turns that actually touch the project, the way a coding agent behaves.
+- **“Worked for …” is saved only for turns that did something** (`tools.length` or a changes card). A pure conversation turn stores its duration but shows no footer on reload.
+- Verified both ways: a chat-only turn (`tools: 0`) renders no timer at all; a build turn (`tools: 5`, 1 change) shows “Worked for 14s”.
 
-## 0.5.27 â€” named rows, a quieter changes card, a footer that stays
+## 0.5.27 — named rows, a quieter changes card, a footer that stays
 
-- **Tool rows name the scene, not its file**: `Read scenes/sc_mw9c1zy4154f10.json` is now `Read â€œ02 Three Continentsâ€`, and edits, rewrites and reviews use the scene's own name. Detail lines follow ("â€œ02 Three Continentsâ€ â€” 131 lines" or "â€” already in the conversation" for a stubbed repeat read).
+- **Tool rows name the scene, not its file**: `Read scenes/sc_mw9c1zy4154f10.json` is now `Read “02 Three Continents”`, and edits, rewrites and reviews use the scene's own name. Detail lines follow ("“02 Three Continents” — 131 lines" or "— already in the conversation" for a stubbed repeat read).
 - Old chats are rewritten on load, so a conversation from before this build also reads by name.
-- **Changes card**: the â€œReview passedâ€ badge is gone (a problem still shows as â€œN to fixâ€), the file-kind letter is a coloured dot, and rows are one grid â€” dot, name, language, `+n`, `âˆ’n` â€” with tabular numbers and a quiet â€œand 2 more filesâ€.
+- **Changes card**: the “Review passed” badge is gone (a problem still shows as “N to fix”), the file-kind letter is a coloured dot, and rows are one grid — dot, name, language, `+n`, `−n` — with tabular numbers and a quiet “and 2 more files”.
 - Removed three overlapping `.change*` rule sets that fought each other; one definition now.
-- **The â€œWorked for â€¦â€ footer can no longer disappear**: if the saved message has no duration (an older turn, a stopped run), the panel's own clock fills it in when the turn ends.
+- **The “Worked for …” footer can no longer disappear**: if the saved message has no duration (an older turn, a stopped run), the panel's own clock fills it in when the turn ends.
 - Fixed the `nameToolLabels is not defined` crash that broke opening a project after the label change landed.
 
-## 0.5.26 â€” a dropped stream retries itself, and reads stop repeating
+## 0.5.26 — a dropped stream retries itself, and reads stop repeating
 
 **Retries, modelled on an agent that must survive a bad line**
 - A stream that dies mid-answer is retried instead of asking the user to type "continue". Text already on screen is kept and the retry continues from it; if the provider rewrites the opening, the step is replaced (`text_sync`) so the reply never shows the same sentence twice.
-- Four attempts, exponential backoff with jitter (0.7s â†’ 1.6s â†’ 3.5s, capped at 30s), honouring `Retry-After`. Retried: network errors, `terminated`/socket drops, stalled streams, 408/409/425/429/5xx. Not retried: user stop, bad key, exhausted balance, bad request. A silent socket gets exactly one more chance, so a dead network still fails fast.
-- **Stall watchdog**: 45s without a single byte mid-stream is a dead socket, not a slow one â€” it aborts and retries rather than waiting for the 180s overall timeout.
-- Errors now say what happened *and* what the app did: "Retrying automatically â€” the text so far is kept."
+- Four attempts, exponential backoff with jitter (0.7s → 1.6s → 3.5s, capped at 30s), honouring `Retry-After`. Retried: network errors, `terminated`/socket drops, stalled streams, 408/409/425/429/5xx. Not retried: user stop, bad key, exhausted balance, bad request. A silent socket gets exactly one more chance, so a dead network still fails fast.
+- **Stall watchdog**: 45s without a single byte mid-stream is a dead socket, not a slow one — it aborts and retries rather than waiting for the 180s overall timeout.
+- Errors now say what happened *and* what the app did: "Retrying automatically — the text so far is kept."
 
 **Resume no longer re-reads the project**
 - Reads are memoised per conversation (`.deepmotion/read-keys.json`): a repeat read of the same scene returns `unchanged: true` with a 280-character preview, not the whole source.
 - Coverage ranges mean a second read of lines already delivered is a stub too, even when the model changes the arguments (`start_line`/`end_line`). A genuinely new range of a big file is still served.
-- Memo entries are content-hashed: a scene that changed never matches its old key, and a stub is only issued while its full text is still inside the messages the model receives â€” a trimmed history gets a real read instead of a lie.
-- The prompt now states the rule: `unchanged: true` means the text is already above â€” edit from it, do not read that path again, not even with a different range.
+- Memo entries are content-hashed: a scene that changed never matches its old key, and a stub is only issued while its full text is still inside the messages the model receives — a trimmed history gets a real read instead of a lie.
+- The prompt now states the rule: `unchanged: true` means the text is already above — edit from it, do not read that path again, not even with a different range.
 
 **Turn timer**
-- The live row reads **"Working for 1m 12s"** â€” the "Writing the reply" detail line is gone.
+- The live row reads **"Working for 1m 12s"** — the "Writing the reply" detail line is gone.
 - When the turn ends it becomes **"Worked for 1m 12s"**, saved with the message (`ms`), so it survives a reload; each turn keeps its own. Stopped runs read "Stopped after 2m 03s".
-- Durations use one formatter: `42s`, `3m 07s`, `1h 12m` â€” never `4300s`.
+- Durations use one formatter: `42s`, `3m 07s`, `1h 12m` — never `4300s`.
 
-## 0.5.25 â€” what every video actually cost
+## 0.5.25 — what every video actually cost
 
 **Real usage, not estimates.** Each API request is written to a per-project ledger (`.deepmotion/usage.jsonl`, local only) with the model, input tokens split into cache hit / cache miss, output tokens, latency, conversation, turn and the price window in force at that moment. Every number in the UI is the sum of those lines.
 
 - **DeepSeek's published table, peak and off-peak**: flash `$0.003 / $0.15 / $0.60` per 1M (cache hit / miss / output) off-peak, exactly double at peak; `deepseek-v4-pro` `$0.022 / $0.66 / $1.98` off-peak. Search and Fetch are billed per request at `$0.75 / 1,000`.
-- **Peak is computed, not assumed**: 01:00â€“04:00 and 06:00â€“10:00 UTC, Mondayâ€“Friday, with China's official 2026 public holidays treated as off-peak all day. The UI says *why* the moment is peak or off-peak and when the window next flips.
+- **Peak is computed, not assumed**: 01:00–04:00 and 06:00–10:00 UTC, Monday–Friday, with China's official 2026 public holidays treated as off-peak all day. The UI says *why* the moment is peak or off-peak and when the window next flips.
 - **Top bar shows the project's real spend** (`$0.0033`) with a peak/off-peak dot; clicking it opens **Usage**.
-- **Usage panel**: total spent, requests and turns, input/output tokens with cache rate, average latency, search requests billed, a peak-vs-off-peak split bar, a **per-turn table** (one row per request you sent â€” the bill for each video revision), and the last 40 requests with exact costs down to `$0.000001`.
-- **Per turn in chat**: the composer line now reads `5 req Â· 59k in Â· 96% cached Â· 2.6k out Â· $0.0021` and opens the same panel. `turn_usage` is computed from the in-memory ledger of that run, so the last request of a turn can never be dropped by a disk race.
-- **Search requests are counted only when DeepSeek actually charged for them** â€” a cache hit or the local engine records `billed: false`.
+- **Usage panel**: total spent, requests and turns, input/output tokens with cache rate, average latency, search requests billed, a peak-vs-off-peak split bar, a **per-turn table** (one row per request you sent — the bill for each video revision), and the last 40 requests with exact costs down to `$0.000001`.
+- **Per turn in chat**: the composer line now reads `5 req · 59k in · 96% cached · 2.6k out · $0.0021` and opens the same panel. `turn_usage` is computed from the in-memory ledger of that run, so the last request of a turn can never be dropped by a disk race.
+- **Search requests are counted only when DeepSeek actually charged for them** — a cache hit or the local engine records `billed: false`.
 - Settings quotes the live rate for the selected model at the current window instead of the old flat table.
 - Fixed `searchCostOf` returning a string, which would have concatenated instead of summed in the ledger.
 
-## 0.5.24 â€” creativity and reply limit tell you what they cost
+## 0.5.24 — creativity and reply limit tell you what they cost
 
-- **Creativity** shows its default and a `Reset` control the moment it moves, plus a plain-language band: `0â€“0.2` â€œvery precise â€” the same brief gives nearly the same sceneâ€, `0.3â€“0.5` balanced, `0.6â€“0.9` loose, above that experimental.
+- **Creativity** shows its default and a `Reset` control the moment it moves, plus a plain-language band: `0–0.2` “very precise — the same brief gives nearly the same scene”, `0.3–0.5` balanced, `0.6–0.9` loose, above that experimental.
 - **Reply limit** resets to `8000` and now states what the number buys: 8000 tokens fits one full scene (about $0.0048 of output), the worst case at the chosen limit, and what a real scene edit lands near with a 20k-token context (about $0.0078).
-- The Model card reads the **app's own price table** from `GET /api/pricing`, alongside the defaults it resets to â€” no price is hard-coded in the dialog.
-- **Fixed an old dialog bug**: `Modal` re-ran its effect on every parent render, so it re-focused itself and stole the caret on the first keystroke â€” typing `12000` became `1000`. The effect now mounts once and focuses only if nothing inside is focused.
+- The Model card reads the **app's own price table** from `GET /api/pricing`, alongside the defaults it resets to — no price is hard-coded in the dialog.
+- **Fixed an old dialog bug**: `Modal` re-ran its effect on every parent render, so it re-focused itself and stole the caret on the first keystroke — typing `12000` became `1000`. The effect now mounts once and focuses only if nothing inside is focused.
 - **`NumberInput` no longer clamps while typing**: digits stay as typed, the value updates live, and the range is applied on blur or Enter.
 - Effort tests now assert the full ladder for every model (the previous test encoded the guess that hid `Low/High/Max` on flash).
 
-## 0.5.23 â€” models and reasoning arrive on their own
+## 0.5.23 — models and reasoning arrive on their own
 
-- **Saving a key loads the model list immediately** â€” no â€œTest connectionâ€ step to discover what the key can reach. A `2 available` control next to the Model field fetches the list again on demand.
+- **Saving a key loads the model list immediately** — no “Test connection” step to discover what the key can reach. A `2 available` control next to the Model field fetches the list again on demand.
 - `GET /api/models?refresh=1` asks the provider every time; the cached list is only a fallback, so a model released today appears without anyone clearing a cache. Verified against the live API: `deepseek-v4-pro`, `deepseek-flash`.
-- **Every model now offers the full reasoning ladder** â€” `Off`, `Low`, `High`, `Max`. The old code showed only â€œOffâ€ for flash because it guessed the model was non-reasoning; the effort is now left to the request instead of being hidden by a guess.
+- **Every model now offers the full reasoning ladder** — `Off`, `Low`, `High`, `Max`. The old code showed only “Off” for flash because it guessed the model was non-reasoning; the effort is now left to the request instead of being hidden by a guess.
 - The Model card states how many models the key can use, and refreshes when the dialog opens if the list is empty.
 
-## 0.5.22 â€” Settings, redesigned
+## 0.5.22 — Settings, redesigned
 
 - **Five pages instead of one long scroll**: `Model`, `Sound`, `Web search`, `Stock media`, `This machine`, each with an icon and a one-line hint in the rail, a status dot and the app version at the bottom.
 - **Cards, one decision each**: the key card carries the status pill and `Test connection`; the model card holds model, reasoning, reply limit and creativity; sound has the effects switch plus the voice list with `Play` / `Use`.
 - Web search is now a **choice of two cards** (DeepSeek / Local) instead of a dropdown, with the local engine's readiness and `Install / repair` inline.
-- **Removed**: the Skills list (it belongs to Customize, which owns skills, rules and tool switches), the duplicate "Connection" column, and the licence/paths noise â€” This machine keeps only version, projects folder, sound engine and ffmpeg.
+- **Removed**: the Skills list (it belongs to Customize, which owns skills, rules and tool switches), the duplicate "Connection" column, and the licence/paths noise — This machine keeps only version, projects folder, sound engine and ffmpeg.
 - Probes run when their page opens, not on dialog mount: opening Settings no longer fires a search probe and a voice probe at once.
 - Same responsive shape as Customize: under 980 px the rail becomes a row of tabs and fields stack.
 
-## 0.5.21 â€” the dashboard was blank, and the layer column now starts closed
+## 0.5.21 — the dashboard was blank, and the layer column now starts closed
 
-- **The dashboard rendered into a 0 px column.** With the library panel removed on the dashboard, CSS grid auto-placement moved the stage into the collapsed first column â€” the DOM had the text, the window showed nothing. The stage and the assistant panel are now pinned to columns 2 and 3, so the dashboard is visible at any width.
+- **The dashboard rendered into a 0 px column.** With the library panel removed on the dashboard, CSS grid auto-placement moved the stage into the collapsed first column — the DOM had the text, the window showed nothing. The stage and the assistant panel are now pinned to columns 2 and 3, so the dashboard is visible at any width.
 - **The timeline no longer opens with the LAYERS column.** Lanes get the whole width; the `Layers` button in the timeline header opens the column (and the choice is remembered).
-- Presets still select themselves and open New video with the shape already chosen (verified: Landscape â†’ 1920 Ã— 1080, Portrait â†’ 1080 Ã— 1920, Square â†’ 1080 Ã— 1080).
+- Presets still select themselves and open New video with the shape already chosen (verified: Landscape → 1920 × 1080, Portrait → 1080 × 1920, Square → 1080 × 1080).
 
-## 0.5.20 â€” readable layer headers on smaller laptops
+## 0.5.20 — readable layer headers on smaller laptops
 
-- At 1100 px the layer column dropped to 96 px and the names were cut to â€œSceâ€¦â€. It keeps 124 px there, drops the repeated layer glyph instead, and every name stays whole â€” measured at 1100 and 1440.
-- One note for anyone testing on an older build: the preset fix (`New video` opening with the shape you picked) landed in 0.5.14 and the chrome-free dashboard in 0.5.17 â€” install this build to see them.
+- At 1100 px the layer column dropped to 96 px and the names were cut to “Sce…”. It keeps 124 px there, drops the repeated layer glyph instead, and every name stays whole — measured at 1100 and 1440.
+- One note for anyone testing on an older build: the preset fix (`New video` opening with the shape you picked) landed in 0.5.14 and the chrome-free dashboard in 0.5.17 — install this build to see them.
 
-## 0.5.19 â€” the right panel stops clipping, the composer stops growing, sound effects get a switch
+## 0.5.19 — the right panel stops clipping, the composer stops growing, sound effects get a switch
 
-- **Chat input no longer grows with an empty box.** The textarea was measured with `height: auto`, and as a flex child that meant the stretched height â€” so the composer stayed ~146 px tall with nothing in it. It now measures from `0`, sits at 22 px when empty, grows to 132 px with text, then scrolls.
-- **The right panel can no longer be clipped by the window.** Panel widths are user-resizable and saved; a width from a bigger monitor used to push the assistant panel past the edge. The workspace grid clamps them (`min(saved, 26vw)` / `min(saved, 42vw)`), so the stage and the chat both stay on screen â€” verified at 1100, 1280, 1440.
-- **Settings â†’ Sound effects** is a real switch. Off, the assistant is not given `generate_sound` / `list_sound_kinds` at all, and its prompt says the switch is off and to send the user to Settings â†’ Sound effects (voiceover is untouched). Verified: tool withheld, `generate_voice` still offered, warning present, restored on switch-on.
+- **Chat input no longer grows with an empty box.** The textarea was measured with `height: auto`, and as a flex child that meant the stretched height — so the composer stayed ~146 px tall with nothing in it. It now measures from `0`, sits at 22 px when empty, grows to 132 px with text, then scrolls.
+- **The right panel can no longer be clipped by the window.** Panel widths are user-resizable and saved; a width from a bigger monitor used to push the assistant panel past the edge. The workspace grid clamps them (`min(saved, 26vw)` / `min(saved, 42vw)`), so the stage and the chat both stay on screen — verified at 1100, 1280, 1440.
+- **Settings → Sound effects** is a real switch. Off, the assistant is not given `generate_sound` / `list_sound_kinds` at all, and its prompt says the switch is off and to send the user to Settings → Sound effects (voiceover is untouched). Verified: tool withheld, `generate_voice` still offered, warning present, restored on switch-on.
 - Layer eyes and locks, the collapsible layer column and the per-width layout ladder from 0.5.18 are in this build too.
 
-## 0.5.18 â€” layers you can see, hide and lock; a layout that fits every window
+## 0.5.18 — layers you can see, hide and lock; a layout that fits every window
 
 - **Every layer has an eye**: `H` hides the layer's clips without deleting anything (toggling it back shows them again), next to mute, solo and the padlock.
 - **The lock now really locks.** Scenes used to ignore their lock: the clip could still be dragged and resized. Locked clips keep selecting and seeking, but the drag and the resize handle are gone.
 - **The layer column can be tucked away** with the `Layers` button in the timeline header, and the choice is remembered between sessions.
-- **Width ladder for desktop windows**: 1760+ gives the panels the extra room; 1320 and 1120 thin the layer header (160 â†’ 132 â†’ 96 px), hide the layer count, shrink the transport, and tighten Customize. Under 980 Customize's rail turns into a row of tabs and its cards go single-column. Checked at 1024Ã—720, 1280Ã—720, 1440Ã—900, 1920Ã—1080 and 2560Ã—1440 â€” no horizontal overflow at any of them.
+- **Width ladder for desktop windows**: 1760+ gives the panels the extra room; 1320 and 1120 thin the layer header (160 → 132 → 96 px), hide the layer count, shrink the transport, and tighten Customize. Under 980 Customize's rail turns into a row of tabs and its cards go single-column. Checked at 1024×720, 1280×720, 1440×900, 1920×1080 and 2560×1440 — no horizontal overflow at any of them.
 
-## 0.5.17 â€” the dashboard is its own screen
+## 0.5.17 — the dashboard is its own screen
 
 - **No editor chrome on the dashboard**: the library panel and the chat/inspector panel are gone, and the header keeps only the brand, logs, Customize and Settings. File/Edit/View, the project switcher, undo/redo, aspect, Export and the panel toggles belong to a project, so they only appear inside one.
 - **The brand is the way home** (already in 0.5.16) and the dashboard now shows **Recent projects and Start from a shape together**, with the project's scene count and duration.
-- Preset cards **select themselves** and open New video with that shape already chosen â€” Square lands as 1080 Ã— 1080, 30 fps (verified in the dialog).
+- Preset cards **select themselves** and open New video with that shape already chosen — Square lands as 1080 × 1080, 30 fps (verified in the dialog).
 
-## 0.5.16 â€” volume changes while the video is playing, and the brand goes home
+## 0.5.16 — volume changes while the video is playing, and the brand goes home
 
-- **Preview volume used to need a stop/start.** Each sound baked the volume into its gain when it was scheduled, so a change only took effect on the next play. Every source (music bed and effects) now runs through one **master gain**, and the slider ramps that node â€” so the level changes the moment you drag it.
+- **Preview volume used to need a stop/start.** Each sound baked the volume into its gain when it was scheduled, so a change only took effect on the next play. Every source (music bed and effects) now runs through one **master gain**, and the slider ramps that node — so the level changes the moment you drag it.
 - **Clicking DeepMotionCode in the header returns to the dashboard** (it was a label; it is a button now, with a hover state).
-- **Dashboard shows both lists**: Recent projects (icon tile, scenes, duration, an `Open â†’` affordance on hover) and Start from a shape, side by side in one column â€” before, presets only appeared when there were no projects at all.
+- **Dashboard shows both lists**: Recent projects (icon tile, scenes, duration, an `Open →` affordance on hover) and Start from a shape, side by side in one column — before, presets only appeared when there were no projects at all.
 
-## 0.5.15 â€” choosing a scene while it plays, and a volume that sits outside the picture
+## 0.5.15 — choosing a scene while it plays, and a volume that sits outside the picture
 
-- **Clicking a scene now actually switches playback.** The video element is its own clock while playing, so a store-only seek was overwritten on the next frame â€” the old scene kept playing no matter what you picked. Selecting a scene (left panel or timeline) pauses for one beat, seeks to that scene's entrance, then continues playing. Verified: playing at 3.08 s â†’ click scene 4 â†’ 19.6 s and still playing; paused â†’ click clip â†’ 8.45 s.
-- **The â€œsame scene replays foreverâ€ loop is gone.** Reaching the end of a scene whose successor has not rendered used to rewind to 0; it now stops on the last frame (a single-scene film still loops, because that is a real loop).
+- **Clicking a scene now actually switches playback.** The video element is its own clock while playing, so a store-only seek was overwritten on the next frame — the old scene kept playing no matter what you picked. Selecting a scene (left panel or timeline) pauses for one beat, seeks to that scene's entrance, then continues playing. Verified: playing at 3.08 s → click scene 4 → 19.6 s and still playing; paused → click clip → 8.45 s.
+- **The “same scene replays forever” loop is gone.** Reaching the end of a scene whose successor has not rendered used to rewind to 0; it now stops on the last frame (a single-scene film still loops, because that is a real loop).
 - **Preview volume moved out of the frame**: a small pill sits in the preview chrome just above the play button, fades in on hover, and never covers the picture. Slider, mute and the remembered level all work (30% verified in the UI and in `localStorage`).
 
-## 0.5.14 â€” dashboard presets actually choose
+## 0.5.14 — dashboard presets actually choose
 
-- The Quick Presets on the start screen were decorative: each opened the New video dialog but nothing was selected. A preset now **selects itself** (accent border, filled ratio frame) and the dialog opens with that shape already chosen â€” 9:16 lands as 1080 Ã— 1920, 30 fps.
+- The Quick Presets on the start screen were decorative: each opened the New video dialog but nothing was selected. A preset now **selects itself** (accent border, filled ratio frame) and the dialog opens with that shape already chosen — 9:16 lands as 1080 × 1920, 30 fps.
 - The choice lives in one place (`newPreset` in the store), so the dashboard card and the dialog's Shape row can never disagree.
 - Dashboard refreshed: centred column, larger preset cards with the real frame ratio drawn, arrow on hover, calmer recent-projects list, and a soft accent glow behind the hero.
 
-## 0.5.13 â€” the customize frame fits the window
+## 0.5.13 — the customize frame fits the window
 
 - The Customize panel no longer has a hard 460 px floor. It takes `min(66vh, 560px)` and the body scrolls, so on a short window the **New skill** / **Edit skill** form and its Save button stay inside the dialog instead of being cut off.
 - The SKILL.md editor keeps a 180 px floor (it used to demand 260 px and push itself out of view), and the view panel scrolls when the text is longer than the space.
-- The Skills toolbar (filter Â· **New skill** Â· **Add package**) was being clipped by the panel header: the body forced every child into one grid row, so the buttons overlapped the top edge. Only the single views (detail / new / add) stretch now; lists keep their natural height.
+- The Skills toolbar (filter · **New skill** · **Add package**) was being clipped by the panel header: the body forced every child into one grid row, so the buttons overlapped the top edge. Only the single views (detail / new / add) stretch now; lists keep their natural height.
 
-## 0.5.12 â€” upload a skill folder
+## 0.5.12 — upload a skill folder
 
-- **Upload folder** beside the GitHub install: pick a skill folder from disk and the app reads its text files in the browser, then writes `SKILL.md` plus every `references/`, `scripts/` and template next to it â€” the same shape a GitHub install produces.
+- **Upload folder** beside the GitHub install: pick a skill folder from disk and the app reads its text files in the browser, then writes `SKILL.md` plus every `references/`, `scripts/` and template next to it — the same shape a GitHub install produces.
 - Guard rails match the downloader: relative paths only (no `..`, no absolute), four folders deep, text files, 80 files / 8 MB total / 1 MB per file, SKILL.md required. Binaries are skipped and counted, and every refusal says exactly which file and why.
 - A wrapped upload still lands flat: the folder that holds SKILL.md becomes the package root.
 - Five tests cover the install, the missing SKILL.md, an empty selection, a path that climbs out, and an oversized file.
-- Adding a skill no longer pushes forms into the list: **New skill** and **Add package** open their own panel view above the cards, with `â† All skills` to come back.
-- Fixed the skill editor collapsing to a few lines (it now fills the panel), and the rule dialog opening *behind* the Customize window (z-index 60 under 100 â€” now above it).
+- Adding a skill no longer pushes forms into the list: **New skill** and **Add package** open their own panel view above the cards, with `← All skills` to come back.
+- Fixed the skill editor collapsing to a few lines (it now fills the panel), and the rule dialog opening *behind* the Customize window (z-index 60 under 100 — now above it).
 
-## 0.5.11 â€” a customization page that behaves like Claude Code
+## 0.5.11 — a customization page that behaves like Claude Code
 
 ### Rules are files, in two kinds
 - **Always** rules are markdown in `~/.deepmotioncode/rules/always/` and are part of every prompt, in full.
-- **On demand** rules live in `rules/on-demand/` and are only *indexed* â€” name plus a â€œwhen to use itâ€ line. The agent reads the body with a new `read_rule` tool when the work matches, so a long rule costs nothing until it is needed.
+- **On demand** rules live in `rules/on-demand/` and are only *indexed* — name plus a “when to use it” line. The agent reads the body with a new `read_rule` tool when the work matches, so a long rule costs nothing until it is needed.
 - No priority numbers and no mode scopes: the kind decides how a rule reaches the model.
-- `Add rule` opens a small dialog (name, kind, â€œwhen to use itâ€, markdown body). Rules used to live in `customize.json`; they migrate to files once, on first read.
-- Verified end to end: with an on-demand â€œbrand voiceâ€ rule, a real turn called `read_rule` and produced a caption that obeyed it.
+- `Add rule` opens a small dialog (name, kind, “when to use it”, markdown body). Rules used to live in `customize.json`; they migrate to files once, on first read.
+- Verified end to end: with an on-demand “brand voice” rule, a real turn called `read_rule` and produced a caption that obeyed it.
 
 ### Skills are packages, not single files
 - A skill is a folder: `SKILL.md` plus any `references/`, `scripts/`, templates or data it ships.
-- `Install a skill package` reads the repository tree from the GitHub API and downloads the **whole folder** â€” text files only, â‰¤80 files, â‰¤8 MB total, â‰¤1 MB per file, no path tricks, and every skipped file is reported by name.
+- `Install a skill package` reads the repository tree from the GitHub API and downloads the **whole folder** — text files only, ≤80 files, ≤8 MB total, ≤1 MB per file, no path tricks, and every skipped file is reported by name.
 - `read_skill_file` now resolves any file in the package (`reference/python_mcp_server.md`, `scripts/build.py`), confines the path to the package, and reports binary assets honestly.
 - `search_skills` sweeps every text file of a package, not just `references/*.md`.
 - `View` shows SKILL.md and the package file list; `Edit` saves your own copy of a shipped skill and copies its package files with it.
@@ -2838,42 +2844,42 @@ under replace-all, exactly as Hermes does.
 - Workflows (saved prompts and the `/` runner). Typing `/` in the chat now lists **skills and on-demand rules**, and picking one writes a plain instruction the agent cannot misread.
 
 ### Rebuilt
-- The Customize page is cards, not a settings table: fixed 940 Ã— 560 frame (no jumping between tabs), tab rail with icons and a live summary, skill cards with View/Edit/Delete, tool cards with switches, rule sections with their own Add buttons.
+- The Customize page is cards, not a settings table: fixed 940 × 560 frame (no jumping between tabs), tab rail with icons and a live summary, skill cards with View/Edit/Delete, tool cards with switches, rule sections with their own Add buttons.
 - Moved to the header beside Settings, with its own icon (four blocks), so it no longer looks like Manual edit.
 
 ### Fixed
 - **Web search was broken**: `recall`, `remember` and `callApi` had been lost from `websearch.mjs`, so every search threw a ReferenceError. Restored, with real status mapping (401/402/403/429/5xx) and a 30 s timeout.
 - Tests now create the scene they need instead of assuming a new project has one (a new project is empty by design).
 
-## 0.5.10 â€” timeline editing, layers, conversations, honest empty states
+## 0.5.10 — timeline editing, layers, conversations, honest empty states
 
 ### Customize
 - **One page for what the agent may use and how it behaves**, opened from the chat header: `Skills`, `Tools`, `Rules`, `Workflows`.
 - **Security**
 
-- The settings file is written `0600` and re-chmodded on save â€” the DeepSeek and ElevenLabs keys live there and nowhere else. They are never returned by an API, never written to the log or the usage ledger.
+- The settings file is written `0600` and re-chmodded on save — the DeepSeek and ElevenLabs keys live there and nowhere else. They are never returned by an API, never written to the log or the usage ledger.
 
 **The loop**
 
-- **`set_plan`**: 1â€“8 short steps plus `done: n`, saved to `.deepmotion/plan.json` beside the project and read back into the next turn as `[x]` / `[ ]` with â€œNext step: â€¦â€. The trace shows it as a checklist. A long build now resumes on its own plan instead of re-deriving one from the chat.
-- `docs/agent-architecture.md` records the honest comparison with Hermes Agent â€” turn loop, effort ladder, tool guarantees, skills, plans, event rendering â€” including the four things DMC still does not do (per-model effort clamping, parallel reads, sub-agents, shell).
+- **`set_plan`**: 1–8 short steps plus `done: n`, saved to `.deepmotion/plan.json` beside the project and read back into the next turn as `[x]` / `[ ]` with “Next step: …”. The trace shows it as a checklist. A long build now resumes on its own plan instead of re-deriving one from the chat.
+- `docs/agent-architecture.md` records the honest comparison with Hermes Agent — turn loop, effort ladder, tool guarantees, skills, plans, event rendering — including the four things DMC still does not do (per-model effort clamping, parallel reads, sub-agents, shell).
 
-**Skills** â€” every playbook with its line count and engine. Switch one off and it leaves the agent's index; `New skill` writes your own into `~/.deepmotioncode/skills/<name>/SKILL.md` (so it survives updates); `Add from GitHub` installs a `SKILL.md` from a repo, folder or raw link (https only, text only, 200k cap, every failure reports the real reason).
-- **Tools** â€” all 48 tools with what each does. A tool switched off is removed from the model's menu entirely (measured: 35 â†’ 34 with `web_search` off), not merely refused when called.
-- **Rules** â€” title, text, priority 0â€“100 and scope (`global`, `standard`, `advanced`, `cinematic`, `fast`). They are read at the top of every prompt, highest priority first, and scoped rules only apply in their mode or engine. Limits: 40 rules, 1,200 characters each â€” every rule costs context on every turn.
-- **Workflows** â€” saved prompts. Type `/` in the chat to pick one; text after the name is appended as that run's specific request, and the expansion happens server-side so the saved prompt is what the model reads.
-- **The agent can extend this itself**: `write_skill` and `install_skill` tools, plus an `app-guide` skill that documents every screen, setting and feature, so it can answer â€œhow do Iâ€¦â€ with the real label instead of guessing.
+**Skills** — every playbook with its line count and engine. Switch one off and it leaves the agent's index; `New skill` writes your own into `~/.deepmotioncode/skills/<name>/SKILL.md` (so it survives updates); `Add from GitHub` installs a `SKILL.md` from a repo, folder or raw link (https only, text only, 200k cap, every failure reports the real reason).
+- **Tools** — all 48 tools with what each does. A tool switched off is removed from the model's menu entirely (measured: 35 → 34 with `web_search` off), not merely refused when called.
+- **Rules** — title, text, priority 0–100 and scope (`global`, `standard`, `advanced`, `cinematic`, `fast`). They are read at the top of every prompt, highest priority first, and scoped rules only apply in their mode or engine. Limits: 40 rules, 1,200 characters each — every rule costs context on every turn.
+- **Workflows** — saved prompts. Type `/` in the chat to pick one; text after the name is appended as that run's specific request, and the expansion happens server-side so the saved prompt is what the model reads.
+- **The agent can extend this itself**: `write_skill` and `install_skill` tools, plus an `app-guide` skill that documents every screen, setting and feature, so it can answer “how do I…” with the real label instead of guessing.
 
 ### Editing on the timeline
 - **Sound and voice chips are editable where they sit**: drag to move a clip, pull either edge to trim it. Everything snaps to the frame grid, so a whoosh lands on the cut, not near it.
-- A head trim keeps the audio in sync â€” the skipped part becomes the clip's `trim`, not a restarted file.
-- The trim is real everywhere: the preview stops playing at the clip's end, and the mix cuts the file with `atrim` instead of playing all of it. Measured on a tone: audible 2.50â€“2.62 s, silent by 2.70 s, silent before the moved start.
+- A head trim keeps the audio in sync — the skipped part becomes the clip's `trim`, not a restarted file.
+- The trim is real everywhere: the preview stops playing at the clip's end, and the mix cuts the file with `atrim` instead of playing all of it. Measured on a tone: audible 2.50–2.62 s, silent by 2.70 s, silent before the moved start.
 - A whole drag is **one undo step**, not forty.
 
 ### Layers
 - The timeline now has a layer column beside the lanes: **Scenes**, **Voice**, **Effects**, **Music**. Each lane is a row, so a header can never drift out of line with its content, and the headers stay put while you scroll sideways.
 - Per-layer **M** (mute), **S** (solo) and lock. Solo wins over mute; a muted layer dims its chips, and a locked layer still selects but refuses to move.
-- Mute and solo are the same rule in the preview and the mixer (`audibleSounds` / `audibleLayerSolo`), so what you hear is what exports â€” covered by four new tests that measure loudness windows in the mixed wav.
+- Mute and solo are the same rule in the preview and the mixer (`audibleSounds` / `audibleLayerSolo`), so what you hear is what exports — covered by four new tests that measure loudness windows in the mixed wav.
 
 ### Export
 - The header button says **Export** (it exports); the duplicate transport button is gone, and so is the second hide-timeline control.
@@ -2890,24 +2896,24 @@ under replace-all, exactly as Hermes does.
 
 ### Empty states
 - A new project is genuinely empty: no placeholder scene, so the timeline starts at zero and the agent builds from nothing (verified: an empty project produced a real scene in a normal turn).
-- Timeline: one compact strip â€” icon, "No scenes yet", what to do, and `Add a scene`.
+- Timeline: one compact strip — icon, "No scenes yet", what to do, and `Add a scene`.
 - Stage: "Nothing to preview yet" for both engines instead of a black rectangle.
 - Chat: `Ask anything, @ to mention a scene` with three openers; the composer placeholder matches.
 
 ### Icons and controls
-- Frame step buttons are now a matching `â†` / `â†’` pair (the left one was a chevron).
+- Frame step buttons are now a matching `←` / `→` pair (the left one was a chevron).
 - One hide-timeline control only, in the preview bar, with a panel-with-folded-bottom icon that shows the timeline dropping away.
 
 ### Sound levels (Manual edit)
-- Volume rows are a grid â€” name | slider | percent â€” so the slider can never sit on top of the numbers; the selected sound's volume field is measured the same way.
-- Volume drags, Mute/Unmute and Remove update the project file immediately (verified: 65% â†’ 30%, mute â†’ 0).
+- Volume rows are a grid — name | slider | percent — so the slider can never sit on top of the numbers; the selected sound's volume field is measured the same way.
+- Volume drags, Mute/Unmute and Remove update the project file immediately (verified: 65% → 30%, mute → 0).
 
 ### Changes card
-- Rows read like the work: `A Signal â€” Title Card [TSX] +28`, `M Project settings [JSON]` â€” scene names and real languages, no `sc_*.json`, no `project.json` path noise.
+- Rows read like the work: `A Signal — Title Card [TSX] +28`, `M Project settings [JSON]` — scene names and real languages, no `sc_*.json`, no `project.json` path noise.
 
 All notable changes to DeepMotionCode. Versions are the packaged app version.
 
-## 0.5.9 â€” 2026-11-09
+## 0.5.9 — 2026-11-09
 
 Web research, narration that never talks over itself, sound design that is not a
 loop, and two UI traps closed.
@@ -2917,12 +2923,12 @@ loop, and two UI traps closed.
 - **The assistant can search the live web** through DeepSeek's own Search and
   Fetch APIs (`POST /v1/tools/search`, `/v1/tools/fetch`), which run server-side
   and are billed per successful request rather than per token.
-- Two tools: `web_search` (title, url, site, date, authority, 600â€“800 character
+- Two tools: `web_search` (title, url, site, date, authority, 600–800 character
   summary per result) and `read_web_page` (one page as markdown, capped).
   Results are cached five minutes, identical queries are free, and every failure
   carries the real HTTP reason (402 balance, 429 rate, 5xx retry once).
-- **Settings â†’ Web search**, on by default, with a pill and a plain explanation.
-  Switching it off removes both tools from the model's menu entirely â€” it cannot
+- **Settings → Web search**, on by default, with a pill and a plain explanation.
+  Switching it off removes both tools from the model's menu entirely — it cannot
   call what it cannot see.
 - The prompt now says when to search (named companies, products, prices, specs,
   release dates, brand colours) and to cite the url instead of guessing.
@@ -2940,8 +2946,8 @@ loop, and two UI traps closed.
 
 ### Sound design
 
-- `generate_sound` now reports repetition: the second of a kind gets â€œvary the
-  next oneâ€, the third gets â€œit will sound like a loop â€” pass a recipeâ€.
+- `generate_sound` now reports repetition: the second of a kind gets “vary the
+  next one”, the third gets “it will sound like a loop — pass a recipe”.
 - Prompt and `skills/sound-design.md` gained a match-the-move table (cut, slide,
   reveal, stat, settle, out) and the rule of one effect per cut, with silence in
   between.
@@ -2949,27 +2955,27 @@ loop, and two UI traps closed.
 ### Fixes
 
 - **`write_file` on an invented scene id** now returns the real scene list and
-  the correct tool (`set_scene_react` / `create_scene`) instead of â€œNo scene file
-  â€¦ in this projectâ€, which cost six failed calls and the whole turn.
+  the correct tool (`set_scene_react` / `create_scene`) instead of “No scene file
+  … in this project”, which cost six failed calls and the whole turn.
 - **Continue cannot duplicate.** The Resume button only appears on the newest
   turn, disappears the moment anything follows it, and the transcript records
-  `continued` so a reload agrees. It also shrank to a small inline â€œResumeâ€.
+  `continued` so a reload agrees. It also shrank to a small inline “Resume”.
 - **Chat panel crash on older transcripts**: a stored step without `kind` was
-  handed to the tool-row renderer and threw â€œCannot read properties of undefined
-  (reading 'length')â€, blanking the AI Agent panel. Unknown step shapes are now
+  handed to the tool-row renderer and threw “Cannot read properties of undefined
+  (reading 'length')”, blanking the AI Agent panel. Unknown step shapes are now
   normalised or skipped.
 
 ### Turn stability
 
-- **Fixed the â€œDeepSeek rejected the requestâ€ dead end.** When a tool failed three
+- **Fixed the “DeepSeek rejected the request” dead end.** When a tool failed three
   times, the agent threw out of the tool loop, leaving the assistant message's
-  `tool_calls` unanswered; the next request was rejected with â€œtool_calls must be
-  followed by tool messagesâ€ and the turn died â€” exactly the failure after the
+  `tool_calls` unanswered; the next request was rejected with “tool_calls must be
+  followed by tool messages” and the turn died — exactly the failure after the
   six invented `write_file` calls. A hard stop is now expressed as a final tool
   answer, the tool is disabled for the rest of the turn, and any unanswered call
   is filled before the next request. Covered by a test that drives a stub provider
   through two tool calls that fail.
-- **Research cannot loop.** Identical searches return â€œyou already searched thisâ€,
+- **Research cannot loop.** Identical searches return “you already searched this”,
   a turn may search six times and read four pages, and any non-read tool repeated
   with identical arguments is refused with a hint instead of burning the turn.
   Before: one prompt produced 78 identical `web_search` calls and no video.
@@ -2982,7 +2988,7 @@ loop, and two UI traps closed.
   error, and the unanswered-tool-call regression. 216/216 server, 20/20 vitest,
   `tsc` clean.
 
-## 0.5.8 â€” 2026-11-09
+## 0.5.8 — 2026-11-09
 
 Sound mixing controls, a timeline that tells the truth, tabs for media, chat
 history, and a depth contract that actually changes what the agent builds.
@@ -2990,26 +2996,26 @@ history, and a depth contract that actually changes what the agent builds.
 ### Sound
 
 - **Per-sound volume.** Every placed effect and voiceover has a volume slider in
-  Manual edit (0â€“100%, mute/unmute), and the Sounds list shows all of them with
+  Manual edit (0–100%, mute/unmute), and the Sounds list shows all of them with
   a slider each. The project's music bed keeps its own volume.
 - **Timeline chips are as long as the sound.** Effect chips were a fixed ~104px
   pill, so a 1.6 s riser looked like a blip that never sat where it played. They
-  now use `duration Ã— zoom` (verified against 0.9/0.7/1.6 s sounds at 90 px/s),
+  now use `duration × zoom` (verified against 0.9/0.7/1.6 s sounds at 90 px/s),
   carry a thin gain bar, and are selectable.
 
 ### Timeline and panels
 
-- **Slimmer timeline.** Clips 84 â†’ 66 px, ruler 22 â†’ 20 px, audio lanes 30 â†’ 24 px.
+- **Slimmer timeline.** Clips 84 → 66 px, ruler 22 → 20 px, audio lanes 30 → 24 px.
 - **Scenes list redesigned** (left panel): numbered index, name, duration, kind
   and content size, with actions on hover; active scene gets an accent rail.
 - **Assets and exports open in the centre as tabs**, next to code. `+` keeps the
-  old "add to scene" action, `â†“` still downloads.
-- **Inspector is now â€œManual editâ€**: compact header, gear shortcut, scene kind
+  old "add to scene" action, `↓` still downloads.
+- **Inspector is now “Manual edit”**: compact header, gear shortcut, scene kind
   and a button that opens the React/HTML source, plus complete sound editing.
-  It no longer claims an empty canvas scene is a â€œReact sceneâ€.
+  It no longer claims an empty canvas scene is a “React scene”.
 - **Settings icon is a real cog** (it was a sliders glyph), and the same cog sits
   in Manual edit.
-- **Chat history** replaces the old â€œAdjustâ€ button: a drawer with every turn in
+- **Chat history** replaces the old “Adjust” button: a drawer with every turn in
   this project, grouped by day, showing steps/files/scenes; clicking a turn
   scrolls the chat to it.
 
@@ -3023,44 +3029,44 @@ history, and a depth contract that actually changes what the agent builds.
   missing vectors and flat backgrounds, and for placeholder copy. Standard mode
   has a ceiling instead of a floor.
 - **Deep dive produces composed frames.** A real turn went from ~50-line scenes to
-  **93â€“121 lines / 3.9kâ€“5.6k characters** with 12â€“18 motion nodes, versus
-  **35â€“70 lines** in Standard for the same brief.
+  **93–121 lines / 3.9k–5.6k characters** with 12–18 motion nodes, versus
+  **35–70 lines** in Standard for the same brief.
 - **The library is documented and named**: `skills/cinematic-scene/` now ships
   `references/library.md` (shadcn primitives, Framer Motion patterns, Lucide
   icons, shadcn-style snippets, background recipes) and the skill tells the model
   what is already in the scene and what "finished" means per mode.
 
-## 0.5.7 â€” 2026-11-09
+## 0.5.7 — 2026-11-09
 
 Performance, the skill system, and a set of correctness fixes found while
 measuring the render paths.
 
 ### Rendering and export
 
-- **Cinematic renderer: 5â€“7Ã— faster.** Frames now stream straight into ffmpeg as
+- **Cinematic renderer: 5–7× faster.** Frames now stream straight into ffmpeg as
   JPEG over a pipe instead of being written to disk as PNG and read back. A
-  90-frame 960Ã—540 scene went from **58.7 s to 8.8 s** (652 â†’ 97 ms/frame) on the
+  90-frame 960×540 scene went from **58.7 s to 8.8 s** (652 → 97 ms/frame) on the
   reference machine.
 - **Seek handshake instead of a fixed sleep.** Each scene now acknowledges a seek
   after it has painted (`dmc:seeked`), so a frame costs about two animation
-  frames instead of a timed 300 ms re-post. Measured seek cost: 329 â†’ 31 ms.
+  frames instead of a timed 300 ms re-post. Measured seek cost: 329 → 31 ms.
 - **Device-scale rendering for previews.** A 480 px preview renders at a 0.25
-  device scale factor, so the browser rasterises 480Ã—270 pixels instead of
-  1920Ã—1080 and downscaling afterwards.
+  device scale factor, so the browser rasterises 480×270 pixels instead of
+  1920×1080 and downscaling afterwards.
 - **Parallel scene rendering.** `preview-stream` renders two scenes at a time
   (four cores), keeping progress ordered. A three-scene 12 s preview went from
   64 s to 18.4 s end to end.
 - **Canvas engine caches.** Word wrapping, parsed SVG geometry and the grain
   tile are cached: a 40-layer text scene now does **0 `measureText` calls** per
-  frame after the first (360 before), 7.5 â†’ 0.54 ms/frame in the browser probe.
+  frame after the first (360 before), 7.5 → 0.54 ms/frame in the browser probe.
 
 ### Skills
 
-- **Search across every skill and reference** â€” new `search_skills` tool returns
+- **Search across every skill and reference** — new `search_skills` tool returns
   `skill/file:line` hits, ranked so headings beat passing mentions, with AND
   semantics so results stay on topic (~2 ms for a full sweep of the shipped
   playbooks).
-- **Read by section or line window** â€” `load_skill` and `read_skill_file` accept
+- **Read by section or line window** — `load_skill` and `read_skill_file` accept
   `section`, `offset`/`limit` and `grep`. Large playbooks return an outline
   instead of a wall of text; small ones still arrive whole.
 - **Numbered output** everywhere, so a search hit can be turned into an exact
@@ -3082,7 +3088,7 @@ measuring the render paths.
   hint pointing at line windows.
 - **`read_file` says when it clipped.** Long files report `truncated`,
   `total_chars` and `shown_lines` instead of silently shortening.
-- **`list_voices`: 22.3 s â†’ 0.5 ms.** The neural voice catalogue is cached on
+- **`list_voices`: 22.3 s → 0.5 ms.** The neural voice catalogue is cached on
   disk and refreshed in the background, and warmed at startup.
 
 ### Fixes
@@ -3095,11 +3101,11 @@ measuring the render paths.
 
 ### Tooling
 
-- `npm run bench` â€” real numbers for the renderer, the preview pipeline and
+- `npm run bench` — real numbers for the renderer, the preview pipeline and
   every tool, run against a project on this machine (`scripts/bench/`).
 
 ## 0.5.6 and earlier
 
 Unreleased working builds: voiceover (`generate_voice`, `list_voices`, voice
-lane, Settings â†’ Voice), sound design, two engines with parity, stock media,
+lane, Settings → Voice), sound design, two engines with parity, stock media,
 the DeepSeek-only provider, and the NSIS installer + portable release pipeline.
