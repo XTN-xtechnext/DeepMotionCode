@@ -29,9 +29,9 @@ In **Settings → System** (and on **Modular**'s first-launch Light/Dark setup g
 
 ### Verify Downloads (SHA-256)
 ```text
-e522a718d126da56a95e8bb1cf3057c4a1c2851005d9edda69d0731adf2233b8  DeepMotionCode-2.7.1-x64.exe
-3f5bd031de54600d7cc937a6a7fc0eec7bd218a6bb9a40939fcf19a3e273531b  DeepMotionCode-Modular-2.7.1-x64.exe
-a61cfbfb8f9542ee88fee1c0b8df4200a2901e37d2dc0ac1c42749b196e6331b  dmc-engine.plugin
+ee5e9c955b124a3218ab6930d561323c0ff7a26c84f1872d0687a32b29d3b965  DeepMotionCode-2.7.1-x64.exe
+a70b3971d69bd785d2758f8450a21198b57b69a567f2a0ad24979685fabf6b47  DeepMotionCode-Modular-2.7.1-x64.exe
+bcc7ebe0a235787d58eeca85f5f849236628f3a9cfddfd83cfb12a75a24a19fb  dmc-engine.plugin
 ```
 
 Download from **[Releases → v2.7.1](https://github.com/XTN-xtechnext/DeepMotionCode/releases/tag/v2.7.1)**.
