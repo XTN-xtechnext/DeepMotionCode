@@ -1,4 +1,4 @@
-# DeepMotionCode
+﻿# DeepMotionCode
 
 **DeepMotionCode** is a local, privacy-first motion-graphics studio and AI editing
 agent. It turns a natural-language brief into a finished motion-graphics video,
@@ -11,15 +11,15 @@ watermark.
 
 ---
 
-## Download DeepMotionCode v2.7.0 (Windows x64)
+## Download DeepMotionCode v2.7.1 (Windows x64)
 
 Both installers ship the **exact same full DeepMotionCode studio** from the same
 source tree — the only difference is whether large native runtimes are bundled.
 
 | Edition | Installer | Size | Best For |
 | --- | --- | ---: | --- |
-| **DeepMotionCode Standalone** | `DeepMotionCode-2.7.0-x64.exe` | **245.3 MB** | Complete offline install with bundled Claude Agent SDK (`0.3.353`) & FFmpeg |
-| **DeepMotionCode Modular** | `DeepMotionCode-Modular-2.7.0-x64.exe` | **108.9 MB** | Same full studio without bundled binaries (62% smaller) — install only the Runtime Packs you need via official sites or `winget` |
+| **DeepMotionCode Standalone** | `DeepMotionCode-2.7.1-x64.exe` | **245.3 MB** | Complete offline install with bundled Claude Agent SDK (`0.3.353`) & FFmpeg |
+| **DeepMotionCode Modular** | `DeepMotionCode-Modular-2.7.1-x64.exe` | **108.9 MB** | Same full studio without bundled binaries (62% smaller) — install only the Runtime Packs you need via official sites or `winget` |
 
 ### Runtime Packs (Modular & Standalone)
 In **Settings → System** (and on **Modular**'s first-launch Light/Dark setup gate), DeepMotionCode detects installed engines across 3 cumulative packs:
@@ -29,12 +29,12 @@ In **Settings → System** (and on **Modular**'s first-launch Light/Dark setup g
 
 ### Verify Downloads (SHA-256)
 ```text
-114ac087ab5162f77c9ecbe2d987fe44b65a4e962ddeeb32594b3c825329733c  DeepMotionCode-2.7.0-x64.exe
-a66be9fadc1bdda75a300ac724ff10cc60a8830b9a8021fb4518f494c03baada  DeepMotionCode-Modular-2.7.0-x64.exe
-7badcf24a2703d1e78e4d06cce45d3e889d96010921723b905d85ff349f39219  dmc-engine.plugin
+e522a718d126da56a95e8bb1cf3057c4a1c2851005d9edda69d0731adf2233b8  DeepMotionCode-2.7.1-x64.exe
+3f5bd031de54600d7cc937a6a7fc0eec7bd218a6bb9a40939fcf19a3e273531b  DeepMotionCode-Modular-2.7.1-x64.exe
+a61cfbfb8f9542ee88fee1c0b8df4200a2901e37d2dc0ac1c42749b196e6331b  dmc-engine.plugin
 ```
 
-Download from **[Releases → v2.7.0](https://github.com/XTN-xtechnext/DeepMotionCode/releases/tag/v2.7.0)**.
+Download from **[Releases → v2.7.1](https://github.com/XTN-xtechnext/DeepMotionCode/releases/tag/v2.7.1)**.
 
 ---
 
@@ -992,3 +992,4 @@ Client unit tests (`src/lib/`):
 Copyright (c) 2026 DeepMotionCode. All rights reserved. Proprietary and
 confidential (`UNLICENSED`); unauthorized redistribution, modification, or
 reverse engineering is prohibited.
+
