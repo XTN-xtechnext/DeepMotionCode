@@ -9,30 +9,32 @@ Everything runs on the machine: project files, canvases, JSX transpilers, browse
 sandboxes, rendered previews and MP4 encodes. No render farm, no telemetry, no
 watermark.
 
-```bash
-npm install
-npm run dev          # local server + Vite at http://127.0.0.1:4780
-npm test             # full server test suite + Vitest unit tests
-npm run build        # vendor runtime + Vite production build
-npm run release      # installer AND portable build (see below)
-npm run release:dir  # portable only — the quick path while testing
+---
+
+## Download DeepMotionCode v2.7.0 (Windows x64)
+
+Both installers ship the **exact same full DeepMotionCode studio** from the same
+source tree — the only difference is whether large native runtimes are bundled.
+
+| Edition | Installer | Size | Best For |
+| --- | --- | ---: | --- |
+| **DeepMotionCode Standalone** | `DeepMotionCode-2.7.0-x64.exe` | **245.3 MB** | Complete offline install with bundled Claude Agent SDK (`0.3.353`) & FFmpeg |
+| **DeepMotionCode Modular** | `DeepMotionCode-Modular-2.7.0-x64.exe` | **108.9 MB** | Same full studio without bundled binaries (62% smaller) — install only the Runtime Packs you need via official sites or `winget` |
+
+### Runtime Packs (Modular & Standalone)
+In **Settings → System** (and on **Modular**'s first-launch Light/Dark setup gate), DeepMotionCode detects installed engines across 3 cumulative packs:
+- **Essential Runtime** *(Required)* — Claude Code Engine, FFmpeg, Edge/Chrome, Git Bash
+- **Standard Studio** *(Recommended)* — Core motion libraries, Whisper CPU engine + `base.en`, Python 3
+- **Complete Pro Suite** *(Full Suite)* — Reel Studio (Pillow + NumPy), Whisper multilingual (`small-q5_1`), optional specialty libraries
+
+### Verify Downloads (SHA-256)
+```text
+114ac087ab5162f77c9ecbe2d987fe44b65a4e962ddeeb32594b3c825329733c  DeepMotionCode-2.7.0-x64.exe
+a66be9fadc1bdda75a300ac724ff10cc60a8830b9a8021fb4518f494c03baada  DeepMotionCode-Modular-2.7.0-x64.exe
+7badcf24a2703d1e78e4d06cce45d3e889d96010921723b905d85ff349f39219  dmc-engine.plugin
 ```
 
-### Two artifacts, always the same version
-
-`npm run release` writes both into `../dmc-release`
-(`Desktop\dmc-release`) and prunes installers of older versions:
-
-| Artifact | Path | Use it when |
-| --- | --- | --- |
-| Installer | `dmc-release\DeepMotionCode-<version>-x64.exe` | You want a normal installed app |
-| Portable | `dmc-release\win-unpacked\DeepMotionCode.exe` | Testing a build without reinstalling |
-
-`dmc-release\release.json` records the version, byte size and sha256 of the
-installer; `SHA256SUMS.txt` is the same hash in the form `sha256sum` expects.
-The script fails the build if the packaged app's version does not match
-`package.json`, and a package check refuses to ship dev files, caches,
-build-only dependencies or scripts that are not used at runtime.
+Download from **[Releases → v2.7.0](https://github.com/XTN-xtechnext/DeepMotionCode/releases/tag/v2.7.0)**.
 
 ---
 
