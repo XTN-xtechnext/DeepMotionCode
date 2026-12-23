@@ -11,15 +11,15 @@ watermark.
 
 ---
 
-## Download DeepMotionCode v2.7.1 (Windows x64)
+## Download DeepMotionCode v2.8.0 (Windows x64)
 
 Both installers ship the **exact same full DeepMotionCode studio** from the same
 source tree — the only difference is whether large native runtimes are bundled.
 
 | Edition | Installer | Size | Best For |
 | --- | --- | ---: | --- |
-| **DeepMotionCode Standalone** | `DeepMotionCode-2.7.1-x64.exe` | **245.3 MB** | Complete offline install with bundled Claude Agent SDK (`0.3.353`) & FFmpeg |
-| **DeepMotionCode Modular** | `DeepMotionCode-Modular-2.7.1-x64.exe` | **108.9 MB** | Same full studio without bundled binaries (62% smaller) — install only the Runtime Packs you need via official sites or `winget` |
+| **DeepMotionCode Standalone** | `DeepMotionCode-2.8.0-x64.exe` | **253.3 MB** | Complete offline install with bundled Claude Agent SDK (`0.3.353`), FFmpeg & Official TypeScript 7 |
+| **DeepMotionCode Modular** | `DeepMotionCode-Modular-2.8.0-x64.exe` | **116.8 MB** | Same full studio without bundled binaries (62% smaller) — install only the Runtime Packs you need via official sites or `winget` |
 
 ### Runtime Packs (Modular & Standalone)
 In **Settings → System** (and on **Modular**'s first-launch Light/Dark setup gate), DeepMotionCode detects installed engines across 3 cumulative packs:
@@ -29,12 +29,12 @@ In **Settings → System** (and on **Modular**'s first-launch Light/Dark setup g
 
 ### Verify Downloads (SHA-256)
 ```text
-ee5e9c955b124a3218ab6930d561323c0ff7a26c84f1872d0687a32b29d3b965  DeepMotionCode-2.7.1-x64.exe
-a70b3971d69bd785d2758f8450a21198b57b69a567f2a0ad24979685fabf6b47  DeepMotionCode-Modular-2.7.1-x64.exe
+ee5e9c955b124a3218ab6930d561323c0ff7a26c84f1872d0687a32b29d3b965  DeepMotionCode-2.8.0-x64.exe
+a70b3971d69bd785d2758f8450a21198b57b69a567f2a0ad24979685fabf6b47  DeepMotionCode-Modular-2.8.0-x64.exe
 bcc7ebe0a235787d58eeca85f5f849236628f3a9cfddfd83cfb12a75a24a19fb  dmc-engine.plugin
 ```
 
-Download from **[Releases → v2.7.1](https://github.com/XTN-xtechnext/DeepMotionCode/releases/tag/v2.7.1)**.
+Download from **[Releases → v2.8.0](https://github.com/XTN-xtechnext/DeepMotionCode/releases/tag/v2.8.0)**.
 
 ---
 
