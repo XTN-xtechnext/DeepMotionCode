@@ -11,30 +11,30 @@ watermark.
 
 ---
 
-## Download DeepMotionCode v2.8.0 (Windows x64)
+## Download DeepMotionCode v2.9.0 (Windows x64)
 
 Both installers ship the **exact same full DeepMotionCode studio** from the same
 source tree — the only difference is whether large native runtimes are bundled.
 
 | Edition | Installer | Size | Best For |
 | --- | --- | ---: | --- |
-| **DeepMotionCode Standalone** | `DeepMotionCode-2.8.0-x64.exe` | **253.3 MB** | Complete offline install with bundled Claude Agent SDK (`0.3.353`), FFmpeg & Official TypeScript 7 |
-| **DeepMotionCode Modular** | `DeepMotionCode-Modular-2.8.0-x64.exe` | **116.8 MB** | Same full studio without bundled binaries (62% smaller) — install only the Runtime Packs you need via official sites or `winget` |
+| **DeepMotionCode Standalone** | `DeepMotionCode-2.9.0-x64.exe` | **228.4 MB** | Complete offline install with bundled DeepSeek Harness SDK (`0.3.0-rc.5`), FFmpeg & Official TypeScript 7 |
+| **DeepMotionCode Modular** | `DeepMotionCode-Modular-2.9.0-x64.exe` | **182.9 MB** | Same full studio without bundled runtime binaries — install only the Runtime Packs you need via official sites or `winget` |
 
 ### Runtime Packs (Modular & Standalone)
 In **Settings → System** (and on **Modular**'s first-launch Light/Dark setup gate), DeepMotionCode detects installed engines across 3 cumulative packs:
-- **Essential Runtime** *(Required)* — Claude Code Engine, FFmpeg, Edge/Chrome, Git Bash
+- **Essential Runtime** *(Required)* — DeepSeek Harness Runtime, FFmpeg, Edge/Chrome, Git Bash
 - **Standard Studio** *(Recommended)* — Core motion libraries, Whisper CPU engine + `base.en`, Python 3
 - **Complete Pro Suite** *(Full Suite)* — Reel Studio (Pillow + NumPy), Whisper multilingual (`small-q5_1`), optional specialty libraries
 
 ### Verify Downloads (SHA-256)
 ```text
-ee5e9c955b124a3218ab6930d561323c0ff7a26c84f1872d0687a32b29d3b965  DeepMotionCode-2.8.0-x64.exe
-a70b3971d69bd785d2758f8450a21198b57b69a567f2a0ad24979685fabf6b47  DeepMotionCode-Modular-2.8.0-x64.exe
-bcc7ebe0a235787d58eeca85f5f849236628f3a9cfddfd83cfb12a75a24a19fb  dmc-engine.plugin
+687e2df0adb0fb8342dd75b1cac9cab1fb0410e56b9fe625c314b144623d058c  DeepMotionCode-2.9.0-x64.exe
+02b98f79e75a765fe3e68fa0055e45a4ad9c93f3ade258279301bba66bc5cad6  DeepMotionCode-Modular-2.9.0-x64.exe
+a360e4ca46ae0e33b1b59628777405afa3866eddb6c910649ba477b12699c39c  dmc-engine.plugin
 ```
 
-Download from **[Releases → v2.8.0](https://github.com/XTN-xtechnext/DeepMotionCode/releases/tag/v2.8.0)**.
+Download from **[Releases → v2.9.0](https://github.com/XTN-xtechnext/DeepMotionCode/releases/tag/v2.9.0)**.
 
 ---
 
