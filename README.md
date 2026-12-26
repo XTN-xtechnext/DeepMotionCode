@@ -11,15 +11,15 @@ watermark.
 
 ---
 
-## Download DeepMotionCode v2.9.1 (Windows x64)
+## Download DeepMotionCode v2.9.2 (Windows x64)
 
 Both installers ship the **exact same full DeepMotionCode studio** from the same
 source tree — the only difference is whether large native runtimes are bundled.
 
 | Edition | Installer | Size | Best For |
 | --- | --- | ---: | --- |
-| **DeepMotionCode Standalone** | `DeepMotionCode-2.9.1-x64.exe` | **164.8 MB** | Complete offline install with bundled DeepSeek Harness SDK (`0.3.0-rc.5`), FFmpeg & Official TypeScript 7 |
-| **DeepMotionCode Modular** | `DeepMotionCode-Modular-2.9.1-x64.exe` | **132.5 MB** | Same full studio without bundled runtime binaries — install only the Runtime Packs you need via official sites or `winget` |
+| **DeepMotionCode Standalone** | `DeepMotionCode-2.9.2-x64.exe` | **164.8 MB** | Complete offline install with bundled DeepSeek Harness SDK (`0.3.0-rc.5`), FFmpeg & Official TypeScript 7 |
+| **DeepMotionCode Modular** | `DeepMotionCode-Modular-2.9.2-x64.exe` | **132.5 MB** | Same full studio without bundled runtime binaries — install only the Runtime Packs you need via official sites or `winget` |
 
 ### Runtime Packs (Modular & Standalone)
 In **Settings → System** (and on **Modular**'s first-launch Light/Dark setup gate), DeepMotionCode detects installed engines across 3 cumulative packs:
@@ -29,12 +29,12 @@ In **Settings → System** (and on **Modular**'s first-launch Light/Dark setup g
 
 ### Verify Downloads (SHA-256)
 ```text
-c7a5268c5852771d7702aea6d9d6b81c7a5600cc23379fc98e98367e6ae601cc  DeepMotionCode-2.9.1-x64.exe
-884496970a87e961c4d2160046b3e28e41a31bb342be940a86e610dd2cba6f94  DeepMotionCode-Modular-2.9.1-x64.exe
-6d71a6802b5a18e5f2c6c7348f7dc9a86f367fc526860c0a7b693b65e31f3a28  dmc-engine.plugin
+577dc87e3929ec77dad49e00a3e3c4e507df0f324c378cbda0e4c5f2a36b6ad6  DeepMotionCode-2.9.2-x64.exe
+f66ae5c9ac5346b486dbf70e6a9e6f9bc0cc50ec2fc87391d19489234b730de1  DeepMotionCode-Modular-2.9.2-x64.exe
+2d458b19c8f0ea2f30a7e3ca8e266df88f272f2b4c6220a05fc687e90b6b39a5  dmc-engine.plugin
 ```
 
-Download from **[Releases → v2.9.1](https://github.com/XTN-xtechnext/DeepMotionCode/releases/tag/v2.9.1)**.
+Download from **[Releases → v2.9.2](https://github.com/XTN-xtechnext/DeepMotionCode/releases/tag/v2.9.2)**.
 
 ---
 
