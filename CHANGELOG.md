@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.9.1 — Packaged Desktop App DSH Boot & Runtime Fix
+
+- **Fixed `dsh profile "sdk-minimal": JSON-RPC input closed` in Installed Desktop App (3 Root Causes).**
+  1. **Unpacked runtime dependencies:** In `v2.9.0`, `asarUnpack` only unpacked `node_modules/@deepseek-ai/**/*` while leaving transitive ESM/CJS dependencies (like `yaml`, `zod`, `commander`, `chokidar`, `openai`, `@mariozechner/pi-ai`, and `ajv`) inside `app.asar`, where Node under `ELECTRON_RUN_AS_NODE=1` could not resolve them. Standalone now unpacks `node_modules/**/*` while pruning unused DSH Office/Web-UI/Experimental/CUA packages and `win32-arm64` binaries.
+  2. **Synced stripped peer/transitive DSH packages:** `electron-builder` v26 strips `peerDependencies` from its packed dependency graph, leaving 27 required `@deepseek-ai/*` and runtime packages missing. `scripts/after-pack.mjs` now runs `syncDshUnpackedDeps()` after packaging to restore every reachable dependency, peer dependency, and optional dependency from `@deepseek-ai/dsh`, `dsh-sdk-client`, and `dsh-sdk-protocol` into `app.asar.unpacked/node_modules/`.
+  3. **Pinned Electron `44.11.5` (Node `24.22.3`):** `@deepseek-ai/dsh-app-boot`'s native `node-addon-require-builtin` addon enforces an exact Electron V8 runtime fingerprint allowlist that excludes Electron `45.8.2` while explicitly supporting `44.11.5` (Node `24.22.3`, Chromium `152`). Electron is now exact-pinned to `44.11.5`, and `scripts/check-deps.mjs` skips exact-pinned specs (`=== PINNED ===`) so `deps:update` never bumps `electron` or `@deepseek-ai/dsh*` off validated versions.
+- **Modular Edition Kept Lean.** Excluded `node-pty` and restricted Modular `asarUnpack` strictly to TypeScript 7, DMC plugins, scripts, skills, and `dmc-engine`.
+- **Packaged DSH Boot Smoke Test in Release Pipeline.** `scripts/release.mjs` now verifies `node_modules/yaml/package.json` exists in `app.asar.unpacked` and runs a real `DeepSeekHarness.start()` `sdk-minimal` handshake using the actual packaged `DeepMotionCode.exe` (`ELECTRON_RUN_AS_NODE=1`) and a generated turn overlay before building the Standalone installer.
+
 ## 2.9.0 — DeepSeek Harness SDK, Unified Plugin-First UI, `/plan` & `/goal`, Anthropic Prompting & Composer Fixes
 
 - **Full Migration to DeepSeek Harness SDK (`@deepseek-ai/dsh@0.3.0-rc.5`).** Replaced `@anthropic-ai/claude-agent-sdk` with the customizable, token-lean DeepSeek Harness runtime (`sdk-minimal` + loopback credential proxy + `dmc-studio-guard` Cordis plugin), defaulting to DeepSeek's official OpenAI-compatible endpoint (`https://api.deepseek.com/v1/chat/completions`) with optional native DeepSeek and custom OpenAI/Anthropic providers. Split DMC MCP tools into eager `dmc_core` and on-demand `dmc_extra` (`0` baseline tokens until requested), and switched permission presets to official DSH `read-only`, `workspace-write`, and `danger-full-access`.
